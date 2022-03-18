@@ -1,0 +1,2 @@
+- 开发文档
+  - [引入依赖](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-docs/src/main/doc/dependency-management.md)
