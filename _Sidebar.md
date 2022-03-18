@@ -1,6 +1,6 @@
 - 开发文档
   - [引入依赖](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-docs/src/main/doc/dependency-management.md)
-  - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-docs/src/main/doc/spring-cloud-tencent-polaris-discovery.md)
+  - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E5%8F%91%E7%8E%B0)
   - [服务限流](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-docs/src/main/doc/spring-cloud-tencent-polaris-ratelimit.md)
   - [服务熔断](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-docs/src/main/doc/spring-cloud-tencent-polaris-circuitbreaker.md)
   - [元数据管理](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-docs/src/main/doc/spring-cloud-tencent-metadata.md)
