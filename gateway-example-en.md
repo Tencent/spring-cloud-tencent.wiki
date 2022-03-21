@@ -77,5 +77,5 @@ Expected return rate
 
 #### Gateway Rate Limit
 
-See [Polaris RateLimit Example](../polaris-ratelimit-example/README.md)
+See [Polaris RateLimit Example](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example-en)
 

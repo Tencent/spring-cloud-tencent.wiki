@@ -8,7 +8,7 @@ if you want to use Spring Cloud Tencent micro-service software development kit, 
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>0.1.0.Hoxton.BETA</version>
+            <version>1.1.4.Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>

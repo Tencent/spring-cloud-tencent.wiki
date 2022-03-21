@@ -47,7 +47,7 @@ spring:
       address: ${protocol}://${ip}:${port}
 ```
 
-3. 如果您部署的是单机版Polaris，您需要在项目中添加如下Polaris参数（.../resources/polaris.yml）：
+3. 如果您部署的是单机版Polaris，您需要在项目中添加如下Polaris参数（../resources/polaris.yml）：
 
 ```yaml
 global:
@@ -58,7 +58,7 @@ global:
       sameAsBuiltin: true
 ```
 
-更加详细的使用方法参考 [Polaris Discovery Example](../../../../spring-cloud-tencent-examples/polaris-discovery-example/README-zh.md)。
+更加详细的使用方法参考 [Polaris Discovery Example](https://github.com/Tencent/spring-cloud-tencent/wiki/quick-start-example)。
 
 ## 拓展使用
 

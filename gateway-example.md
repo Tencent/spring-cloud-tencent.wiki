@@ -77,4 +77,4 @@ curl -L -X GET 'http://localhost:48083/GatewayCalleeService/gateway/example/call
 
 #### 网关限流
 
-参考[Polaris RateLimit Example](../polaris-ratelimit-example/README-zh.md)
+参考[Polaris RateLimit Example](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example)

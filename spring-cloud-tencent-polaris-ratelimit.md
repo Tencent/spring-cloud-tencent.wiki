@@ -38,7 +38,7 @@ RateLimit的功能。启动微服务之前，需要启动Polaris，具体启动�
 
 北极星提供了三种添加限流配置的方式，包括控制台操作、HTTP接口上传和本地文件配置，具体请参考[北极星Java使用文档](https://github.com/PolarisMesh/polaris-java)
 
-更加详细的使用方法参考 [Polaris RateLimit Example](../../../../spring-cloud-tencent-examples/polaris-ratelimit-example/README-zh.md)。
+更加详细的使用方法参考 [Polaris RateLimit Example](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example)。
 
 ## 配置列表
 

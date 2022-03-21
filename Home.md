@@ -30,4 +30,4 @@ Spring Cloud Tencent包含了分布式应用微服务开发过程中所需的组
   - [网关示例](https://github.com/Tencent/spring-cloud-tencent/wiki/gateway-example)
 
 - 最佳实践
-  - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/)
+  - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)

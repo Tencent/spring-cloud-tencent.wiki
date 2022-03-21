@@ -33,7 +33,7 @@ CircuitBreaker的功能。启动微服务之前，需要启动Polaris，具体�
 </dependency>
 ```
 
-2. 更加详细的使用方法参考 [Polaris CircuitBreaker Example](../../../../spring-cloud-tencent-examples/polaris-circuitbreaker-example/README-zh.md)。
+2. 更加详细的使用方法参考 [Polaris CircuitBreaker Example](https://github.com/Tencent/spring-cloud-tencent/wiki/circuitbreaker-example)。
 
 ## 配置列表
 

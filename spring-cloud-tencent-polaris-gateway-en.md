@@ -33,15 +33,15 @@ For example, in Maven's project, add listed configurations in pom:
 </dependency>
 ```
 
-2. For further instructions, please refer to  [Polaris Gateway Example](../../../../spring-cloud-tencent-examples/polaris-gateway-example/README.md).
+2. For further instructions, please refer to  [Polaris Gateway Example](https://github.com/Tencent/spring-cloud-tencent/wiki/gateway-example-en).
 
 ## Feature Usage
 
 ### Metadata Delivery
 
-Because making use of ```spring-cloud-tencent-metadata```, please refer to [Spring Cloud Tencent Metadata](spring-cloud-tencent-metadata.md).
+Because making use of ```spring-cloud-tencent-metadata```, please refer to [Spring Cloud Tencent Metadata](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata-en).
 
 ### Gateway RateLimit
 
-Because making use of ```spring-cloud-starter-tencent-polaris-ratelimit```, please refer to [Spring Cloud Tencent Metadata](spring-cloud-tencent-polaris-ratelimit.md).
+Because making use of ```spring-cloud-starter-tencent-polaris-ratelimit```, please refer to [Spring Cloud Tencent Metadata](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit-en).
 

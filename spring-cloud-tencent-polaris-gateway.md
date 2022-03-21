@@ -30,14 +30,14 @@
 </dependency>
 ```
 
-2. 更加详细的使用方法参考 [Polaris Gateway Example](../../../../spring-cloud-tencent-examples/polaris-gateway-example/README-zh.md)。
+2. 更加详细的使用方法参考 [Polaris Gateway Example](https://github.com/Tencent/spring-cloud-tencent/wiki/gateway-example)。
 
 ## 功能使用
 
 ### 元数据传递
 
-其依赖的是```spring-cloud-tencent-metadata```模块的功能，因此使用上参考[Spring Cloud Tencent Metadata](spring-cloud-tencent-metadata.md)即可。
+其依赖的是```spring-cloud-tencent-metadata```模块的功能，因此使用上参考[Spring Cloud Tencent Metadata](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata)即可。
 
 ### 网关限流
 
-其依赖的是```spring-cloud-starter-tencent-polaris-ratelimit```模块的功能，因此使用上参考[Polaris RateLimit](spring-cloud-tencent-polaris-ratelimit.md)即可。
+其依赖的是```spring-cloud-starter-tencent-polaris-ratelimit```模块的功能，因此使用上参考[Polaris RateLimit](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit)即可。

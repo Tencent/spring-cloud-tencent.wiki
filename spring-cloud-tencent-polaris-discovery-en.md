@@ -44,7 +44,7 @@ spring:
       server-addr: ${ip}:${port}
 ```
 
-3. If you deploy standalone Polaris, you should add this polaris configuration in your project(.../resources/polaris.yml):
+3. If you deploy standalone Polaris, you should add this polaris configuration in your project(../resources/polaris.yml):
 
 ```yaml
 global:
@@ -55,7 +55,7 @@ global:
       sameAsBuiltin: true
 ```
 
-For further instructions, please refer to [Polaris Discovery Example](../../../../spring-cloud-tencent-examples/polaris-discovery-example/README.md).
+For further instructions, please refer to [Polaris Discovery Example](https://github.com/Tencent/spring-cloud-tencent/wiki/quick-start-example-en).
 
 ## Extended Application
 

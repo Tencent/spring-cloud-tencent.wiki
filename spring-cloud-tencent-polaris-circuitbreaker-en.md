@@ -33,7 +33,7 @@ CircuitBreaker's feature. Before starting MicroService, one needs to launch Pola
 </dependency>
 ```
 
-2. For further instructions, please refer to  [Polaris CircuitBreaker Example](../../../../spring-cloud-tencent-examples/polaris-circuitbreaker-example/README.md).
+2. For further instructions, please refer to  [Polaris CircuitBreaker Example](https://github.com/Tencent/spring-cloud-tencent/wiki/circuitbreaker-example-en).
 
 ## Configuration List
 

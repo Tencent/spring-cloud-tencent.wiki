@@ -14,7 +14,7 @@
 
 
   - 最佳实践
-    - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/)
+    - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
 
 - Documents
   - Development Documents

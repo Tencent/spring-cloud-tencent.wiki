@@ -37,7 +37,7 @@ This chapter will explain how to use Polaris RateLimit in Spring Cloud project w
 
 Polaris provides three different configuration methods, control panel operation, HTTP API upload and local files configuration, further information please refer to [Polaris service rate limit operation guide](https://github.com/polarismesh)
 
-For more details, please refer to [Polaris RateLimit Example](../../../../spring-cloud-tencent-examples/polaris-ratelimit-example/README.md)
+For more details, please refer to [Polaris RateLimit Example](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example-en)
 
 ## Configuration list
 
