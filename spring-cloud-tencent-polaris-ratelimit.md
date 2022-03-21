@@ -1,30 +1,31 @@
-# Spring Cloud Starter Tencent Polaris RateLimit
+# Polaris RateLimit
 
-## Module Introduction
+## 模块简介
 
-```spring-cloud-starter-tencent-polaris-ratelimit``` is used in Spring
-Cloud project joint with [Polaris](https://github.com/polarismesh)'s rate limit component.
-You can access Microservice's rate limit through dependencies. Recommended using with ```spring-cloud-starter-tencent-polaris-discovery```
+```spring-cloud-starter-tencent-polaris-ratelimit```是用于Spring
+Cloud项目对接服务治理平台[Polaris](https://github.com/PolarisMesh/polaris)的服务限流模块。
+您可以通过引入依赖即可获得对微服务架构的服务限流能力。建议与```spring-cloud-starter-tencent-polaris-discovery```配合使用。
 
-## Features Introduction
+## 功能介绍
 
-### Service Rate Limit
+### 服务级限流
 
-Provide rate limit feature to all HTTP server.
+支持为所有的HTTP服务提供限流功能。 
 
-Default introduce spring-cloud-starter-tencent-polaris-ratelimit dependencies can apply rate limit check to all HTTP server.
+默认引入spring-cloud-starter-tencent-polaris-ratelimit依赖即可对所有的HTTP服务执行限流检查。
 
-### API Rate Limit
+### 接口级限流
 
-Provide rate limit feature to all HTTP server depending on the path level
+支持为所有的HTTP调用根据path级别的提供限流功能。
 
-Default introduce spring-cloud-starter-tencent-polaris-ratelimit dependencies can apply rate limit check to all HTTP server path.
+默认引入spring-cloud-starter-tencent-polaris-ratelimit依赖即可对所有的HTTP path调用执行限流检查。
 
-## User Guide
+## 快速入门
 
-This chapter will explain how to use Polaris RateLimit in Spring Cloud project with the easiest way.  Before starting MicroService, one needs to launch Polaris. Please refer to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started).
+本章节将介绍如何最简单地在Spring Cloud项目中使用Polaris
+RateLimit的功能。启动微服务之前，需要启动Polaris，具体启动方式参考[Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)。
 
-1. You can add ```spring-cloud-starter-tencent-polaris-ratelimit```‘s dependencies in your project to use the rate limit feature.  For example, in Maven's project, add listed:
+1. 您可以在项目中加入```spring-cloud-starter-tencent-polaris-ratelimit```依赖即可使用服务限流的特性。如Maven项目中，在pom中添加如下配置：
 
 ```XML
 <dependency>
@@ -33,15 +34,15 @@ This chapter will explain how to use Polaris RateLimit in Spring Cloud project w
 </dependency>
 ```
 
-2. Add rate limit configuration
+2. 添加限流规则配置
 
-Polaris provides three different configuration methods, control panel operation, HTTP API upload and local files configuration, further information please refer to [Polaris service rate limit operation guide](https://github.com/polarismesh)
+北极星提供了三种添加限流配置的方式，包括控制台操作、HTTP接口上传和本地文件配置，具体请参考[北极星Java使用文档](https://github.com/PolarisMesh/polaris-java)
 
-For more details, please refer to [Polaris RateLimit Example](../../../../spring-cloud-tencent-examples/polaris-ratelimit-example/README.md)
+更加详细的使用方法参考 [Polaris RateLimit Example](../../../../spring-cloud-tencent-examples/polaris-ratelimit-example/README-zh.md)。
 
-## Configuration list
+## 配置列表
 
-| Configuration Key                      | default | yes/no required | Configuration Instruction     |
-| -------------------------------------- | ------- | --------------- | ----------------------------- |
-| spring.cloud.polaris.ratelimit.enabled | true    | false           | whether to turn on rate limit |
+| 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
+| ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
+| spring.cloud.polaris.ratelimit.enabled          | true                       |否| 是否开启服务限流   |
 

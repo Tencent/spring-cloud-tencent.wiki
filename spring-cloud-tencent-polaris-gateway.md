@@ -1,47 +1,43 @@
 # Spring Cloud Tencent Polaris Gateway
 
-## Module Introduction
+## 模块简介
 
-```spring-cloud-tencent-polaris-gateway``` is used in Spring Cloud project joint with 
-[Polaris](https://github.com/PolarisMesh/polaris)'s Polaris Gateway component.
-You can use Polaris's extension microservice gateway features by importing dependency.
+```spring-cloud-tencent-polaris-gateway```是用于Spring Cloud项目对接服务治理平台[Polaris](https://github.com/PolarisMesh/polaris)的微服务网关模块。
+您可以通过引入依赖即可使用Polaris拓展的微服务网关功能。
 
-## Features Instruction
+## 功能介绍
 
-### Metadata Delivery
+### 元数据传递
 
-Support metadata delivery between gateways and microservices.
+支持网关和微服务之间的元数据传递。
 
-### Gateway RateLimit
+### 网关限流
 
-Support rate limit of gateway routing to the corresponding micro-service.
+支持网关转发对应微服务过程的服务限流。
 
-## User Guide
+## 快速入门
 
-This chapter will explain how to use Spring Cloud Tencent Polaris Gateway's features in the Spring Cloud project. 
-Before starting MicroService, one needs to launch Polaris. 
-Please refer to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started).
+本章节将介绍如何最简单地在Spring Cloud项目中使用Spring Cloud Tencent Polaris Gateway的功能。
+启动微服务之前，需要启动Polaris，具体启动方式参考[Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)。
 
-1. You can add ```spring-cloud-tencent-polaris-gateway``` in your project to use Polaris's microservice gateway extension features
-(meaning you still need to add microservice gateway modules yourself, such as zuul, spring-cloud-gateway). 
-For example, in Maven's project, add listed configurations in pom:
+1. 您可以在项目中加入```spring-cloud-tencent-polaris-gateway```依赖即可使用Polaris的微服务网关拓展功能（意味着您还是需要自行添加微服务网关模块，如zuul、spring-cloud-gateway）。如Maven项目中，在pom中添加如下配置：
 
 ```XML
+
 <dependency>
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-tencent-polaris-gateway</artifactId>
 </dependency>
 ```
 
-2. For further instructions, please refer to  [Polaris Gateway Example](../../../../spring-cloud-tencent-examples/polaris-gateway-example/README.md).
+2. 更加详细的使用方法参考 [Polaris Gateway Example](../../../../spring-cloud-tencent-examples/polaris-gateway-example/README-zh.md)。
 
-## Feature Usage
+## 功能使用
 
-### Metadata Delivery
+### 元数据传递
 
-Because making use of ```spring-cloud-tencent-metadata```, please refer to [Spring Cloud Tencent Metadata](spring-cloud-tencent-metadata.md).
+其依赖的是```spring-cloud-tencent-metadata```模块的功能，因此使用上参考[Spring Cloud Tencent Metadata](spring-cloud-tencent-metadata.md)即可。
 
-### Gateway RateLimit
+### 网关限流
 
-Because making use of ```spring-cloud-starter-tencent-polaris-ratelimit```, please refer to [Spring Cloud Tencent Metadata](spring-cloud-tencent-polaris-ratelimit.md).
-
+其依赖的是```spring-cloud-starter-tencent-polaris-ratelimit```模块的功能，因此使用上参考[Polaris RateLimit](spring-cloud-tencent-polaris-ratelimit.md)即可。

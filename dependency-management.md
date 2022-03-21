@@ -1,6 +1,6 @@
-# dependencyManagement
+# 依赖管理
 
-if you want to use Spring Cloud Tencent micro-service software development kit, you can depend on the bom as below, add code as below at ```<dependencyManagement>``` in pom.xml. Going forward, continue using dependencies in bom no longer needs version number.
+如果您想使用Spring Cloud Tencent微服务开发套件，您可以直接依赖以下bom，即在pom.xml的<dependencyManagement>中添加如下代码。后续使用bom下的依赖无需带版本号即可引入。
 
 ```xml
 <dependencyManagement>
@@ -15,4 +15,3 @@ if you want to use Spring Cloud Tencent micro-service software development kit, 
     </dependencies>
 </dependencyManagement>
 ```
-

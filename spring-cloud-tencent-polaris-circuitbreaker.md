@@ -1,30 +1,30 @@
-# Spring Cloud Starter Tencent Polaris CircuitBreaker
+# Polaris CircuitBreaker
 
-## Module Introduction
+## 模块简介
 
-```spring-cloud-starter-tencent-polaris-circuitbreaker```is applied to Spring
-Cloud project joint with [Polaris](https://github.com/polarismesh)'s CircuitBreaker module you can get cloud service engine's rate limit ability by introducing dependency. Recommended using with ```spring-cloud-starter-tencent-polaris-discovery```.
+```spring-cloud-starter-tencent-polaris-circuitbreaker```是用于Spring
+Cloud项目对接服务治理平台[Polaris](https://github.com/polarismesh)的故障熔断模块。
+您可以通过引入依赖即可获得对微服务架构的服务限流能力。建议与```spring-cloud-starter-tencent-polaris-discovery```配合使用。
 
-## Key Features
+## 功能介绍
 
-### Failed Node CircuitBreaker
+### 故障节点熔断
 
-Failed instance circuitbreak can achieve caller service's immediate auto-block high failure rate command instance, and set timed task to conduct live probing. When the recover status is achieved, one can start half recovery. After half recovery, release a few request to test probing. Identify the recovery status from the probing result.
+故障实例熔断能实现主调方迅速自动屏蔽错误率高或故障的服务实例，并启动定时任务对熔断实例进行探活。在达到恢复条件后对其进行半开恢复。在半开恢复后，释放少量请求去进行真实业务探测。并根据真实业务探测结果去判断是否完全恢复正常。
 
-### CircuitBreaker Strategy
+### 熔断策略
+- 故障比例熔断：当服务实例在上一个时间窗（默认1分钟）内，通过的请求量达到或超过最小请求阈值（默认10个），且错误率达到或超过故障比率阈值（默认50%），实例会进入隔离状态。故障比率的阈值范围是 [0.0, 1.0]，代表 0% - 100%。
+- 连续故障熔断：当实例在上一个时间窗（默认1分钟）内，连续失败的请求数达到或者超过连续故障阈值（默认10个），实例会进入隔离状态。
+- 熔断隔离时间：默认隔离30s，支持可配置。
 
-- Failed ratio circuitbreak: when command instance at a service window (default one minute) request rate has reached or passed the minimum request threshold (default 10), and failure rate reached or passed failure ratio threshold (default 50%), instance will enter insolation state. Failure rate threshold range is [0.0, 1.0] , represent 0% - 100%.
-- continuous failure circuitbreak: when command instance at a service window (default), continuous failure request reached or exceeded failure threshold (default 10), instance will inter insolation state.
-- circuitbreak insolation time: default 30 seconds, support configuration
+相关配置请参考[PolarisJava使用文档](https://github.com/PolarisMesh/polaris-java)
 
-For configuration, please refer to [Polaris CircuitBreaker](https://github.com/polarismesh)
+## 快速入门
 
-## User Guide
+本章节将介绍如何最简单地在Spring Cloud项目中使用Polaris
+CircuitBreaker的功能。启动微服务之前，需要启动Polaris，具体启动方式参考[Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)。
 
-This chapter will explain how to use Polaris in Spring Cloud project in the simplest way.
-CircuitBreaker's feature. Before starting MicroService, one needs to launch Polaris. Please refer to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started).
-
-1. You can add ```spring-cloud-starter-tencent-polaris-circuitbreaker``` 's dependencies in your project to use CircuitBreaker features. For example, in Maven's project, add listed configurations in pom:
+1. 您可以在项目中加入```spring-cloud-starter-tencent-polaris-circuitbreaker```依赖即可使用故障熔断的特性。如Maven项目中，在pom中添加如下配置：
 
 ```XML
 <dependency>
@@ -33,11 +33,11 @@ CircuitBreaker's feature. Before starting MicroService, one needs to launch Pola
 </dependency>
 ```
 
-2. For further instructions, please refer to  [Polaris CircuitBreaker Example](../../../../spring-cloud-tencent-examples/polaris-circuitbreaker-example/README.md).
+2. 更加详细的使用方法参考 [Polaris CircuitBreaker Example](../../../../spring-cloud-tencent-examples/polaris-circuitbreaker-example/README-zh.md)。
 
-## Configuration List
+## 配置列表
 
-| Configuration Key                           | default | Must Fill | Configuration Instruction    |
-| ------------------------------------------- | ------- | --------- | ---------------------------- |
-| spring.cloud.polaris.circuitbreaker.enabled | true    | false     | Whether turn on CircuitBreak |
+| 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
+| ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
+| spring.cloud.polaris.circuitbreaker.enabled    | true                      |否| 是否开启故障熔断   |
 
