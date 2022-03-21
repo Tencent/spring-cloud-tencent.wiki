@@ -1,15 +1,27 @@
 # Spring Cloud Tencent
 
-## Introduction
+Spring Cloud和腾讯开源中间件的集成方案。
 
-Spring Cloud Tencent contains components distributed micro-service applications need during developing phase, developers that built their key architectures based on Spring Cloud can use these components
+## 介绍
 
-Based on Spring Cloud Tencent, you only need a small configuration to launch Spring Cloud and micro-service's joint solutions.
+Spring Cloud Tencent包含了分布式应用微服务开发过程中所需的组件，基于 Spring Cloud 框架的开发者可以使用这些组件快速进行分布式应用的开发。
 
-## Key Features
+## 主要功能
 
-* **Service Registration and Discovery**: Based on Spring Cloud's discovery and registration standard.
-* **Service Routing and LoadBalancer**: Based on ribbon's API port, provide dynamic routing and load balancing use cases.
-* **CircuitBreaker Node**: Support circuitbreaker auto-reset ability, ensure the reliability of distributed server
-* **Rate Limiter**: Support rate limit of microservice and gateway, ensure the stability of backend, one can configure policies and traffic data from the control panel
-* **Metadata Delivery**: Support metadata delivery between gateways and microservices.
+* **服务注册与发现**：基于 Spring Cloud Common的标准进行微服务的注册与发现。
+* **服务路由与负载均衡**：基于 Ribbon 的接口标准，提供场景更丰富的动态路由以及负载均衡的能力。
+* **故障节点熔断**：提供故障节点的熔断剔除以及主/被动探测恢复的能力，保证分布式服务的可靠性。
+* **服务限流**：支持微服务被调接入层和网关主动调用的限流功能，保证后台微服务稳定性，可通过控制台动态配置规则，及查看流量监控数据。
+* **元数据传递**: 支持网关及微服务应用之间的自定义元数据传递。
+
+# 目录
+
+- 开发文档
+  - [引入依赖](https://github.com/Tencent/spring-cloud-tencent/wiki/dependency-management.md)
+  - [使用服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-discovery.md)
+  - [使用服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit.md)
+  - [使用服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker.md)
+  - [使用元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata.md)
+
+- 最佳实践
+  - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/)
