@@ -1,5 +1,3 @@
-# Polaris CircuitBreaker
-
 ## 模块简介
 
 ```spring-cloud-starter-tencent-polaris-circuitbreaker```是用于 Spring
