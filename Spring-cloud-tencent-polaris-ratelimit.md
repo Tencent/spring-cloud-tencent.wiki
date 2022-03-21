@@ -1,5 +1,3 @@
-# Polaris RateLimit
-
 ## 模块简介
 
 ```spring-cloud-starter-tencent-polaris-ratelimit```是用于 Spring
