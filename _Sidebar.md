@@ -1,4 +1,4 @@
-- 文档
+
   - 使用文档
     - [引入依赖](https://github.com/Tencent/spring-cloud-tencent/wiki/dependency-management)
     - [使用服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-discovery)
@@ -16,7 +16,7 @@
   - 最佳实践
     - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/)
 
-- Documents
+
   - Usage Documents
     - [Dependency Management](https://github.com/Tencent/spring-cloud-tencent/wiki/dependency-management-en)
     - [Discovery](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-discovery-en)
