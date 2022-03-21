@@ -1,7 +1,7 @@
 # Spring Cloud Tencent
 
 ## 介绍
-Spring Cloud Tencent 是腾讯内部长期实践沉淀的微服务解决方案整合 Spring Cloud 生态的产物。例如结合[北极星](https://github.com/polarismesh)提供一整套统一服务发现和服务治理能力等。基于 Spring Cloud 框架的开发者可以使用 Spring Cloud Tencent 套件快速进行分布式应用的开发。
+Spring Cloud Tencent 是腾讯内部长期实践沉淀的微服务解决方案整合 Spring Cloud 生态的产物。例如结合[北极星](https://github.com/polarismesh)提供一整套统一服务发现和服务治理能力。基于 Spring Cloud 框架的开发者可以使用 Spring Cloud Tencent 套件快速进行分布式应用的开发。
 
 ## 主要功能
 
