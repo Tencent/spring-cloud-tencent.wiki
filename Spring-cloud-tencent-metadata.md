@@ -1,3 +1,31 @@
+# Spring Cloud Tencent Metadata
+
+## 模块简介
+
+`spring-cloud-tencent-metadata`是用于 Spring Cloud Tencent中元数据存储与服务上下游传递的模块。
+
+## 详细说明
+
+1. 元数据保存于`InheritableThreadLocal.class`实现的上下文中，可被子线程共享。
+2. 元数据包括自定义元数据与系统元数据。
+3. 自定义元数据。
+- 自定义元数据分为否可传递，使用者可以在配置文件中设置可以被传递的元数据Key列表，如下所示。`content`为该应用运行时会读取的元数据Map，而`transitive`为该应用将要向下游传递的元数据Key列表。因此，`(a,1)`将会被传递到下游服务，而`(b,2)`不会被传递。
+```yml
+spring:
+  cloud:
+    tencent:
+      metadata:
+        content:
+          a: 1
+          b: 2
+        transitive:
+          - a
+```
+- 向下游传递的元数据可以由用户自定义interceptor直接写在Header内，Key为`SCT-CUSTOM-METADATA`，最后由spring-cloud-tencent-metadata自带的interceptor合并可传递元数据，传到下游微服务中。
+
+4. 系统元数据。
+系统元数据为Spring Cloud Tencent自身需要使用的元数据，包括自身的命名空间、服务名、被调接口、对端命名空间、对端服务名、对端接口等。该元数据不会被传递到下游服务。系统元数据将在ServletFilter或者ReactiveFilter中被初始化，即服务收到请求后，会在上下文初始化系统元数据。
+
 ## 使用方式
 
 ### 可传递的自定义 metadata
