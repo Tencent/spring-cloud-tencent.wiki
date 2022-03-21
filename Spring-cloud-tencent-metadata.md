@@ -1,5 +1,3 @@
-# Spring Cloud Tencent Metadata
-
 ## 使用方式
 
 ### 可传递的自定义 metadata
