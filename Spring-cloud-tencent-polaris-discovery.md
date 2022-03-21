@@ -1,5 +1,3 @@
-# Polaris Discovery
-
 ## 模块简介
 
 ```spring-cloud-starter-tencent-polaris-discovery```是用于 Spring
