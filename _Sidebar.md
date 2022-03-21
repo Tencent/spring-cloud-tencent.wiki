@@ -1,12 +1,12 @@
 - 文档
-  - 开发文档
+  - 使用文档
     - [引入依赖](https://github.com/Tencent/spring-cloud-tencent/wiki/dependency-management)
     - [使用服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-discovery)
     - [使用服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit)
     - [使用服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker)
     - [使用元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata)
   
-  - 示例代码说明
+  - 示例代码
     - [快速入门示例](https://github.com/Tencent/spring-cloud-tencent/wiki/quick-start-example)
     - [服务限流示例](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example)
     - [服务熔断示例](https://github.com/Tencent/spring-cloud-tencent/wiki/circuitbreaker-example)
