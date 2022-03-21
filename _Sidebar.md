@@ -17,7 +17,7 @@
     - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/)
 
 - Documents
-  - Development Documents
+  - Usage Documents
     - [Dependency Management](https://github.com/Tencent/spring-cloud-tencent/wiki/dependency-management-en)
     - [Discovery](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-discovery-en)
     - [Rate Limiter](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit-en)
