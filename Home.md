@@ -1,6 +1,6 @@
 # Spring Cloud Tencent
 
-Spring Cloud和腾讯开源中间件的集成方案。
+Spring Cloud 和腾讯开源中间件的集成方案。
 
 ## 介绍
 

@@ -5,9 +5,16 @@
     - [使用服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit)
     - [使用服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker)
     - [使用元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata)
+  
+  - 示例代码说明
+    - [快速入门示例](https://github.com/Tencent/spring-cloud-tencent/wiki/quick-start-example)
+    - [服务限流示例](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example)
+    - [服务熔断示例](https://github.com/Tencent/spring-cloud-tencent/wiki/circuitbreaker-example)
+    - [网关示例](https://github.com/Tencent/spring-cloud-tencent/wiki/gateway-example)
+
 
   - 最佳实践
-    - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki)
+    - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/)
 
 - Documents
   - Development Documents
@@ -16,3 +23,9 @@
     - [Rate Limiter](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit-en)
     - [CircuitBreaker](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker-en)
     - [Meatadata Delivery](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata-en)
+
+  - Example Documents
+    - [Quick Start Example](https://github.com/Tencent/spring-cloud-tencent/wiki/quick-start-example-en)
+    - [Rate Limite Example](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example-en)
+    - [CircuitBreaker Example](https://github.com/Tencent/spring-cloud-tencent/wiki/circuitbreaker-example-en)
+    - [Gateway Example](https://github.com/Tencent/spring-cloud-tencent/wiki/gateway-example-en)
