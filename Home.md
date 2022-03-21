@@ -23,5 +23,11 @@ Spring Cloud Tencent包含了分布式应用微服务开发过程中所需的组
   - [使用服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker)
   - [使用元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata)
 
+- 示例代码说明
+  - [快速入门示例](https://github.com/Tencent/spring-cloud-tencent/wiki/quick-start-example)
+  - [服务限流示例](https://github.com/Tencent/spring-cloud-tencent/wiki/ratelimit-example)
+  - [服务熔断示例](https://github.com/Tencent/spring-cloud-tencent/wiki/circuitbreaker-example)
+  - [网关示例](https://github.com/Tencent/spring-cloud-tencent/wiki/gateway-example)
+
 - 最佳实践
   - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/)

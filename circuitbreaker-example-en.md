@@ -21,13 +21,13 @@ spring:
       address: ${ip}:${port}
 ```
 
-###Launching Example
+### Launching Example
 
-###Launching Polaris Backend Service
+### Launching Polaris Backend Service
 
 Reference to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
-####Launching Application
+#### Launching Application
 
 Note, because verification is needed for circuit-break feature, therefore, one needs to deploy more than two invoked services (two deployment in this example)
 
@@ -57,9 +57,9 @@ java -jar ${app.jar}
 
 Launch application, change ${app.jar} to jar's package name
 
-##Verify
+## Verify
 
-####Feign Invoke
+#### Feign Invoke
 
 Execute the following orders to invoke Feign, the logic is ```ServiceB``` has an abnormal signal
 
