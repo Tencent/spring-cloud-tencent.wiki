@@ -48,7 +48,7 @@ MetadataContextHolder.get().putSystemMetadata(KEY, VALUE);
 MetadataContextHolder.get().putAllSystemMetadata(ANOTHER_MAP);
 ```
 
-- 系统metadata映射表的key如下所示：
+- 系统 metadata 映射表的 key 如下所示：
 - LOCAL_NAMESPACE
 - LOCAL_SERVICE
 - LOCAL_PATH
