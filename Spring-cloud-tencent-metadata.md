@@ -28,7 +28,7 @@ MetadataContextHolder.get().putAllTransitiveCustomMetadata(ANOTHER_MAP);
 
 > 系统 metadata 不可被传递。
 
-- 获取只读的所有系统 metadat a的映射表
+- 获取只读的所有系统 metadata 的映射表
 ```
 Map<String, String> systemMetadataMap = MetadataContextHolder.get().getAllSystemMetadata();
 ```
