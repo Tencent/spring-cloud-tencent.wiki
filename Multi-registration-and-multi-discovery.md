@@ -83,7 +83,7 @@ spring:
     name: DiscoveryCalleeService
   cloud:
     polaris:
-      address: grpc://127.0.0.1:8091
+      address: grpc://127.0.0.1:8091 # 需修改为真实的 Polaris 服务地址
       discovery:
         ip-address: 127.0.0.1
     consul:
