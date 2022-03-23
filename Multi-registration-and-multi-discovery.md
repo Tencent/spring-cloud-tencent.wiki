@@ -1,13 +1,14 @@
 # 多注册与多发现
 
-当使用者想要使用多个服务注册中心，或者是想从其他注册中心平滑迁移到 [Polaris](https://github.com/PolarisMesh/polaris) 时，必然存在单个服务进行多注册和多发现的场景。借助封装好 [polaris-java] 提供的多注册和多发现的功能，使用者可以轻松地实现该场景。
+当使用者想要使用多个服务注册中心，或者是想从其他注册中心平滑迁移到 [Polaris](https://github.com/PolarisMesh/polaris) 时，一种方式实现方式是在客户端侧多注册多发现。为了实现多注册多发现的能力，同时尽可能的对业务无侵入。[polaris-java-sdk] 封装了多注册多发现的功能，使用者可以轻松地实现该场景。
 
-**注意：**目前仅支持 Polarisi 与 Consul 的多注册和多发现。
+> 目前仅支持 Polarisi 与 Consul 的多注册和多发现。
 
 ## 方案设计
 
-为满足原有使用者平滑迁移的诉求，该方案将读取 Polaris 以外服务注册中心原本设定于 Spring Cloud 的主要配置，排除 Polaris 不兼容的功能配置。同时，所有的注册中心将默认使用心跳上报的方式进行健康检查，与 Polaris 相同。
+![image](https://user-images.githubusercontent.com/4991116/159690456-c6597923-1b75-4bdc-bca9-893ce6fafbd1.png)
 
+如上图所示，polaris-java-sdk 实现了多注册多发现的能力，业务应用只需对接 polaris 的服务发现能力即可。但是需要注意的是，polaris-java-sdk 需要知道 consul 的相关信息，所以业务应用还需要增加 consul 相关的配置。
 
 ## 使用方式
 
@@ -69,7 +70,10 @@ Consider marking one of the beans as @Primary, updating the consumer to accept m
 ### 第三步：修改 application.yml 配置
 
 1. 配置完整的 spring cloud polaris discovery 配置
-2. 配置完整的 spring cloud consul discovery 配置，注意需要打开所有的开关，包括：spring.cloud.consul.enabled, spring.cloud.consul.discovery.register,spring.cloud.consul.discovery.enabled, 
+2. 配置完整的 spring cloud consul discovery 配置，注意需要打开所有的开关，包括：
+   *  spring.cloud.consul.enabled
+   *  spring.cloud.consul.discovery.register
+   *  spring.cloud.consul.discovery.enabled
 
 一份配置的样例如下所示：
 
