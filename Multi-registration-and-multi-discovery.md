@@ -75,7 +75,7 @@ Consider marking one of the beans as @Primary, updating the consumer to accept m
    *  spring.cloud.consul.discovery.register
    *  spring.cloud.consul.discovery.enabled
 
-一份配置的样例如下所示：
+一份完整配置的样例如下所示：
 
 ```yml
 spring:
