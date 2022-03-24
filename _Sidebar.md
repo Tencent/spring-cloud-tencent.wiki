@@ -16,6 +16,9 @@
   - 最佳实践
     - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
 
+  - 开发文档
+    - [项目概览](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-cloud-tencent-%E9%A1%B9%E7%9B%AE%E8%AF%B4%E6%98%8E)
+
 
   - Usage Documents
     - [Dependency Management](https://github.com/Tencent/spring-cloud-tencent/wiki/dependency-management-en)
