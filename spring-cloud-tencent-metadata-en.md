@@ -2,7 +2,9 @@
 
 ## Module Introduction
 
-`spring-cloud-tencent-metadata` is a module for metadata storage and service upstream and downstream transfer in Spring Cloud Tencent.
+The metadata management in Spring Cloud Tencent is divided into two parts: reading/writing and upstream/downstream transmission. The metadata reading/writing part is in the `spring-cloud-tencent-common` module.The upstream/downstream transfer of metadata is in the `spring-cloud-starter-tencent-metadata-transfer` module. 
+Therefore, if you need to use metadata upstream/downstream transfer, you need to introduce the `spring-cloud-starter-tencent-metadata-transfer` module,
+metadata read and write is introduced by default, because metadata is used by various modules of Spring Cloud Tencent.
 
 ## Detailed description
 

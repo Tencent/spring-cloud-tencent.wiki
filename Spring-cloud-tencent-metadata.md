@@ -2,7 +2,9 @@
 
 ## 模块简介
 
-`spring-cloud-tencent-metadata`是用于 Spring Cloud Tencent中元数据存储与服务上下游传递的模块。
+Spring Cloud Tencent中元数据管理分为读写与上下游传递两部分，其中元数据读写部分处在`spring-cloud-tencent-common`模块，
+而元数据上下游传递处在`spring-cloud-starter-tencent-metadata-transfer`模块。因此，如果需要使用元数据上下游传递时，需要引入`spring-cloud-starter-tencent-metadata-transfer`模块，
+而元数据读写是默认引入的，因为元数据被Spring Cloud Tencent各个模块使用。
 
 ## 详细说明
 
