@@ -30,6 +30,15 @@ spring:
 
 ## 使用方式
 
+### 系统属性
+
+> 一些常用的系统属性，包含于`MetadataContext`的静态变量中。
+
+```
+MetadataContext.LOCAL_NAMESPACE
+MetadataContext.LOCAL_SERVICE
+```
+
 ### 可传递的自定义 metadata
 
 > 可以从主调方传递给被调方的 metadata
@@ -79,9 +88,6 @@ MetadataContextHolder.get().putAllSystemMetadata(ANOTHER_MAP);
 ```
 
 - 系统 metadata 映射表的 key 如下所示：
-- LOCAL_NAMESPACE
-- LOCAL_SERVICE
-- LOCAL_PATH
 - PEER_NAMESPACE
 - PEER_SERVICE
 - PEER_PATH

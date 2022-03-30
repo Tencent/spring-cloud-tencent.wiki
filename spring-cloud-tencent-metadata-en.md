@@ -30,6 +30,15 @@ The system metadata is the metadata that Spring Cloud Tencent needs to use, incl
 
 ## Usage
 
+### System variables.
+
+> Some commonly used system properties are contained in the static variables of `MetadataContext`.
+
+```
+MetadataContext.LOCAL_NAMESPACE
+MetadataContext.LOCAL_SERVICE
+```
+
 ### Transitive Custom Metadata
 
 > Transitive custom metadata can be transferred from caller to callee.
@@ -79,9 +88,6 @@ MetadataContextHolder.get().putAllSystemMetadata(ANOTHER_MAP);
 ```
 
 - Map key list:
-- LOCAL_NAMESPACE
-- LOCAL_SERVICE
-- LOCAL_PATH
 - PEER_NAMESPACE
 - PEER_SERVICE
 - PEER_PATH
