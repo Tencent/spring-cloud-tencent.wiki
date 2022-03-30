@@ -1,6 +1,6 @@
 
   - 使用文档
-    - [引入依赖](https://github.com/Tencent/spring-cloud-tencent/wiki/dependency-management)
+    - [版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86)
     - [使用服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-discovery)
     - [使用服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit)
     - [使用服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker)
