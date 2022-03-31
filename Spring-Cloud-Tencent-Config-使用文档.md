@@ -133,3 +133,13 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 ## 第六步：启动应用
 
 到此接入 Spring Cloud Tencent Config 即已完成。
+
+# 实现动态刷新配置能力
+
+Spring Cloud 通过在配置变更的时候，重建 Bean 的方式实现动态刷新能力。通过以下两个步骤即可实现刷新能力:
+
+## 步骤一：开启动态刷新开关（默认为打开状态）
+
+在 ```bootstrap.yml``` 里配置 ```spring.cloud.polaris.config.auto-refresh=true```
+
+## 步骤二：给 Bean 打上 ```@RefreshScope``` 注解
