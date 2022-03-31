@@ -9,3 +9,126 @@
 > 由于 Spring Cloud PropertySourceLoader SPI 是在 Bootstrap 阶段调用，所以 Polaris Config 相关的配置内容（例如Polaris 服务地址）需要放在 bootstrap.yml 文件里，而不能放在 application.yml 文件里，否则会初始化失败。
 
 # 快速入门
+
+本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Config 的功能。
+
+完整 Example 代码请参考：[polaris-config-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-config-example)
+
+## 第一步：准备 Polaris 服务端
+
+搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
+
+## 第二步：引入 Spring Cloud Tencent Discovery 依赖
+
+1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
+
+```` XML
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.tencent.cloud</groupId>
+            <artifactId>spring-cloud-tencent-dependencies</artifactId>
+            <version>1.2.0-Hoxton.SR9</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+````
+
+2. 引入 Spring Cloud Tencent Config Starter
+
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-polaris-config</artifactId>
+</dependency>
+```
+
+## 第三步：增加 Spring Cloud Tencent Config Starter 的配置文件
+
+1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+
+核心配置内容为配置北极星服务端地址以及注入的配置文件信息
+
+```yaml
+spring:
+  application:
+    name: ${application.name}
+  cloud:
+    polaris:
+      namespace: default # 全局 namespace 参数
+      config:
+        address: grpc://${修改为第一步部署的 Polaris 服务地址}:8093 # 注意配置中心端口和注册中心端口不同，默认注册中心为 8091 端口，配置中心为 8093 端口
+        auto-refresh: true # 当配置发布后，动态刷新 Spring 上下文，默认值为 true
+        groups:
+          - name: ${spring.application.name} # 注入配置的配置分组
+            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
+```
+
+## 第四步：代码里使用配置
+
+### 1. 通过 @Value 注入
+````
+	@Value("${timeout:1000}")
+	private int timeout;
+````
+
+### 2. 通过 ConfigurationProperties 注入
+````
+@Component
+@ConfigurationProperties(prefix = "teacher")
+public class Person {
+
+	private String name;
+
+	private int age;
+
+	String getName() {
+		return name;
+	}
+
+	void setName(String name) {
+		this.name = name;
+	}
+
+	int getAge() {
+		return age;
+	}
+
+	void setAge(int age) {
+		this.age = age;
+	}
+
+	@Override
+	public String toString() {
+		return "User{" + "name='" + name + '\'' + ", age=" + age + '}';
+	}
+
+}
+````
+
+## 第五步：在北极星控制台添加配置文件
+
+### 1. 创建 Namespace
+
+Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源，例如通常用于标识不同的环境、不同的集群。
+
+### 2. 创建配置文件分组
+
+北极星的配置文件分组概念为一组配置文件的集合，推荐把应用名作为一个分组名，例如在我们的示例中，新建一个 ``` polaris-config-example ``` 的分组。
+把 ```polaris-config-example``` 应用的配置文件都放在```polaris-config-example``` 分组下，这样便于配置管理。
+
+### 3. 创建并发布配置文件
+北极星配置中心的控制台，配置文件名可以通过 / 来按树状目录结构展示，树状结构可以清晰的管理配置文件。例如一个应用下分不同的模块，每个模块都有独立的一组配置文件，则可以创建 ``` module1/file1.properties```, ```module1/file2.yaml```, ```module2/file3.yaml```。
+
+> 注意：配置文件名强烈带文件后缀，例如 .properties .yaml .yml .json 等。因为客户端会通过文件名后缀来解析文件内容，如果客户端发现不认识的后缀名则默认当做 .properties 文件处理。
+
+配置好的实例如下图所示：
+
+![image](https://user-images.githubusercontent.com/4991116/161049516-fc846c0c-64e0-4162-8a18-81e6d68ce26d.png)
+
+## 第六步：启动应用
+
+到此接入 Spring Cloud Tencent Config 即已完成。
