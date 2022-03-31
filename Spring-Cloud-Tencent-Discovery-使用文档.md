@@ -13,7 +13,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 
 ## 第一步：准备 Polaris 服务端
 
-本地部署请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
+搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
 ## 第二步：引入 Spring Cloud Tencent Discovery 依赖
 
