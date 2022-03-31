@@ -1,4 +1,6 @@
-## 模块简介
+# 模块简介
+
+服务限流是最常见的一种服务自我保护措施之一
 
 ```spring-cloud-starter-tencent-polaris-ratelimit```是用于 Spring
 Cloud 项目对接服务治理平台 [Polaris](https://github.com/PolarisMesh/polaris) 的服务限流模块。
