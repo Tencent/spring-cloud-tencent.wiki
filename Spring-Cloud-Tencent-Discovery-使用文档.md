@@ -5,29 +5,17 @@
 Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发现和治理平台 [Polaris](https://github.com/PolarisMesh/polaris) .
 
 
-# 功能介绍
-
-## 服务注册与发现
-
-实现 Spring Cloud 定义的标准服务注册和发现接口。
-
-## 负载均衡
-
-负载均衡支持从满足本次转发要求的服务实例集中， 通过一定的均衡策略，选取一个实例返回给主调方，供主调方进行服务请求发送。负载均衡规则包括权重随机策略、权重响应时间策略和一致性哈希算法。
-
-Spring Cloud Tencent 的负载均衡实现通过对接 Spring Cloud Netflix Ribbon 或者 Spring Cloud LoadBalance 实现。
-
-## 快速入门
+# 快速入门
 
 本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Discovery 的功能。
 
 完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-discovery-example)
 
-### 第一步：准备 Polaris 服务端
+## 第一步：准备 Polaris 服务端
 
 本地部署请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)。
 
-### 第二步：引入 Spring Cloud Tencent Discovery 依赖
+## 第二步：引入 Spring Cloud Tencent Discovery 依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -55,7 +43,7 @@ Spring Cloud Tencent 的负载均衡实现通过对接 Spring Cloud Netflix Ribb
 </dependency>
 ```
 
-### 第三步：增加 Spring Cloud Tencent Discovery Starter 的配置文件
+## 第三步：增加 Spring Cloud Tencent Discovery Starter 的配置文件
 
 1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
 
@@ -79,7 +67,7 @@ global:
       sameAsBuiltin: true
 ```
 
-### 第四步：启动项目
+## 第四步：启动项目
 项目成功启动后，到 Polaris 控制台查看服务注册信息。如下图所示：
 
 ![image](https://user-images.githubusercontent.com/4991116/161026188-62cb1916-c071-4f0a-b7c7-f7f3b4baafdf.png)
