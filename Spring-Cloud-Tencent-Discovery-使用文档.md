@@ -2,7 +2,7 @@
 
 服务注册发现模块是 Spring Cloud Tencent 最核心的模块之一，实现了标准的 Spring Cloud Discovery SPI 接口。任何一个 Spring Cloud 标准应用都能快速平滑的使用 Spring Cloud Tencent Discovery。
 
-Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发现和治理平台 [Polaris](https://github.com/PolarisMesh/polaris) .
+Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发现和治理平台 [Polaris](https://github.com/PolarisMesh/polaris) 
 
 
 # 快速入门
@@ -13,7 +13,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 
 ## 第一步：准备 Polaris 服务端
 
-本地部署请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)。
+本地部署请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
 ## 第二步：引入 Spring Cloud Tencent Discovery 依赖
 
