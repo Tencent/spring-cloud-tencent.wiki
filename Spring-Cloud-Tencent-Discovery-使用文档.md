@@ -67,8 +67,8 @@ global:
       sameAsBuiltin: true
 ```
 
-## 第四步：启动项目
-项目成功启动后，到 Polaris 控制台查看服务注册信息。如下图所示：
+## 第四步：启动应用
+应用成功启动后，到 Polaris 控制台查看服务注册信息。如下图所示：
 
 ![image](https://user-images.githubusercontent.com/4991116/161026188-62cb1916-c071-4f0a-b7c7-f7f3b4baafdf.png)
 
