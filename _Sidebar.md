@@ -1,10 +1,11 @@
 
   - 使用文档
-    - [版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86)
-    - [使用服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Discovery-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
-    - [使用服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit)
-    - [使用服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker)
-    - [使用元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata)
+    - [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86)
+    - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Discovery-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+    - [配置中心](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Config-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+    - [服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-ratelimit)
+    - [服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-polaris-circuitbreaker)
+    - [元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/spring-cloud-tencent-metadata)
   
   - 示例代码
     - [快速入门示例](https://github.com/Tencent/spring-cloud-tencent/wiki/quick-start-example)
