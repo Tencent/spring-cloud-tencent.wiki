@@ -70,13 +70,13 @@ spring:
 ## 第四步：代码里使用配置
 
 ### 1. 通过 @Value 注入
-````
-	@Value("${timeout:1000}")
-	private int timeout;
+```` java
+@Value("${timeout:1000}")
+private int timeout;
 ````
 
 ### 2. 通过 ConfigurationProperties 注入
-````
+````java
 @Component
 @ConfigurationProperties(prefix = "teacher")
 public class Person {
