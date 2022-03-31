@@ -111,8 +111,6 @@ global:
 | spring.cloud.polaris.discovery.instance-enabled | true                       | 否    | 当前微服务实例是否可以被访问            |
 | spring.cloud.polaris.discovery.token            | 无                          | 否    | 鉴权 Token                   |
 | spring.cloud.polaris.discovery.version          | null                       | 否    | 微服务版本                     |
-| spring.cloud.polaris.protocol                   | null                       | 否    | 微服务协议类型                   |
-| spring.cloud.polaris.weight                     | 100                        | 否    | 微服务权重                     |
-| spring.cloud.loadbalancer.polaris.enabled       | true                       | 否    | 是否开启负载均衡                  |
-| spring.cloud.loadbalancer.polaris.strategy      | weighted_random            | 否    | 负载均衡策略                    |
+| spring.cloud.polaris.discovery.protocol                   | null                       | 否    | 微服务协议类型                   |
+| spring.cloud.polaris.discovery.weight                     | 100                        | 否    | 微服务权重                     |
 
