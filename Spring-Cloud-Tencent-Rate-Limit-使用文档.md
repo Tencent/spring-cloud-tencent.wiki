@@ -1,0 +1,97 @@
+# 模块简介
+
+服务限流是最常见的一种服务自我保护措施之一，防止流量洪峰打垮服务。Spring Cloud Tencent Rate Limit 模块内置了针对 Spring Web 和 Spring WebFlux 场景的限流 Filter，结合 [Polaris](https://github.com/polarismesh/polaris) 的限流功能帮忙业务快速接入限流能力。
+
+支持的限流场景包括：
+
+1. 服务级限流
+2. 根据 path 限流
+3. 根据 Request 中的 QueryParam、Header 等参数细粒度限流
+
+如果您对源码感兴趣，可以查看核心限流 Filter 实现类 [RateLimitFilter](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-starter-tencent-polaris-ratelimit/src/main/java/com/tencent/cloud/polaris/ratelimit/filter)
+
+# 快速入门
+
+本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent RateLimit 的功能。
+完整的 Example 代码请参考：[polaris-ratelimit-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-ratelimit-example)
+
+## 第一步：准备 Polaris 服务端
+
+搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
+
+## 第二步：引入 Spring Cloud Tencent Rate Limit 依赖
+
+1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
+
+```` XML
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.tencent.cloud</groupId>
+            <artifactId>spring-cloud-tencent-dependencies</artifactId>
+            <version>1.2.0-Hoxton.SR9</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+````
+
+2. 引入 Spring Cloud Tencent Rate Limit Starter
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-polaris-ratelimit</artifactId>
+</dependency>
+```
+
+## 第三步：增加 Spring Cloud Tencent Rate Limit Starter 的配置文件
+
+1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+
+```yaml
+spring:
+  application:
+    name: ${application.name}
+  cloud:
+    polaris:
+      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
+```
+
+## 第四步：配置限流规则
+
+您可以在北极星控制台动态配置限流规则。
+
+### 4.1 创建服务
+
+如果您没有使用 Spring Cloud Tencent Discovery 能力，则需要在控制台手工创建服务信息。如下图所示：
+![image](https://user-images.githubusercontent.com/4991116/161224002-7b4406a5-2118-45c1-a193-e363b3e986d9.png)
+
+### 4.2 创建限流规则
+
+1. 点击服务名进入服务主页
+2. 切换到 ```服务限流``` tab
+3. 创建规则
+4. 按要求填写规则内容
+
+![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
+
+## 第五步：启动应用
+
+应用启动成功后，访问应用的 http 接口，测试限流是否生效。如果请求被限流将会返回以下内容：
+
+```
+The request is deny by rate limit because the throttling threshold is reached
+```
+
+HttpCode 为 429
+
+至此即已完成限流的接入。
+
+# 配置列表
+
+| 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
+| ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
+| spring.cloud.polaris.ratelimit.enabled          | true                       |否| 是否开启服务限流   |
+
