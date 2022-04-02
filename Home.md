@@ -1,5 +1,4 @@
 # Spring Cloud Tencent
-## 简介
 
 Spring Cloud Tencent 是腾讯开发维护的一站式微服务解决方案。
 
