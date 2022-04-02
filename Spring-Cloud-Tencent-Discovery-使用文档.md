@@ -56,17 +56,6 @@ spring:
       address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
 ```
 
-2. 如果您部署的是单机版 Polaris，您需要在项目中添加如下 Polaris 配置文件（../resources/polaris.yml）：
-
-```yaml
-global:
-  system:
-    discoverCluster:
-      sameAsBuiltin: true
-    healthCheckCluster:
-      sameAsBuiltin: true
-```
-
 ## 第四步：启动应用
 应用成功启动后，到 Polaris 控制台查看服务注册信息。如下图所示：
 
