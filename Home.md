@@ -32,3 +32,7 @@ Sring Cloud Tencent 提供的能力包括但不限于：
 
 - 最佳实践
   - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
+
+- 开发文档
+  - [项目结构概览](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
+  - [参与共建](https://github.com/Tencent/spring-cloud-tencent/wiki/Contributing)
