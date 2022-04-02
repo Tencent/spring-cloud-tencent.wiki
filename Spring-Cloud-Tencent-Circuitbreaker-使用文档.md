@@ -41,11 +41,11 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 </dependencyManagement>
 ````
 
-1. 主调方和被调方都引入 Spring Cloud Tencent Discovery 依赖
+### 1. 主调方和被调方都引入 Spring Cloud Tencent Discovery 依赖
 
 因为熔断能力依赖服务发现能力，所以需要主调方和被调方都引入 Spring Cloud Tencent Discovery 依赖。
 
-1.1 引入 Spring Cloud Tencent Discovery Starter
+#### 1.1 引入 Spring Cloud Tencent Discovery Starter
 
 ```XML
 <dependency>
@@ -54,7 +54,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 </dependency>
 ```
 
-2. 主调方引入 Spring Cloud Tencent Circuitbreaker 依赖
+### 2. 主调方引入 Spring Cloud Tencent Circuitbreaker 依赖
 
 ```XML
 <dependency>
