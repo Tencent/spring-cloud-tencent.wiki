@@ -15,21 +15,89 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 
 # 快速入门
 
-本章节将介绍如何最简单地在 Spring Cloud 项目中使用 Polaris
-CircuitBreaker 的功能。启动微服务之前，需要启动 Polaris，具体启动方式参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)。
+本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Circuitbreaker 的功能。
 
-1. 您可以在项目中加入```spring-cloud-starter-tencent-polaris-circuitbreaker```依赖即可使用故障熔断的特性。如 Maven 项目中，在 pom 中添加如下配置：
+完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-circuitbreaker-example)
+
+## 第一步：准备 Polaris 服务端
+
+搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
+
+## 第二步：引入 Spring Cloud Tencent Discovery 和 Spring Cloud Tencent Circuitbreaker 依赖
+
+参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
+
+```` XML
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.tencent.cloud</groupId>
+            <artifactId>spring-cloud-tencent-dependencies</artifactId>
+            <version>1.2.0-Hoxton.SR9</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+````
+
+1. 主调方和被调方都引入 Spring Cloud Tencent Discovery 依赖
+
+因为熔断能力依赖服务发现能力，所以需要主调方和被调方都引入 Spring Cloud Tencent Discovery 依赖。
+
+1.1 引入 Spring Cloud Tencent Discovery Starter
 
 ```XML
 <dependency>
     <groupId>com.tencent.cloud</groupId>
-    <artifactId>spring-cloud-starter-tencent-polaris-circuitbreaker</artifactId>
+    <artifactId>spring-cloud-starter-tencent-polaris-discovery</artifactId>
 </dependency>
 ```
 
-2. 更加详细的使用方法参考 [Polaris CircuitBreaker Example](https://github.com/Tencent/spring-cloud-tencent/wiki/circuitbreaker-example)。
+2. 主调方引入 Spring Cloud Tencent Circuitbreaker 依赖
 
-## 配置列表
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-circuitbreaker-discovery</artifactId>
+</dependency>
+```
+
+## 第三步：增加 Spring Cloud Tencent Discovery Starter 的配置文件
+
+1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+
+```yaml
+spring:
+  application:
+    name: ${application.name}
+  cloud:
+    polaris:
+      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
+```
+
+## 第四步：启动应用
+应用成功启动后，到 Polaris 控制台查看服务注册信息。如下图所示：
+
+![image](https://user-images.githubusercontent.com/4991116/161026188-62cb1916-c071-4f0a-b7c7-f7f3b4baafdf.png)
+
+## 第五步：验证
+
+为了验证熔断能力，被调端至少启动两个实例。提供的 [polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-circuitbreaker-example) 中 ```example-b``` 模拟正常的服务，```example-b2``` 模拟异常的服务。
+
+测试主调方向被调方发起服务调用，前几个请求会出现往有问题的服务发起调用，这时候会触发熔断，后面的请求都只会往正常的服务发起调用。
+
+到此接入 Spring Cloud Tencent Circuitbreaker 即已完成。
+
+# 调整熔断参数配置
+
+Polaris 控制台提供了动态下发熔断配置的能力，如下图所示可以根据自身业务的实际场景调整参数。
+
+![image](https://user-images.githubusercontent.com/4991116/161363924-49d8988b-cf25-485c-a5c4-075f1075f7d9.png)
+
+> 注意：熔断规则需要配置在被调方的服务
+
+# 配置列表
 
 | 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
 | ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
