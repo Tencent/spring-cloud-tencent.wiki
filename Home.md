@@ -1,4 +1,5 @@
-# 简介
+# Spring Cloud Tencent
+## 简介
 
 Spring Cloud Tencent 是腾讯开发维护的一站式微服务解决方案。
 
@@ -20,7 +21,7 @@ Sring Cloud Tencent 提供的能力包括但不限于：
   - ...
 - 标签透传
 
-# 目录
+## 目录
 
 - 使用文档
   - [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86)
