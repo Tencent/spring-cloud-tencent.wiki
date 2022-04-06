@@ -1,10 +1,9 @@
-# 2020 series
+# 2020 Series
+## import version
+If you want to use the Spring Cloud Tencent microservice development kit, you can directly depend on the following bom, that is, add the following code in <dependencyManagement> of pom.xml. Subsequent use of dependencies under the starter can be introduced without a version number.
 
-## Import version
 
-If you want to use the spring cloud Tencent microservice development kit, you can directly rely on the following BOM, that is, in POM Add the following code to < dependencymanagement > of XML. Subsequent dependencies under starter can be introduced without a version number.
-
-```xml
+````xml
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -16,21 +15,19 @@ If you want to use the spring cloud Tencent microservice development kit, you ca
         </dependency>
     </dependencies>
 </dependencyManagement>
-```
-
-## Version list
-
-|Spring cloud tent version | spring cloud version | spring boot version | Polaris version | release notes|
+````
+## version list
+| Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
 | --- | --- | --- | --- | --- |
-| `1.2.0-Hoxton. SR9 (recommended)`| Hoxton SR9 | 2.3.10. RELEASE | 1.3.0 | |
+| ``` 1.2.0-Hoxton.SR9 (recommended)``` | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 | |
+
 
 # Hoxton series
+## import version
+If you want to use the Spring Cloud Tencent microservice development kit, you can directly depend on the following bom, that is, add the following code in <dependencyManagement> of pom.xml. Subsequent use of dependencies under the starter can be introduced without a version number.
 
-## Import version
 
-If you want to use the spring cloud Tencent microservice development kit, you can directly rely on the following BOM, that is, in POM Add the following code to < dependencymanagement > of XML. Subsequent dependencies under starter can be introduced without a version number.
-
-```xml
+````xml
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -42,25 +39,18 @@ If you want to use the spring cloud Tencent microservice development kit, you ca
         </dependency>
     </dependencies>
 </dependencyManagement>
-```
-
-## Version list
-
-|Spring cloud tent version | spring cloud version | spring boot version | Polaris version | release notes|
+````
+## version list
+| Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
 | --- | --- | --- | --- | --- |
-| 1.2.0-Hoxton. SR9 (recommended) | Hoxton SR9 | 2.3.10. RELEASE | 1.3.0 | |
+| 1.2.0-Hoxton.SR9 (recommended) | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 | |
+
+# Greenwich Collection
+## import version
+If you want to use the Spring Cloud Tencent microservice development kit, you can directly depend on the following bom, that is, add the following code in <dependencyManagement> of pom.xml. Subsequent use of dependencies under the starter can be introduced without a version number.
 
 
-# Greenwich series
-
-## Import version
-
-If you want to use the spring cloud Tencent microservice development kit, you can directly rely on the following BOM, that is, in POM Add the following code to < dependencymanagement > of XML. Subsequent dependencies under starter can be introduced without a version number.
-
-
-
-
-```xml
+````xml
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -72,10 +62,8 @@ If you want to use the spring cloud Tencent microservice development kit, you ca
         </dependency>
     </dependencies>
 </dependencyManagement>
-```
-
-## Version list
-
-|Spring cloud tent version | spring cloud version | spring boot version | Polaris version | release notes|
+````
+## version list
+| Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
 | --- | --- | --- | --- | --- |
-| 1.2.0-Hoxton. SR9 (recommended) | Hoxton SR9 | 2.3.10. RELEASE | 1.3.0 | |
+| 1.2.0-Hoxton.SR9 (recommended) | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 | |
