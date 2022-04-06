@@ -1,9 +1,9 @@
-# 2020 Series
-## import version
-If you want to use the Spring Cloud Tencent microservice development kit, you can directly depend on the following bom, that is, add the following code in <dependencyManagement> of pom.xml. Subsequent use of dependencies under the starter can be introduced without a version number.
+# 2020 系列
+## 引入版本
+如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
 
-````xml
+```xml
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -15,19 +15,19 @@ If you want to use the Spring Cloud Tencent microservice development kit, you ca
         </dependency>
     </dependencies>
 </dependencyManagement>
-````
-## version list
-| Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
+```
+## 版本列表
+| Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| ``` 1.2.0-Hoxton.SR9 (recommended)``` | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 | |
+| ``` 1.2.0-Hoxton.SR9 （推荐）``` |  Hoxton.SR9  | 2.3.10.RELEASE | 1.3.0 |  |
 
 
-# Hoxton series
-## import version
-If you want to use the Spring Cloud Tencent microservice development kit, you can directly depend on the following bom, that is, add the following code in <dependencyManagement> of pom.xml. Subsequent use of dependencies under the starter can be introduced without a version number.
+# Hoxton 系列
+## 引入版本
+如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
 
-````xml
+```xml
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -39,18 +39,18 @@ If you want to use the Spring Cloud Tencent microservice development kit, you ca
         </dependency>
     </dependencies>
 </dependencyManagement>
-````
-## version list
-| Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
+```
+## 版本列表
+| Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| 1.2.0-Hoxton.SR9 (recommended) | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 | |
+| 1.2.0-Hoxton.SR9 （推荐） | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 |  |
 
-# Greenwich Collection
-## import version
-If you want to use the Spring Cloud Tencent microservice development kit, you can directly depend on the following bom, that is, add the following code in <dependencyManagement> of pom.xml. Subsequent use of dependencies under the starter can be introduced without a version number.
+# Greenwich 系列
+## 引入版本
+如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
 
-````xml
+```xml
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -62,8 +62,8 @@ If you want to use the Spring Cloud Tencent microservice development kit, you ca
         </dependency>
     </dependencies>
 </dependencyManagement>
-````
-## version list
-| Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
+```
+## 版本列表
+| Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| 1.2.0-Hoxton.SR9 (recommended) | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 | |
+| 1.2.0-Hoxton.SR9 （推荐） | Hoxton.SR9 | 2.3.10.RELEASE | 1.3.0 |  |
