@@ -107,13 +107,13 @@ spring:
 所有服务启动成功后，到 Polaris 控制台查看服务信息，如下图所示：
 
 1. 被调端实例列表
-![image](https://user-images.githubusercontent.com/4991116/161948228-882a33af-4da0-4e84-a965-bad30eb0a238.png)
+<img width="1792" alt="image" src="https://user-images.githubusercontent.com/4991116/161951591-0b7c8c3f-1095-4eea-9702-d01a9e571fc1.png">
 
 2. 被调端实例标签信息
-![image](https://user-images.githubusercontent.com/4991116/161948383-c78a1090-44f9-4e0f-bafd-b6f637f106a9.png)
+<img width="790" alt="image" src="https://user-images.githubusercontent.com/4991116/161951641-decedf48-ccee-4995-8878-2729f3345067.png">
 
 3. 主调端实例列表
-![image](https://user-images.githubusercontent.com/4991116/161948469-ee0db93e-c5d4-4a3f-9b42-29d2d9c3fa49.png)
+<img width="1790" alt="image" src="https://user-images.githubusercontent.com/4991116/161951540-e26c5640-6c90-48d0-a652-8f48272421b9.png">
 
 通过主调端暴露的 Http 接口访问服务，在没有如何路由规则的情况下，会根据负载均衡算法调用到两个被调端实例。
 
