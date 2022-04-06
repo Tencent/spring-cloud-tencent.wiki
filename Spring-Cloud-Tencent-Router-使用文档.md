@@ -20,7 +20,7 @@
 # 快速入门
 
 本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Router 的功能。
-完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-router-example)
+完整 Example 代码请参考：[polaris-router-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-router-example)
 
 ## 第一步：准备 Polaris 服务端
 
@@ -73,7 +73,7 @@
 
 1. 被调端服务 bootstrap.yml 配置文件中加入以下配置内容
 
-服务路由最核心的能力是标签路由，通过给被调方打上一系列的标签，然后通过标签过滤被调实例。被调方可以通```spring.cloud.tencent.metadata.content.label1=value1``` 形式打标。
+服务路由最核心的能力是标签路由，通过给被调方打上一系列的标签，然后通过标签过滤被调实例。被调方可以通```spring.cloud.tencent.metadata.content.label1=value1``` 形式打标。常见的标签信息，例如：机房标签、城市标签、版本号标签、蓝绿标签等
 
 为了体验标签路由能力，您可以像 Example 中一样，启动两个被调端实例，分部设置不同的标签，例如一个实例 label1=value1，另外一个实例 label2=Value2
 
