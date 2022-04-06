@@ -20,13 +20,13 @@
 # 快速入门
 
 本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Router 的功能。
-完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-discovery-example)
+完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-router-example)
 
 ## 第一步：准备 Polaris 服务端
 
 搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
-## 第二步：引入 Spring Cloud Tencent Discovery 依赖
+## 第二步：引入 Spring Cloud Tencent Router 依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -46,8 +46,23 @@
 
 2. 引入 Spring Cloud Tencent Router Starter
 
+2.1 被调端只需要引入 ``` spring-cloud-starter-tencent-polaris-discovery ```
 
 ```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-polaris-discovery</artifactId>
+</dependency>
+```
+
+2.2 主调端需要同时引入 ``` spring-cloud-starter-tencent-polaris-discovery ``` 和 ``` spring-cloud-starter-tencent-polaris-router ```
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-polaris-discovery</artifactId>
+</dependency>
+
 <dependency>
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-starter-tencent-polaris-router</artifactId>
@@ -56,7 +71,27 @@
 
 ## 第三步：增加 Spring Cloud Tencent Router Starter 的配置文件
 
-1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+1. 被调端服务 bootstrap.yml 配置文件中加入以下配置内容
+
+服务路由最核心的能力是标签路由，通过给被调方打上一系列的标签，然后通过标签过滤被调实例。被调方可以通```spring.cloud.tencent.metadata.content.label1=value1``` 形式打标。
+
+为了体验标签路由能力，您可以像 Example 中一样，启动两个被调端实例，分部设置不同的标签，例如一个实例 label1=value1，另外一个实例 label2=Value2
+
+```yaml
+spring:
+  application:
+    name: ${application.name}
+  cloud:
+    tencent:
+      metadata:
+        content:
+          label1: value1
+    polaris:
+      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
+```
+2. 主调端服务 bootstrap.yml 配置文件中加入以下配置内容
+
+> 主调端服务不需要打标
 
 ```yaml
 spring:
@@ -67,3 +102,38 @@ spring:
       address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
 ```
 
+## 第四步：启动主调端和被调端服务
+
+所有服务启动成功后，到 Polaris 控制台查看服务信息，如下图所示：
+
+1. 被调端实例列表
+![image](https://user-images.githubusercontent.com/4991116/161948228-882a33af-4da0-4e84-a965-bad30eb0a238.png)
+
+2. 被调端实例标签信息
+![image](https://user-images.githubusercontent.com/4991116/161948383-c78a1090-44f9-4e0f-bafd-b6f637f106a9.png)
+
+3. 主调端实例列表
+![image](https://user-images.githubusercontent.com/4991116/161948469-ee0db93e-c5d4-4a3f-9b42-29d2d9c3fa49.png)
+
+通过主调端暴露的 Http 接口访问服务，在没有如何路由规则的情况下，会根据负载均衡算法调用到两个被调端实例。
+
+## 第五步：Polaris 控制台设置路由规则
+假设我们让所有的服务调用都调到其中 label1=value1 的实例，那么我们只需要在被调端服务上创建一条路由规则即可。
+
+> 注意：是在被调端服务上创建路由规则，而不是主调端
+
+5.1 创建规则
+按照表单项填写响应的内容，如下图所示，所有的请求都 100% 转发到 label1=value1 的实例。
+
+<img width="1790" alt="image" src="https://user-images.githubusercontent.com/4991116/161950719-1c20933e-1702-4dc1-8d46-a715b9a92c42.png">
+
+5.2 提交规则
+创建完路由规则之后，需要提交规则才能生效。
+<img width="1792" alt="image" src="https://user-images.githubusercontent.com/4991116/161950777-b45ed2d4-9679-494a-9044-7c6b6627cb4d.png">
+
+5.3 查看规则是否已经下发到主调端
+路由规则会缓存到主调端的本地磁盘，所以可以通过本地磁盘上的缓存文件查看下发的路由规则。
+<img width="1514" alt="image" src="https://user-images.githubusercontent.com/4991116/161950492-76412786-2bde-486b-836d-75841878fb5d.png">
+
+## 第六步：验证服务路由能力
+再次请求主调端的 Http 接口，发现所有的请求都只会转发到 label1=value1 的实例。
