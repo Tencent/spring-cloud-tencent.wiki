@@ -127,7 +127,7 @@ In the console of the Polaris configuration center, the configuration file name 
 
 The configured example is shown in the following figure:
 
-![image](https://user-images.githubusercontent.com/4991116/161049643-ccff903e-4cea-4b5a-9fc8-6adccfe35578.png)
+<img width="1787" alt="image" src="https://user-images.githubusercontent.com/4991116/161973832-ea9e2ab6-a638-41b9-a3c9-04d31758deab.png">
 
 
 ## Step 6: Launch the application
