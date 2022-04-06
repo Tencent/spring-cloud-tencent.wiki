@@ -1,39 +1,39 @@
 # Spring Cloud Tencent
 
-Spring Cloud Tencent 是腾讯开发维护的一站式微服务解决方案。
+Spring Cloud Tencent is a one-stop microservice solution developed and maintained by Tencent.
 
-Spring Cloud Tencent 实现了 Spring Cloud 标准的微服务 SPI，所以开发者可以快速基于 Spring Cloud Tencent 开发 Spring Cloud 云原生分布式应用。
+Spring Cloud Tencent implements the Spring Cloud standard microservice SPI, so developers can quickly develop Spring Cloud cloud-native distributed applications based on Spring Cloud Tencent.
 
-Spring Cloud Tencent 核心依托于腾讯开源的一站式服务发现治理平台 [Polaris](https://github.com/polarismesh/polaris) 实现各种分布式微服务场景。
+The core of Spring Cloud Tencent relies on Tencent's open-source one-stop service discovery and governance platform [Polaris](https://github.com/polarismesh/polaris) to realize various distributed microservice scenarios.
 
-- [Polaris Github 主页](https://github.com/polarismesh/polaris)
-- [Polaris 官网](https://polarismesh.cn/)
+- [Polaris Github home page](https://github.com/polarismesh/polaris)
+- [Polaris official website](https://polarismesh.cn/)
 
-Sring Cloud Tencent 提供的能力包括但不限于：
+The capabilities provided by Sring Cloud Tencent include but are not limited to:
 
-- 服务注册与发现
-- 动态配置管理
-- 服务治理
-  - 服务限流
-  - 服务熔断
-  - 服务路由
+- Service registration and discovery
+- Dynamic configuration management
+- Service Governance
+  - Service current limit
+  - Service circuit breaker
+  - Service routing
   - ...
-- 标签透传
+- Label transparent transmission
 
-## 目录
+## content
 
-- 使用文档
-  - [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86)
-  - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Discovery-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
-  - [配置中心](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Config-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
-  - [服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Rate-Limit-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
-  - [服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Circuitbreaker-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
-  - [服务路由](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Router-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
-  - [元数据透传](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+ - Usage Doc
+    - [Spring Cloud Tencent Version Management](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Version-Management)
+    - [Spring Cloud Tencent Discovery](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Discovery-Usage-Documentation)
+    - [Spring Cloud Tencent Config](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Config-Usage-Documentation)
+    - [Spring Cloud Tencent Rate Limit](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Rate-Limit-Usage-Document)
+    - [Spring Cloud Tencent CircuitBreaker](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Circuitbreaker-Usage-Document)
+    - [Spring Cloud Tencent Router](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Router-Usage-Document)
+    - [Spring Cloud Tencent Metadata Transfer](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-Usage-Document)
 
-- 最佳实践
-  - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
+- Best Practices
+  - [Multi-registration and multi-discovery](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
 
-- 开发文档
-  - [项目结构概览](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
-  - [参与共建](https://github.com/Tencent/spring-cloud-tencent/wiki/Contributing)
+- Development documentation
+  - [Project Structure Overview](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
+  - [Participate in co-construction](https://github.com/Tencent/spring-cloud-tencent/wiki/Contributing)
