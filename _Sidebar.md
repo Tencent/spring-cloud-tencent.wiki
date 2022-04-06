@@ -15,4 +15,4 @@
   - [参与共建](https://github.com/Tencent/spring-cloud-tencent/wiki/Contributing)
 
  - Usage Doc
-  - [Spring Cloud Tencent Version Management](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Version-Management)
+    - [Spring Cloud Tencent Version Management](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Version-Management)
