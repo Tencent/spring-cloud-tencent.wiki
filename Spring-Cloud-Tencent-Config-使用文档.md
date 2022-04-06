@@ -127,7 +127,7 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 配置好的实例如下图所示：
 
-![image](https://user-images.githubusercontent.com/4991116/161049643-ccff903e-4cea-4b5a-9fc8-6adccfe35578.png)
+<img width="1787" alt="image" src="https://user-images.githubusercontent.com/4991116/161973832-ea9e2ab6-a638-41b9-a3c9-04d31758deab.png">
 
 
 ## 第六步：启动应用
