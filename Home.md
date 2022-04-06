@@ -20,7 +20,7 @@ The capabilities provided by Sring Cloud Tencent include but are not limited to:
   - ...
 - Label transparent transmission
 
-## content
+## Use guide
 
  - Usage Doc
     - [Spring Cloud Tencent Version Management](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Version-Management)
