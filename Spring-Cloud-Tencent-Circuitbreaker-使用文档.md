@@ -83,7 +83,7 @@ spring:
 
 ## 第五步：验证
 
-为了验证熔断能力，被调端至少启动两个实例。提供的 [polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-circuitbreaker-example) 中 ```example-b``` 模拟正常的服务，```example-b2``` 模拟异常的服务。
+为了验证熔断能力，被调端至少启动两个实例。提供的 [polaris-circuitbreaker-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-circuitbreaker-example) 中 ```example-b``` 模拟正常的服务，```example-b2``` 模拟异常的服务。
 
 测试主调方向被调方发起服务调用，前几个请求会出现往有问题的服务发起调用，这时候会触发熔断，后面的请求都只会往正常的服务发起调用。
 
