@@ -19,8 +19,7 @@ If you want to use the Spring Cloud Tencent microservice development kit, you ca
 ## version list
 | Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
 | --- | --- | --- | --- | --- |
-| ``` 1.2.1-Hoxton.SR9 （recommended）``` |  Hoxton.SR9  | 2.3.2.RELEASE | 1.3.1 |  |
-| 1.2.0-Hoxton.SR9 (recommended) | Hoxton.SR9 | 2.3.2.RELEASE | 1.3.0 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.2.0-Hoxton.SR9)|
+| `1.2.0-Hoxton.SR9 (recommended)` | Hoxton.SR9 | 2.3.2.RELEASE | 1.3.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.2.0-Hoxton.SR9)|
 
 
 # Hoxton series
