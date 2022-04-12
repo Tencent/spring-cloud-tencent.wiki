@@ -74,6 +74,7 @@ spring:
   cloud:
     polaris:
       address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
+      namespace: default
 ```
 
 ## 第四步：启动应用
