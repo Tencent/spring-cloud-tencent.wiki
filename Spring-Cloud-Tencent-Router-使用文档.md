@@ -88,6 +88,7 @@ spring:
           label1: value1
     polaris:
       address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
+      namespace: default
 ```
 2. 主调端服务 bootstrap.yml 配置文件中加入以下配置内容
 
