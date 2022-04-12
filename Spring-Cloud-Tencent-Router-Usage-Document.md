@@ -88,6 +88,7 @@ spring:
           label1: value1
     polaris:
       address: grpc://${modified to the Polaris service address deployed in the first step}:8091
+      namespace: default
 ````
 2. Add the following configuration content to the bootstrap.yml configuration file of the host service
 
