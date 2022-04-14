@@ -55,7 +55,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.2.0-Hoxton.SR9</version>
+            <version>1.2.0-Greenwich</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -65,3 +65,4 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
+| ``` 1.2.0-Greenwich （推荐）``` |  Greenwich.SR6  | 2.1.13.RELEASE | 1.3.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.2.0-Greenwich) |
