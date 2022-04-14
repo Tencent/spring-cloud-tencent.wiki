@@ -9,7 +9,7 @@ The core of Spring Cloud Tencent relies on Tencent's open-source one-stop servic
 - [Polaris Github home page](https://github.com/polarismesh/polaris)
 - [Polaris official website](https://polarismesh.cn/)
 
-The capabilities provided by Sring Cloud Tencent include but are not limited to:
+The capabilities provided by Spring Cloud Tencent include but are not limited to:
 
 - Service registration and discovery
 - Dynamic configuration management
