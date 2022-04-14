@@ -20,6 +20,11 @@ The capabilities provided by Spring Cloud Tencent include but are not limited to
   - ...
 - Label transparent transmission
 
+## Screenshots
+
+<img width="1792" alt="image" src="https://user-images.githubusercontent.com/4991116/163402268-48493802-4555-4b93-8e31-011410f2166b.png">
+
+
 ## Use guide
 
  - Usage Doc
