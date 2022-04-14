@@ -56,7 +56,7 @@ If you want to use the Spring Cloud Tencent microservice development kit, you ca
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.2.0-Hoxton.SR9</version>
+            <version>1.2.0-Greenwich</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -66,3 +66,4 @@ If you want to use the Spring Cloud Tencent microservice development kit, you ca
 ## version list
 | Spring Cloud Tencent Version | Spring Cloud Version | Spring Boot Version | Polaris Version | Version Release Notes |
 | --- | --- | --- | --- | --- |
+| ``` 1.2.0-Greenwich （recommended）``` |  Greenwich.SR6  | 2.1.13.RELEASE | 1.3.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.2.0-Greenwich) |
