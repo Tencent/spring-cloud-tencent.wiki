@@ -9,7 +9,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.2.0-Hoxton.SR9</version>
+            <version>1.2.0-2020.0.5</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -19,7 +19,7 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-
+| ``` 1.2.0-2020.0.5 （推荐）``` |  2020.0.5  | 2.4.13 | 1.3.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.2.0-2020.0.5) |
 
 # Hoxton 系列
 ## 引入版本
