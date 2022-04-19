@@ -16,7 +16,7 @@ For the complete example code, please refer to: [polaris-config-example](https:/
 
 ## Step 1: Prepare the Polaris server
 
-To build Polaris service, please refer to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
+To build Polaris service, please refer to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started). Note that the open source version of Polaris currently only supports the configuration center function in the cluster deployment mode, and the stand-alone version does not support it for the time being
 
 > Tencent Cloud provides an O&M-free Polaris cloud service. Based on the cloud service, a production-level high-availability Polaris cluster can be quickly opened [Learn more](https://cloud.tencent.com/product/tse)
 
