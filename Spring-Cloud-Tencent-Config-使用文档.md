@@ -18,7 +18,7 @@
 
 搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)。注意，开源版北极星目前只有集群部署模式支持配置中心功能，单机版暂时不支持。
 
-> 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [点击了解更多](https://console.cloud.tencent.com/tse/zookeeper?rid=5)
+> 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
 ## 第二步：引入 Spring Cloud Tencent Discovery 依赖
 
