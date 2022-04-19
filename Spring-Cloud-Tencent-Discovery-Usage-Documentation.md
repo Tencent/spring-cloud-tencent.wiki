@@ -15,6 +15,7 @@ For the complete example code, please refer to: [polaris-discovery-example](http
 
 To build Polaris service, please refer to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
+> Tencent Cloud provides an O&M-free Polaris cloud service. Based on the cloud service, a production-level high-availability Polaris cluster can be quickly opened [click to learn more](https://console.cloud.tencent.com/tse/zookeeper?rid=5)
 ## Step 2: Introduce Spring Cloud Tencent Discovery dependencies
 
 1. Refer to [Spring Cloud Tencent Version Management](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Version-Management) document to get the latest version number and introduce Spring Cloud Tencent Bom, for example:
