@@ -19,6 +19,8 @@
 
 搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
+> 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [点击了解更多](https://console.cloud.tencent.com/tse/zookeeper?rid=5)
+
 ## 第二步：引入 Spring Cloud Tencent Rate Limit 依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
