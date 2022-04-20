@@ -50,7 +50,7 @@ To build Polaris service, please refer to [Polaris Getting Started](https://gith
 
 ## Step 3: Add the configuration file of Spring Cloud Tencent Config Starter
 
-1. Add the following configuration to your bootstrap.yml configuration file
+Add the following configuration content to the ```bootstrap.yml``` configuration file of your project, and be sure to put it in ```bootstrap.yml```
 
 The core configuration content is to configure the Polaris server address and the injected configuration file information
 
