@@ -85,8 +85,8 @@ spring:
 |-------------------------------------------------|----------------------------|------|---------------------------|
 | spring.cloud.polaris.address                | 无                          | 是    | Polaris 后端地址               |
 | spring.cloud.polaris.namespace                  | default                    | 否    | 服务所在的命名空间名称               |
+| spring.cloud.polaris.service          | ${spring.application.name} | 否    | 服务名称                      |
 | spring.cloud.polaris.local-ip-address           | 无                    | 否    | 注册的 IP 地址，默认情况下 Spring Boot 会自动获取 IP 地址无需指定 IP 地址，当需要自定义 IP 地址时才需要设置               |
-| spring.cloud.polaris.discovery.service          | ${spring.application.name} | 否    | 服务名称                      |
 | spring.cloud.polaris.discovery.enabled          | true                       | 否    | 是否开启服务发现               |
 | spring.cloud.polaris.discovery.register          | true                       | 否    | 是否开启服务注册              |
 | spring.cloud.polaris.discovery.instance-enabled | true                       | 否    | 当前微服务实例是否可以被访问            |
