@@ -20,7 +20,7 @@ To build Polaris service, please refer to [Polaris Getting Started](https://gith
 
 > Tencent Cloud provides an O&M-free Polaris cloud service. Based on the cloud service, a production-level high-availability Polaris cluster can be quickly opened [Learn more](https://cloud.tencent.com/product/tse)
 
-## Step 2: Introduce Spring Cloud Tencent Discovery dependencies
+## Step 2: Introduce Spring Cloud Tencent Config dependencies
 
 1. Refer to [Spring Cloud Tencent Version Management](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Version-Management) document to get the latest version number and introduce Spring Cloud Tencent Bom, for example:
 
