@@ -84,8 +84,8 @@ In addition to the parameters that can be adjusted on the console page, Spring C
 |------------------------------------------------- |----------------------------|------|---------------------------|
 | spring.cloud.polaris.address | none | yes | Polaris backend address |
 | spring.cloud.polaris.namespace | default | no | namespace name where the service is located |
+| spring.cloud.polaris.service | ${spring.application.name} | no | service name |
 | spring.cloud.polaris.local-ip-address | None | No | The registered IP address. By default, Spring Boot will automatically obtain the IP address without specifying the IP address. It only needs to be set when a custom IP address is required |
-| spring.cloud.polaris.discovery.service | ${spring.application.name} | no | service name |
 | spring.cloud.polaris.discovery.enabled | true | no | whether to enable service discovery |
 | spring.cloud.polaris.discovery.register | true | no | whether to enable service registration |
 | spring.cloud.polaris.discovery.instance-enabled | true | no | Is the current microservice instance accessible |
