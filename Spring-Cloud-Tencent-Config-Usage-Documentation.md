@@ -4,7 +4,7 @@ The configuration center module is one of the core modules of Spring Cloud Tence
 In the Bootstrap stage of the application startup, Spring Cloud will call PolarisConfigFileLocator to get the configuration file from the Polaris server and load it into the Spring context. Standard via Spring Boot
 ```@Value```, ```@ConfigurationProperties``` annotations can get the configuration content.
 
-The dynamic configuration refresh capability is implemented through the Spring Cloud standard ``@RefreshScope``` mechanism.
+The dynamic configuration refresh capability is implemented through the Spring Cloud standard ``@RefreshScope`` mechanism.
 
 > Since the Spring Cloud PropertySourceLoader SPI is called in the Bootstrap phase, the configuration content related to Polaris Config (such as the Polaris service address) needs to be placed in the bootstrap.yml file, not in the application.yml file, otherwise the initialization will fail.
 
