@@ -50,7 +50,7 @@
 
 ## 第三步：增加 Spring Cloud Tencent Config Starter 的配置文件
 
-1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。
 
 核心配置内容为配置北极星服务端地址以及注入的配置文件信息
 
