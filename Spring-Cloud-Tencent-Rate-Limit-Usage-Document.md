@@ -90,6 +90,8 @@ The request is deny by rate limit because the throttling threshold is reached
 
 HttpCode is 429
 
+> When the current is limited, you can customize the response content through ``` spring.cloud.polaris.ratelimit.rejectRequestTips ```, please refer to the configuration list for details.
+
 At this point, the current-limited access has been completed.
 
 # config list
@@ -97,3 +99,6 @@ At this point, the current-limited access has been completed.
 | Configuration item Key | Default value | Required | Configuration item description |
 | --------------------------------------------------------- |-----------------------|---------|------------------------------|
 | spring.cloud.polaris.ratelimit.enabled | true | no | whether to enable service rate limit |
+| spring.cloud.polaris.ratelimit.rejectRequestTips | |No | Customize the text content of the reject request response |
+| spring.cloud.polaris.ratelimit.rejectRequestTipsFilePath | |No | Customize the file address of the rejection request response content, often used to return html file content, etc. Currently only files under the classpath are supported and placed in the resources directory. |
+| spring.cloud.polaris.ratelimit.rejectHttpCode | 429(Too Many Request) |No | Customize the Http status code of the rejected request response |
