@@ -88,7 +88,9 @@ spring:
 The request is deny by rate limit because the throttling threshold is reached
 ```
 
-HttpCode 为 429
+HttpCode 默认为 429
+
+> 被限流时，可通过 ``` spring.cloud.polaris.ratelimit.rejectRequestTips ``` 自定义响应内容，详细参考配置列表。
 
 至此即已完成限流的接入。
 
@@ -97,4 +99,7 @@ HttpCode 为 429
 | 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
 | ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
 | spring.cloud.polaris.ratelimit.enabled          | true                       |否| 是否开启服务限流   |
+| spring.cloud.polaris.ratelimit.rejectRequestTips          |                       |否| 自定义拒绝请求响应的文本内容   |
+| spring.cloud.polaris.ratelimit.rejectRequestTipsFilePath          |                       |否| 自定义拒绝请求响应内容的文件地址，常用于返回 html 文件内容等。目前仅支持 classpath 下的文件，放在 resources 目录。   |
+| spring.cloud.polaris.ratelimit.rejectHttpCode          |      429(Too Many Request)                 |否| 自定义拒绝请求响应的 Http 状态码   |
 
