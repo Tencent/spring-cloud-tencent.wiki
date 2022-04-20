@@ -71,13 +71,13 @@ spring:
 
 ## Step 4: Use configuration in code
 
-### 1. Injection via @Value
+### 1. Injection via ```@Value```
 ```` java
 @Value("${timeout:1000}")
 private int timeout;
 ````
 
-### 2. Injection via ConfigurationProperties
+### 2. Injection via ```@ConfigurationProperties```
 ````java
 @Component
 @ConfigurationProperties(prefix = "teacher")
