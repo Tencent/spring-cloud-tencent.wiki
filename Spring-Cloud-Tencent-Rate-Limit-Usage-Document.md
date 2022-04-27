@@ -80,6 +80,20 @@ If you do not use the Spring Cloud Tencent Discovery capability, you need to man
 
 ![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
 
+**Notice**
+
+If you want to use distributed rate limiting, you need to deploy the rate limiting server and register the rate limiting server with Polaris ([Rate Limiting Server Deployment Reference Document](https://github.com/polarismesh/polaris-limiter)), limit The streaming client obtains the service address of the rate limiting server through Polaris. Limiter Server The default service name is `polaris.limiter` and is registered under the `Polaris` namespace. If you customize the service name of the rate limiting server, you need to configure the rate limiting server service name in `resources/polaris.yml`, as shown below:
+
+````yaml
+provider:
+   # Current limiting configuration
+   rateLimit:
+     # The namespace of the rate service
+     limiterNamespace: Polaris
+     # Current rate service name, change to custom service name
+     limiterService: polaris.limiter
+````
+
 ## Step 5: Launch the application
 
 After the application starts successfully, access the http interface of the application to test whether the current limit is effective. If the request is throttled, the following will be returned:
