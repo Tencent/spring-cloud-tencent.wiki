@@ -82,7 +82,7 @@ spring:
 
 **注意**
 
-如需使用分布式限流，则需要在北极星中注册限流server（[参考文档](https://github.com/polarismesh/polaris-limiter)），默认注册到命名空间`Polaris`下的`polaris.limiter`服务。如限流server需自定义注册到其他服务，则使用分布式限流功能的应用需要在polaris.yml进行配置，如下所示：
+如需使用分布式限流，则需要部署限流server，在北极星中注册（[参考文档](https://github.com/polarismesh/polaris-limiter)），默认注册到命名空间`Polaris`下的`polaris.limiter`服务。如限流server需自定义注册到其他服务，则使用分布式限流功能的应用需要在polaris.yml进行配置，如下所示：
 ```yaml
 provider:
   # 限流配置
