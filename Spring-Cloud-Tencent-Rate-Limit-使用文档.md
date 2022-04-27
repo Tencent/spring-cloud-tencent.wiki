@@ -80,7 +80,11 @@ spring:
 
 ![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
 
-**注意**
+#### 4.2.1 使用分布式限流
+
+1. 页面创建限流规则时，选择 `分布式限流` 规则
+2. 额外部署限流 Server （分布式限流需要依赖额外中心限流集群来协调多节点）
+3. 客户端默认情况下，无需任何配置，使用默认值即可
 
 如需使用分布式限流，则需要部署限流 Server，并把限流 Server 注册到北极星（[限流 Server 部署参考文档](https://github.com/polarismesh/polaris-limiter)），限流客户端通过北极星获取限流 Server 的服务地址。限流 Server 默认服务名为 `polaris.limiter` 并注册到 `Polaris` 命名空间下。如自定义限流 Server 服务名，则需要在 `resources/polaris.yml` 配置限流 Server 服务名，如下所示：
 
