@@ -30,7 +30,7 @@ To build Polaris service, please refer to [Polaris Getting Started](https://gith
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.2.0-Hoxton.SR9</version>
+            <version>1.4.1-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -68,6 +68,11 @@ spring:
           - name: ${spring.application.name} # Configuration grouping for injection configuration
             files: [ "config/application.properties", "config/bootstrap.yml" ] # Inject the list of configuration files, when the keys conflict, the configuration files in the front will have higher priority than those in the back
 ````
+````
+
+The implementation principle is that when the configuration center client is initialized, the `spring.cloud.polaris.config.address` is preferentially obtained, and if it cannot be obtained, the `spring.cloud.polaris.address` value is obtained, and the port 8091 is replaced with port 8093. The following address is used as the service address of the configuration center. If your deployed Polaris configuration center port is not 8093, you can set your custom port number through `spring.cloud.polaris.config.port`.
+
+If the registry and configuration center use different Polaris servers, you need to configure `spring.cloud.polaris.config.address` and `spring.cloud.polaris.address` at the same time.
 
 ## Step 4: Use configuration in code
 
