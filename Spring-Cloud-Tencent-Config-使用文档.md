@@ -69,6 +69,27 @@ spring:
             files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
 ```
 
+如果您同时使用 Polaris 的注册中心和配置中心，则只需配置 `spring.cloud.polaris.address` 即可，如下所示：
+
+```yaml
+spring:
+  application:
+    name: ${application.name}
+  cloud:
+    polaris:
+      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091 
+      namespace: default # 全局 namespace 参数
+      config:
+        auto-refresh: true # 当配置发布后，动态刷新 Spring 上下文，默认值为 true
+        groups:
+          - name: ${spring.application.name} # 注入配置的配置分组
+            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
+```
+
+实现原理是配置中心客户端初始化时，优先获取 `spring.cloud.polaris.config.address`，如果获取不到则获取 `spring.cloud.polaris.address` 值，并把 8091 替换成 8093 端口，替换之后的地址作为配置中心的服务地址。如果您部署的北极星配置中心端口不是 8093，则可以通过 `spring.cloud.polaris.config.port` 设置您自定义的端口号。
+
+如果注册中心和配置中心使用不同的北极星服务端，则需要同时配置 `spring.cloud.polaris.config.address` 、`spring.cloud.polaris.address`。
+
 ## 第四步：代码里使用配置
 
 ### 1. 通过 ```@Value``` 注入
