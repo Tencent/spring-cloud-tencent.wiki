@@ -80,6 +80,21 @@ spring:
 
 ![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
 
+**注意**
+
+如需使用分布式限流，则需要在北极星中注册限流server（[参考文档](https://github.com/polarismesh/polaris-limiter)），默认注册到命名空间`Polaris`下的`polaris.limiter`服务。如需自定义注册到其他服务，要在polaris.yml进行配置，如下所示：
+```yaml
+provider:
+  # 限流配置
+  rateLimit:
+    # 与远程限流服务端同步的最大超时时间
+    remoteSyncTimeoutMilli: 200
+    # 限流服务的命名空间
+    limiterNamespace: Polaris
+    # 限流服务名
+    limiterService: polaris.limiter
+```
+
 ## 第五步：启动应用
 
 应用启动成功后，访问应用的 http 接口，测试限流是否生效。如果请求被限流将会返回以下内容：
