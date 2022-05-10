@@ -77,6 +77,8 @@ spring:
     polaris:
       address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
       namespace: default
+    loadbalancer:
+      configurations: polaris # 2020.0.x SDK需要添加这个配置
 ```
 
 ## 第四步：启动应用
