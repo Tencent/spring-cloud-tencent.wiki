@@ -94,4 +94,5 @@ spring:
 | spring.cloud.polaris.discovery.version          | null                       | 否    | 微服务版本                     |
 | spring.cloud.polaris.discovery.protocol                   | null                       | 否    | 微服务协议类型                   |
 | spring.cloud.polaris.discovery.weight                     | 100                        | 否    | 微服务权重                     |
+|spring.cloud.polaris.discovery.service-list-refresh-interval| 60000                        | 否    | 服务列表刷新间隔（毫秒）                     |
 
