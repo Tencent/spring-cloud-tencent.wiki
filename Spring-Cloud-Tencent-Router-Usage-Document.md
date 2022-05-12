@@ -22,13 +22,15 @@ Before the ```Spring Cloud Hoxton``` version, Spring Cloud Netflix Ribbon provid
 This chapter will introduce how to use the functions of Spring Cloud Tencent Router in Spring Cloud projects.
 For the complete example code, please refer to: [polaris-router-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-router-example)
 
-## Step 1: Prepare the Polaris server
+## 1.Service Routing
+
+### Step 1: Prepare the Polaris server
 
 To build Polaris service, please refer to [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
 > Tencent Cloud provides an O&M-free Polaris cloud service. Based on the cloud service, a production-level high-availability Polaris cluster can be quickly opened [Learn more](https://cloud.tencent.com/product/tse)
 
-## Step 2: Introduce Spring Cloud Tencent Router dependencies
+### Step 2: Introduce Spring Cloud Tencent Router dependencies
 
 1. Refer to [Spring Cloud Tencent Version Management](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Version-Management) document to get the latest version number and introduce Spring Cloud Tencent Bom, for example:
 
@@ -71,7 +73,7 @@ To build Polaris service, please refer to [Polaris Getting Started](https://gith
 </dependency>
 ````
 
-## Step 3: Add the configuration file of Spring Cloud Tencent Router Starter
+### Step 3: Add the configuration file of Spring Cloud Tencent Router Starter
 
 1. Add the following configuration content to the bootstrap.yml configuration file of the service being transferred
 
@@ -105,7 +107,7 @@ spring:
       address: grpc://${modified to the Polaris service address deployed in the first step}:8091
 ````
 
-## Step 4: Start the calling end and the called end service
+### Step 4: Start the calling end and the called end service
 
 After all services are successfully started, go to the Polaris console to view the service information, as shown in the following figure:
 
@@ -120,7 +122,7 @@ After all services are successfully started, go to the Polaris console to view t
 
 The service is accessed through the Http interface exposed by the main dispatcher. In the absence of routing rules, two instances of the dispatched terminal will be called according to the load balancing algorithm.
 
-## Step 5: Polaris console to set routing rules
+### Step 5: Polaris console to set routing rules
 Suppose we let all service calls be transferred to the instance where label1=value1, then we only need to create a routing rule on the called end service.
 
 > Note: Routing rules are created on the called side service, not the calling side
@@ -138,5 +140,17 @@ After the routing rules are created, the rules need to be submitted to take effe
 The routing rules will be cached to the local disk of the host, so you can view the issued routing rules through the cache file on the local disk.
 <img width="1514" alt="image" src="https://user-images.githubusercontent.com/4991116/161950492-76412786-2bde-486b-836d-75841878fb5d.png">
 
-## Step 6: Verify service routing capability
+### Step 6: Verify service routing capability
 Request the Http interface of the host again, and find that all requests will only be forwarded to the instance of label1=value1.
+
+## 2. Load Balancing
+
+### When using Spring Cloud of version of Hoxton or Greenwich
+
+Add this to enable Polaris load balancing:
+```
+@Bean
+public IRule polarisRibbonRule() {
+    return new PolarisWeightedRandomRule();
+}
+```
