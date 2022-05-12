@@ -93,3 +93,4 @@ In addition to the parameters that can be adjusted on the console page, Spring C
 | spring.cloud.polaris.discovery.version | null | no | microservice version |
 | spring.cloud.polaris.discovery.protocol | null | no | microservice protocol type |
 | spring.cloud.polaris.discovery.weight | 100 | no | microservice weight |
+|spring.cloud.polaris.discovery.service-list-refresh-interval| 60000                        | no    | Millis interval of refresh of service info list.                  |
