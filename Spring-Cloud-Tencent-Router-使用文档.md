@@ -22,13 +22,15 @@
 本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Router 的功能。
 完整 Example 代码请参考：[polaris-router-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-router-example)
 
-## 第一步：准备 Polaris 服务端
+## 服务路由
+
+### 第一步：准备 Polaris 服务端
 
 搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
 > 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
-## 第二步：引入 Spring Cloud Tencent Router 依赖
+### 第二步：引入 Spring Cloud Tencent Router 依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -71,7 +73,7 @@
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Router Starter 的配置文件
+### 第三步：增加 Spring Cloud Tencent Router Starter 的配置文件
 
 1. 被调端服务 bootstrap.yml 配置文件中加入以下配置内容
 
@@ -105,7 +107,7 @@ spring:
       address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091
 ```
 
-## 第四步：启动主调端和被调端服务
+### 第四步：启动主调端和被调端服务
 
 所有服务启动成功后，到 Polaris 控制台查看服务信息，如下图所示：
 
@@ -120,7 +122,7 @@ spring:
 
 通过主调端暴露的 Http 接口访问服务，在没有如何路由规则的情况下，会根据负载均衡算法调用到两个被调端实例。
 
-## 第五步：Polaris 控制台设置路由规则
+### 第五步：Polaris 控制台设置路由规则
 假设我们让所有的服务调用都调到其中 label1=value1 的实例，那么我们只需要在被调端服务上创建一条路由规则即可。
 
 > 注意：是在被调端服务上创建路由规则，而不是主调端
@@ -138,5 +140,17 @@ spring:
 路由规则会缓存到主调端的本地磁盘，所以可以通过本地磁盘上的缓存文件查看下发的路由规则。
 <img width="1514" alt="image" src="https://user-images.githubusercontent.com/4991116/161950492-76412786-2bde-486b-836d-75841878fb5d.png">
 
-## 第六步：验证服务路由能力
+### 第六步：验证服务路由能力
 再次请求主调端的 Http 接口，发现所有的请求都只会转发到 label1=value1 的实例。
+
+## 负载均衡
+
+### 使用 Hoxton 和 Greenwich 版本SDK时：
+
+添加如下代码即可使用北极星负载均衡：
+```
+@Bean
+public IRule polarisRibbonRule() {
+    return new PolarisWeightedRandomRule();
+}
+```
