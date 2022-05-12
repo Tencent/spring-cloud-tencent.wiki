@@ -22,7 +22,7 @@
 本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Router 的功能。
 完整 Example 代码请参考：[polaris-router-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-router-example)
 
-## 服务路由
+## 一、服务路由
 
 ### 第一步：准备 Polaris 服务端
 
@@ -143,7 +143,7 @@ spring:
 ### 第六步：验证服务路由能力
 再次请求主调端的 Http 接口，发现所有的请求都只会转发到 label1=value1 的实例。
 
-## 负载均衡
+## 二、负载均衡
 
 ### 使用 Hoxton 和 Greenwich 版本SDK时：
 
