@@ -145,7 +145,7 @@ spring:
 
 ## 二、负载均衡
 
-### 使用 Hoxton 和 Greenwich 版本SDK时：
+### 使用 Hoxton 和 Greenwich 版本SDK时
 
 添加如下代码即可使用北极星负载均衡：
 ```
