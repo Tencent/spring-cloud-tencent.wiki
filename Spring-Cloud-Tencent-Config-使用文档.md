@@ -65,9 +65,11 @@ spring:
         address: grpc://${修改为第一步部署的 Polaris 服务地址}:8093 # 注意配置中心端口和注册中心端口不同，默认注册中心为 8091 端口，配置中心为 8093 端口
         auto-refresh: true # 当配置发布后，动态刷新 Spring 上下文，默认值为 true
         groups:
-          - name: ${spring.application.name} # 注入配置的配置分组
-            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
+          - name: ${spring.application.name} # 注入自定义配置的配置分组
+            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入自定义配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
 ```
+
+### 1. 配置 Polaris 配置中心地址
 
 如果您同时使用 Polaris 的注册中心和配置中心，则只需配置 `spring.cloud.polaris.address` 即可，如下所示：
 
@@ -82,13 +84,22 @@ spring:
       config:
         auto-refresh: true # 当配置发布后，动态刷新 Spring 上下文，默认值为 true
         groups:
-          - name: ${spring.application.name} # 注入配置的配置分组
-            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
+          - name: ${spring.application.name} # 注入自定义配置的配置分组
+            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入自定义配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
 ```
 
 实现原理是配置中心客户端初始化时，优先获取 `spring.cloud.polaris.config.address`，如果获取不到则获取 `spring.cloud.polaris.address` 值，并把 8091 替换成 8093 端口，替换之后的地址作为配置中心的服务地址。如果您部署的北极星配置中心端口不是 8093，则可以通过 `spring.cloud.polaris.config.port` 设置您自定义的端口号。
 
 如果注册中心和配置中心使用不同的北极星服务端，则需要同时配置 `spring.cloud.polaris.config.address` 、`spring.cloud.polaris.address`。
+
+### 2. 注入配置文件
+
+我们推荐的最佳实践是在北极星管控端创建一个名为当前应用名（ ${spring.application.name}） 的配置分组，Spring Cloud Tencent Config 会自动注入当前应用名分组下的 
+`application.properties`, `application.yml`, `application-${activeProfile}.properties`, `application-${activeProfile}.yml` 配置文件，并且 `application-${activeProfile}` 优先级高于 `application`。
+
+自动注入以上配置文件符合 Spring Boot 的规范，能够满足绝大部分应用场景了。
+
+只有当您需要注入额外自定义的配置文件时，才需要在 `bootstrap.yml` 里配置 `spring.cloud.polaris.config.groups`。
 
 ## 第四步：代码里使用配置
 
@@ -150,7 +161,7 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 配置好的实例如下图所示：
 
-<img width="1787" alt="image" src="https://user-images.githubusercontent.com/4991116/161973832-ea9e2ab6-a638-41b9-a3c9-04d31758deab.png">
+<img width="1591" alt="image" src="https://user-images.githubusercontent.com/4991116/170200088-b4a4a1c0-a550-4400-8f17-923565f7b4ec.png">
 
 
 ## 第六步：启动应用
