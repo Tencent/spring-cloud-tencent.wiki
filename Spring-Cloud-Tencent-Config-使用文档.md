@@ -94,8 +94,18 @@ spring:
 
 ### 2. 注入配置文件
 
-我们推荐的最佳实践是在北极星管控端创建一个名为当前应用名（ ${spring.application.name}） 的配置分组，Spring Cloud Tencent Config 会自动注入当前应用名分组下的 
-`application.properties`, `application.yml`, `application-${activeProfile}.properties`, `application-${activeProfile}.yml` 配置文件，并且 `application-${activeProfile}` 优先级高于 `application`。
+我们推荐的最佳实践是在北极星管控端创建一个名为当前应用名（ `${spring.application.name}`） 的配置分组，Spring Cloud Tencent Config 会自动注入当前应用名分组下的 
+
+- `application-${activeProfile}.properties`
+- `application-${activeProfile}.yml` 
+- `application.properties`
+- `application.yml`
+- `bootstrap-${activeProfile}.properties`
+- `bootstrap-${activeProfile}.yml` 
+- `bootstrap.properties`
+- `bootstrap.yml`
+
+> 优先级从上到下依次降低
 
 自动注入以上配置文件符合 Spring Boot 的规范，能够满足绝大部分应用场景了。
 
