@@ -15,7 +15,7 @@
 
 服务路由具有广泛的使用场景，例如金丝雀发布、灰度发布、蓝绿发布、按机房收敛流量等。
 
-在 ``` Spring Cloud Hoxton ``` 版本之前，Spring Cloud Netflix Ribbon 提供了负载均衡能力，不具备服务路由的能力。 ``` Spring Cloud Tencent Router ``` 则扩展了路由能力。``` Spring Cloud Tencent Router ``` 集成了 [Polaris](https://github.com/PolarisMesh/polaris) 的路由功能，提供了开箱即用的路由能力。
+在 ``` Spring Cloud Hoxton ``` 版本之前，`Spring Cloud Netflix Ribbon` 提供了负载均衡能力，不具备服务路由的能力。 ``` Spring Cloud Tencent Router ``` 则扩展了路由能力。``` Spring Cloud Tencent Router ``` 集成了 [Polaris](https://github.com/PolarisMesh/polaris) 的路由功能，提供了开箱即用的路由能力。
 
 # 支持的服务路由类型
 目前 `Spring Cloud Tencent Router` 内置了三种服务路由能力，每种服务路由能力请参考对应的文档：
