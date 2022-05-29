@@ -9,7 +9,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.4.4-Hoxton.SR9</version>
+            <version>1.5.0-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
