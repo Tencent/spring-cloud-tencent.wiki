@@ -17,6 +17,13 @@
 
 在 ``` Spring Cloud Hoxton ``` 版本之前，`Spring Cloud Netflix Ribbon` 提供了负载均衡能力，不具备服务路由的能力。 ``` Spring Cloud Tencent Router ``` 则扩展了路由能力。``` Spring Cloud Tencent Router ``` 集成了 [Polaris](https://github.com/PolarisMesh/polaris) 的路由功能，提供了开箱即用的路由能力。
 
+# 服务路由实现原理
+
+服务路由实现的原理非常简单，从注册中心获取全量的健康的服务实例列表，再经过一系列的 RouterFilter 插件过滤出满足条件的实例列表。不同的服务路由类型即是其中一个 RouterFilter 实现，用户也可以自定义 RouterFilter 以实现自身特殊的服务路由场景。
+
+<img width="1129" alt="image" src="https://user-images.githubusercontent.com/4991116/170857787-dc506a4d-1fd1-4d0e-a8ab-52f5bb24c6b2.png">
+
+
 # 使用服务路由
 目前 `Spring Cloud Tencent Router` 内置了三种服务路由能力，每种服务路由能力请参考对应的文档：
 
