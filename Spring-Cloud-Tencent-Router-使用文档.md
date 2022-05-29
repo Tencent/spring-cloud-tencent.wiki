@@ -29,6 +29,6 @@
 
   - [元数据路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E4%B9%8B%E5%85%83%E6%95%B0%E6%8D%AE%E8%B7%AF%E7%94%B1)
   - [就近路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E4%B9%8B%E5%B0%B1%E8%BF%91%E8%B7%AF%E7%94%B1)
-  - [规则路由]()
+  - [规则路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E4%B9%8B%E8%A7%84%E5%88%99%E8%B7%AF%E7%94%B1)
 
 在使用每种类型的服务路由之前，需要参考 [服务路由基础](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C) 引入 Router 的依赖以及填写相关的配置以开启服务路由能力。
