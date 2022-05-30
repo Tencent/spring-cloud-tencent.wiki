@@ -22,11 +22,10 @@
 
 ## 方式二：使用北极星开源提供的体验环境
 
-Console Address : http://14.116.241.63:8080/
-Username: polaris
-Password: polaris
-
-Server Address: grpc://183.47.111.80:8091
+- Console Address : http://14.116.241.63:8080/
+  - Username: polaris
+  - Password: polaris
+- Server Address: `grpc://183.47.111.80:8091`
 
 ## 方式三：使用腾讯云北极星服务
 
