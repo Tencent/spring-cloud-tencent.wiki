@@ -66,21 +66,6 @@
 
 核心配置内容为配置北极星服务端地址以及注入的配置文件信息
 
-```yaml
-spring:
-  application:
-    name: ${application.name}
-  cloud:
-    polaris:
-      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091 
-      namespace: default # 全局 namespace 参数
-      config:
-        auto-refresh: true # 当配置发布后，动态刷新 Spring 上下文，默认值为 true
-        groups:
-          - name: ${spring.application.name} # 注入自定义配置的配置分组
-            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入自定义配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
-```
-
 ### 1. 配置 Polaris 配置中心地址
 
 如果您使用的北极星配置中心和注册中心是同一套北极星集群，则只需配置 `spring.cloud.polaris.address` 即可。
@@ -99,10 +84,7 @@ spring:
       namespace: default # 全局 namespace 参数
       config:
         address: grpc://${独立的配置中心}:8093 # 选填，只有在配置中心和注册中心是两个不同的地址时才需要配置
-        auto-refresh: true # 选填，当配置发布后，动态刷新 Spring 上下文，默认值为 true
-        groups:
-          - name: ${spring.application.name} # 选填，注入自定义配置的配置分组
-            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入自定义配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
+        auto-refresh: true # 选填，当配置发布后，动态刷新 Spring 上下文，默认值为 true面
 ```
 
 ### 2. 注入配置文件
@@ -124,7 +106,16 @@ spring:
 
 自动注入以上配置文件符合 Spring Boot 的规范，能够满足绝大部分应用场景了。
 
-只有当您需要注入额外自定义的配置文件时，才需要在 `bootstrap.yml` 里配置 `spring.cloud.polaris.config.groups`。
+只有当您需要注入额外自定义的配置文件时，才需要在 `bootstrap.yml` 里配置 `spring.cloud.polaris.config.groups`，如下所示：
+```yaml
+spring:
+  cloud:
+    polaris:
+      config:
+        groups:
+          - name: ${spring.application.name} # 选填，注入自定义配置的配置分组
+            files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入自定义配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
+```
 
 ## 第四步：代码里使用配置
 
