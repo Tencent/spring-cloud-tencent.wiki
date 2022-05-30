@@ -87,7 +87,7 @@ spring:
 1. 点击服务名进入服务主页
 2. 切换到 ```服务限流``` tab
 3. 创建规则
-4. 按要求填写规则内容。其中，单机限流可以设置限流效果为快速失败或者匀速排队（匀速排队可[点击此处](https://github.com/Tencent/spring-cloud-tencent/wiki/匀速排队限流)了解详情），分布式限流目前仅支持快速失败。
+4. 按要求填写规则内容。其中，单机限流可以设置限流效果为快速失败或者匀速排队（匀速排队限流可[点击此处](https://github.com/Tencent/spring-cloud-tencent/wiki/匀速排队限流)了解详情），分布式限流目前仅支持快速失败。
 
 ![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
 
