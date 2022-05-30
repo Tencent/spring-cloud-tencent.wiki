@@ -18,5 +18,5 @@
   - [项目概览](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
   - [参与共建](https://github.com/Tencent/spring-cloud-tencent/wiki/参与共建)
 
-- 高阶能力
+- 进阶能力
   - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
