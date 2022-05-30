@@ -19,8 +19,8 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| ``` 1.5.0-Hoxton.SR9 ``` |  Hoxton.SR9  | 2.3.2.RELEASE | 1.6.0 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.0-Hoxton.SR9) |
-| ``` 1.4.4-Hoxton.SR9 （推荐）``` |  Hoxton.SR9  | 2.3.2.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.4-Hoxton.SR9) |
+| ``` 1.5.0-Hoxton.SR9（推荐）``` |  Hoxton.SR9  | 2.3.2.RELEASE | 1.6.0 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.0-Hoxton.SR9) |
+| 1.4.4-Hoxton.SR9 |  Hoxton.SR9  | 2.3.2.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.4-Hoxton.SR9) |
 | 1.4.3-Hoxton.SR9 |  Hoxton.SR9  | 2.3.2.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.3-Hoxton.SR9) |
 | 1.4.2-Hoxton.SR9 |  Hoxton.SR9  | 2.3.2.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.2-Hoxton.SR9) |
 | 1.4.1-Hoxton.SR9 |  Hoxton.SR9  | 2.3.2.RELEASE | 1.5.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.1-Hoxton.SR9) |
