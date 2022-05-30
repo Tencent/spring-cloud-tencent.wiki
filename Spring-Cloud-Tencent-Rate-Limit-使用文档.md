@@ -91,6 +91,25 @@ spring:
 
 ![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
 
+**表达式标签，自动解析 Query、Header、Cookie 里的参数**
+
+把 Http 请求里的某些字段作为流量标签，并且只针对带有某些标签的请求进行限流。例如 Query Param 有一个 uid 字段，期望只对某些 uid 限流。为了支持这种场景，我们定义了一套标签规则表达式，例如 `${http.query.uid}` 表示请求 Query Param 里的 uid 字段，如下图所示，表示 `uid=1000` 的用户。
+
+<img width="861" alt="image" src="https://user-images.githubusercontent.com/4991116/170997823-cb4470f2-ccae-42ee-9bd1-772154ae107a.png">
+
+当前支持的标签规则表达式如下：
+
+- ${http.query.xxx} 
+  - 表示查询请求的参数
+- ${http.header.xxx}
+  - 表示请求头里的参数
+- ${http.cookie.xxx}
+  - 表示 cookie 里的参数
+- ${http.method}
+  - 表示请求的方法，GET、POST、PUT 等
+- ${http.uri}
+  - 表示请求的 Path，注意 / 开头，例如：/user
+
 #### 4.2.1 使用分布式限流
 
 1. 页面创建限流规则时，选择 `分布式限流` 规则
