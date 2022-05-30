@@ -6,7 +6,7 @@
 - 阶段一：从全量服务地址中根据路由规则选取一批目标服务地址
 - 阶段二：从阶段一选取的一批目标服务地址中，再根据负载均衡算法挑选一个实例
 
-<img width="317" alt="image" src="https://user-images.githubusercontent.com/4991116/161888864-4ab558c8-c3f4-4165-8261-274eb29b1a90.png">
+<img width="736" alt="image" src="https://user-images.githubusercontent.com/4991116/170933334-9d321f5f-c4d2-4137-a776-4aa797be8845.png">
 
 需要明确一下概念：
 
