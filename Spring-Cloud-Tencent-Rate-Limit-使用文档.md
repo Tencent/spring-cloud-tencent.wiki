@@ -131,4 +131,5 @@ HttpCode 默认为 429
 | spring.cloud.polaris.ratelimit.rejectRequestTips          |                       |否| 自定义拒绝请求响应的文本内容   |
 | spring.cloud.polaris.ratelimit.rejectRequestTipsFilePath          |                       |否| 自定义拒绝请求响应内容的文件地址，常用于返回 html 文件内容等。目前仅支持 classpath 下的文件，放在 resources 目录。   |
 | spring.cloud.polaris.ratelimit.rejectHttpCode          |      429(Too Many Request)                 |否| 自定义拒绝请求响应的 Http 状态码   |
+| spring.cloud.polaris.ratelimit.maxQueuingTime          |      1000                 |否| 匀速排队限流最大排队时间   |
 
