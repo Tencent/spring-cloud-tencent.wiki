@@ -76,7 +76,7 @@ If you do not use the Spring Cloud Tencent Discovery capability, you need to man
 1. Click the service name to enter the service homepage
 2. Switch to the ```Service Limit``` tab
 3. Create rules
-4. Fill in the rules as required
+4. Fill in the rules as required. Among them, the rate limiting effect of a single machine can be set to fail-fast or unirate (you can [click here](https://github.com/Tencent/spring-cloud-tencent/wiki/匀速排队限流) for unirate details), distributed throttling currently only supports fail-fast.
 
 ![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
 
