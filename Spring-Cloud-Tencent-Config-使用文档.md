@@ -83,7 +83,7 @@ spring:
 
 ### 1. 配置 Polaris 配置中心地址
 
-如果您使用的北极星配置中心和注册中心是同一套北极星集群，则只需配置 `spring.cloud.polaris.address` 即可，
+如果您使用的北极星配置中心和注册中心是同一套北极星集群，则只需配置 `spring.cloud.polaris.address` 即可。
 
 如果您部署了两套北极星集群，分别用于注册中心和配置中心，则 `spring.cloud.polaris.address` 用于指定注册中心集群的地址，`spring.cloud.polaris.config.address` 用于指定配置中心的地址。
 
@@ -104,10 +104,6 @@ spring:
           - name: ${spring.application.name} # 选填，注入自定义配置的配置分组
             files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入自定义配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
 ```
-
-实现原理是配置中心客户端初始化时，优先获取 `spring.cloud.polaris.config.address`，如果获取不到则获取 `spring.cloud.polaris.address` 值，并把 8091 替换成 8093 端口，替换之后的地址作为配置中心的服务地址。如果您部署的北极星配置中心端口不是 8093，则可以通过 `spring.cloud.polaris.config.port` 设置您自定义的端口号。
-
-如果注册中心和配置中心使用不同的北极星服务端，则需要同时配置 `spring.cloud.polaris.config.address` 、`spring.cloud.polaris.address`。
 
 ### 2. 注入配置文件
 
