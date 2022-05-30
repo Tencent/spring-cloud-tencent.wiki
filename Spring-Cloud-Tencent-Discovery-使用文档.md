@@ -11,11 +11,22 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 
 完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-discovery-example)
 
-## 第一步：准备 Polaris 服务端
+## 第一步：引入 Polaris 服务端
+
+### 方式一：搭建本地北极星服务
 
 搭建北极星服务请参考 [Polaris Getting Started](https://github.com/PolarisMesh/polaris#getting-started)
 
-> 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
+### 方式二：使用北极星开源提供的体验环境
+
+- Console Address : http://14.116.241.63:8080/
+  - Username: polaris
+  - Password: polaris
+- Server Address: `grpc://183.47.111.80:8091`
+
+### 方式三：使用腾讯云北极星服务
+
+腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
 ## 第二步：引入 Spring Cloud Tencent Discovery 依赖
 
