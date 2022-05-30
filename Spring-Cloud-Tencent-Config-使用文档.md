@@ -72,9 +72,9 @@ spring:
     name: ${application.name}
   cloud:
     polaris:
+      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091 
       namespace: default # 全局 namespace 参数
       config:
-        address: grpc://${修改为第一步部署的 Polaris 服务地址}:8093 # 注意配置中心端口和注册中心端口不同，默认注册中心为 8091 端口，配置中心为 8093 端口
         auto-refresh: true # 当配置发布后，动态刷新 Spring 上下文，默认值为 true
         groups:
           - name: ${spring.application.name} # 注入自定义配置的配置分组
@@ -83,7 +83,11 @@ spring:
 
 ### 1. 配置 Polaris 配置中心地址
 
-如果您同时使用 Polaris 的注册中心和配置中心，则只需配置 `spring.cloud.polaris.address` 即可，如下所示：
+如果您使用的北极星配置中心和注册中心是同一套北极星集群，则只需配置 `spring.cloud.polaris.address` 即可，
+
+如果您部署了两套北极星集群，分别用于注册中心和配置中心，则 `spring.cloud.polaris.address` 用于指定注册中心集群的地址，`spring.cloud.polaris.config.address` 用于指定配置中心的地址。
+
+如下所示：
 
 ```yaml
 spring:
@@ -91,12 +95,13 @@ spring:
     name: ${application.name}
   cloud:
     polaris:
-      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091 
+      address: grpc://${修改为第一步部署的 Polaris 服务地址}:8091 # 必填
       namespace: default # 全局 namespace 参数
       config:
-        auto-refresh: true # 当配置发布后，动态刷新 Spring 上下文，默认值为 true
+        address: grpc://${独立的配置中心}:8093 # 选填，只有在配置中心和注册中心是两个不同的地址时才需要配置
+        auto-refresh: true # 选填，当配置发布后，动态刷新 Spring 上下文，默认值为 true
         groups:
-          - name: ${spring.application.name} # 注入自定义配置的配置分组
+          - name: ${spring.application.name} # 选填，注入自定义配置的配置分组
             files: [ "config/application.properties", "config/bootstrap.yml" ] # 注入自定义配置文件列表，当 key 冲突时，排在前面的配置文件优先级高于后面
 ```
 
