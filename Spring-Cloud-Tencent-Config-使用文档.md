@@ -127,6 +127,7 @@ private int timeout;
 
 ### 2. 通过 ```@ConfigurationProperties``` 注入
 ````java
+@RefreshScope
 @Component
 @ConfigurationProperties(prefix = "teacher")
 public class Person {
