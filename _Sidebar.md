@@ -13,7 +13,9 @@
     - [规则路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E4%B9%8B%E8%A7%84%E5%88%99%E8%B7%AF%E7%94%B1)
     - [自定义路由-待补充]()
   - [元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
-
+- 最佳实践案例
+  - 服务路由
+    - 动态环境
 - 开发文档
   - [项目概览](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
   - [参与共建](https://github.com/Tencent/spring-cloud-tencent/wiki/参与共建)
