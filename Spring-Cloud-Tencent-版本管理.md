@@ -47,6 +47,29 @@
 | --- | --- | --- | --- | --- |
 | ``` 1.4.3-2020.0.5 （推荐）``` |  2020.0.5  | 2.4.13 | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.3-2020.0.5) |
 
+# 2021 系列
+## 引入版本
+如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
+
+
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.tencent.cloud</groupId>
+            <artifactId>spring-cloud-tencent-dependencies</artifactId>
+            <version>1.4.3-2021.0.2</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+## 版本列表
+| Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
+| --- | --- | --- | --- | --- |
+| ``` 1.4.3-2021.0.2 （推荐）``` |  2021.0.2  | 2.6.7 | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.3-2021.0.2) |
+
 # Greenwich 系列
 ## 引入版本
 如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
@@ -68,4 +91,5 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Polaris 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| ``` 1.4.4-Greenwich.SR6 （推荐）``` |  Greenwich.SR6  | 2.1.13.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.4-Greenwich.SR6) |
+| ``` 1.5.2-Greenwich.SR6 （推荐）``` |  Greenwich.SR6  | 2.1.13.RELEASE | 1.6.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.2-Greenwich.SR6) |
+| 1.4.4-Greenwich.SR6 |  Greenwich.SR6  | 2.1.13.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.4-Greenwich.SR6) |
