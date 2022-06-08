@@ -49,6 +49,7 @@ If you only experience Spring Cloud Tencent, you can run any example directly wi
     - [Spring Cloud Tencent Metadata Transfer](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 
 - Best Practices
+  - [Multi-feature environment](https://github.com/Tencent/spring-cloud-tencent/wiki/多特性环境)
   - [Multi-registration and multi-discovery](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
 
 - Development documentation
