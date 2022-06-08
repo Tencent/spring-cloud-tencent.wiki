@@ -14,7 +14,7 @@
     - [自定义路由-待补充]()
   - [元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 - 最佳实践案例
-  - 动态环境
+  - [多特性环境](https://github.com/Tencent/spring-cloud-tencent/wiki/多特性环境)
   - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
 - 开发文档
   - [项目概览](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
