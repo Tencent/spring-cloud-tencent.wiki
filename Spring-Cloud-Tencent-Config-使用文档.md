@@ -195,6 +195,19 @@ Spring Cloud 通过在配置变更的时候，重建 Bean 的方式实现动态�
 
 #### 步骤二：给 Bean 打上 ```@RefreshScope``` 注解
 
+# 完整的配置参数
+
+
+| 配置项Key                                          | 默认值                        | 是否必填 | 配置项说明                     |
+|-------------------------------------------------|----------------------------|------|---------------------------|
+| spring.cloud.polaris.config.enabled                | true                          | 否    | 是否开启配置模块               |
+| spring.cloud.polaris.config.address                  | 无                    | 否    | 北极星服务端地址，可不填。当配置中心和注册中心为不同的地址时候才需要填写               |
+| spring.cloud.polaris.config.port          | 8093 | 否    | 北极星配置中心的端口号，默认为 8093                      |
+| spring.cloud.polaris.config.auto-refresh           | true                    | 否    |  是否动态更新配置               |
+| spring.cloud.polaris.config.groups         | 无                       | 否    | 从北极星服务端获取自定义的配置文件               |
+| spring.cloud.polaris.config.connect-remote-server          | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
+
+
 # 北极星配置中心原理介绍
 
 <img width="1422" alt="image" src="https://user-images.githubusercontent.com/4991116/171319787-278ac349-da99-4cc1-a264-6e91c150fbe0.png">
