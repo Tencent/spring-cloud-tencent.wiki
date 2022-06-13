@@ -110,6 +110,13 @@ spring:
 - ${http.uri}
   - 表示请求的 Path，注意 / 开头，例如：/user
 
+**对 Path 中带有参数的请求限流**
+
+按照 Restful 规范，Path 中经常带有请求参数，例如以下 GET 请求 `/users/{userId}/orders` 表达的含义是获取特定用户的订单列表。通过正则表达式即可实现这类接口的限流 `/users/.*/orders` ，如下图所示：
+
+![image](https://user-images.githubusercontent.com/4991116/173303891-240da1de-36ad-4bd4-99e7-1ad581f76342.png)
+
+
 #### 4.2.1 使用分布式限流
 
 1. 页面创建限流规则时，选择 `分布式限流` 规则
