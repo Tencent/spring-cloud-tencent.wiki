@@ -35,7 +35,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.4.3-2020.0.5</version>
+            <version>1.5.2-2020.0.5</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
