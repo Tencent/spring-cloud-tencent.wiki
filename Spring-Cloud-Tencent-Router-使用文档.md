@@ -41,10 +41,9 @@ Hoxton 版本由于服务路由是在 Ribbon 的 IRule 上做的扩展以实现�
 |---|---
 |random| 随机算法
 |roundRobin| 轮训算法
-||
-||
-||
-
+|polarisWeighted| 北极星权重算法，通过北极星页面调整权重生效的前提是负载均衡算法是 polarisWeighted
+|responseTimeWeighted|响应时间权重算法
+|bestAvailable|并发量最小算法
 
 
 
