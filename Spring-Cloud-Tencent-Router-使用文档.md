@@ -32,3 +32,19 @@
   - [规则路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E4%B9%8B%E8%A7%84%E5%88%99%E8%B7%AF%E7%94%B1)
 
 在使用每种类型的服务路由之前，需要参考 [服务路由基础](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C) 引入 Router 的依赖以及填写相关的配置以开启服务路由能力。
+
+# 调整负载均衡策略
+
+## Hoxton 版本
+Hoxton 版本由于服务路由是在 Ribbon 的 IRule 上做的扩展以实现服务路由的能力，所以破坏了原有的负载均衡策略模型（通过注入响应的 LoadBalancer Bean）。Spring Cloud Tencent 提供了另外一种通过配置（`spring.cloud.polaris.loadbalancer.strategy`）的方式来达到设置负载均衡策略的方式。可设置的值为：
+| 值 | 负载均衡策略
+|---|---
+|random| 随机算法
+|roundRobin| 轮训算法
+||
+||
+||
+
+
+
+
