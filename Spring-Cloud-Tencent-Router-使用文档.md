@@ -36,7 +36,7 @@
 # 调整负载均衡策略
 
 ## Hoxton 版本
-Hoxton 版本由于服务路由是在 Ribbon 的 IRule 上做的扩展以实现服务路由的能力，所以破坏了原有的负载均衡策略模型（通过注入响应的 LoadBalancer Bean）。Spring Cloud Tencent 提供了另外一种通过配置（`spring.cloud.polaris.loadbalancer.strategy`）的方式来达到设置负载均衡策略的方式。可设置的值为：
+Hoxton 版本由于服务路由是在 Ribbon 的 IRule 上做的扩展以实现服务路由的能力，所以破坏了原有的负载均衡策略模型（通过注入相应的 LoadBalancer Bean）。Spring Cloud Tencent 提供了另外一种通过配置（`spring.cloud.polaris.loadbalancer.strategy`）的方式来达到调整负载均衡策略的方式。可设置的值为：
 | 值 | 负载均衡策略
 |---|---
 |random| 随机算法
