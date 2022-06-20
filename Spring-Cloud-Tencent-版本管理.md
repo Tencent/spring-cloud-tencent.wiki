@@ -59,7 +59,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.4.3-2021.0.2</version>
+            <version>1.5.2-2021.0.2</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -69,7 +69,8 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | polaris-java 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| ``` 1.4.3-2021.0.2 （推荐）``` |  2021.0.2  | 2.6.7 | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.3-2021.0.2) |
+| ``` 1.5.2-2021.0.2 （推荐）``` |  2021.0.2  | 2.6.7 | 1.6.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.2-2021.0.2) |
+| 1.4.3-2021.0.2 |  2021.0.2  | 2.6.7 | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.3-2021.0.2) |
 
 # Greenwich 系列
 ## 引入版本
@@ -82,7 +83,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.4.4-Greenwich.SR6</version>
+            <version>1.5.2-Greenwich.SR6</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
