@@ -72,7 +72,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 ```XML
 <dependency>
     <groupId>com.tencent.cloud</groupId>
-    <artifactId>spring-cloud-starter-tencent-circuitbreaker-discovery</artifactId>
+    <artifactId>spring-cloud-starter-tencent-polaris-circuitbreaker</artifactId>
 </dependency>
 ```
 
