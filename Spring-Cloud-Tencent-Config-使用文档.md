@@ -195,6 +195,31 @@ Spring Cloud 通过在配置变更的时候，重建 Bean 的方式实现动态�
 
 #### 步骤二：给 Bean 打上 ```@RefreshScope``` 注解
 
+# 自定义配置监听器
+可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
+
+> 注意：目前只支持 KV 结构的配置文件监听
+
+```java
+@Component
+public final class PersonConfigChangeListener {
+
+	/**
+	 * PolarisConfigKVFileChangeListener Example .
+	 * @param event instance of {@link ConfigChangeEvent}
+	 */
+	@PolarisConfigKVFileChangeListener(interestedKeyPrefixes = "teacher")
+	public void onChange(ConfigChangeEvent event) {
+		Set<String> changedKeys = event.changedKeys();
+
+		for (String changedKey : changedKeys) {
+			System.out.printf("%s = %s \n", changedKey, event.getChange(changedKey));
+		}
+	}
+
+}
+```
+
 # 完整的配置参数
 
 
