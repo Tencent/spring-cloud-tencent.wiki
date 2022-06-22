@@ -104,7 +104,7 @@
 ```
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring 版本 | polaris-java 版本 | 版本发布说明 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | ``` 1.5.2-Greenwich.SR6 （推荐）``` |  Greenwich.SR6  | 2.1.13.RELEASE | 5.1.14.RELEASE | 1.6.1 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.2-Greenwich.SR6) |
 | 1.4.4-Greenwich.SR6 |  Greenwich.SR6  | 2.1.13.RELEASE | 5.1.14.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.4-Greenwich.SR6) |
 
