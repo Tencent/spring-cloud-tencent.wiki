@@ -25,7 +25,7 @@
 | 1.4.4-Hoxton.SR9 |  Hoxton.SR9  | 2.3.2.RELEASE | 5.2.15.RELEASE | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.4-Hoxton.SR9) |
 
 ## 组件兼容性
-- 2.2.x, 2.3.x (Starting with SR5)
+- Spring Boot 2.2.x, 2.3.x (Starting with SR5)
 - JDK 8-15
 
 # 2020 系列
@@ -81,7 +81,7 @@
 | 1.4.3-2021.0.2 |  2021.0.2  | 5.3.21 | 2.6.7 | 1.5.2 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.4.3-2021.0.2) |
 
 ## 组件兼容性
-- 2.6.x
+- Spring Boot 2.6.x
 - JDK 8-19
 
 # Greenwich 系列
