@@ -1,22 +1,48 @@
-# 模块简介
+# 元数据管理简介
 
-微服务调用中，常常需要在链路上传递一些元数据信息，典型的场景例如：tracer 上下文信息、服务路由的标签信息等。`Spring Cloud` 默认的服务调用组件无法做到传递元数据。
-```Spring Cloud Tencent Metadata Transfer``` 扩展了 Feign 的能力，能够简单的集成链路元数据传递能力。
+在微服务架构中，常常需要在微服务实例内部或实例之间管理一些元数据，这些元数据可以用来做为内部使用的基础系统信息，也可以作为需要在实例之间传递的数据信息，在微服务的全链路中都会有或多或少的作用。而 `Spring Cloud` 默认的组件没有提供相应的功能，因此，`Spring Cloud Tencent` 为了自身组件的使用并拓展给开发者自定义开发，提供了一套元数据管理解决方案。
 
-而有一些元数据只希望在当前节点使用，不希望被传递到链路上。
+# 元数据分类
 
-# 快速入门
+元数据管理功能，会让应用从多个渠道读取元数据，覆盖尽可能多的使用场景，方便开发者使用不同姿势设置元数据。元数据可以根据来源进行分类，包括：
 
-元数据包括自定义元数据与系统元数据
-  - 自定义元数据分为两类：
-     - **不可传递元数据** ：元数据只会在当前链路节点使用到。
-     - **传递元数据** ：元数据会顺着链路一直传递。
- - **系统元数据**：为 Spring Cloud Tencent 内置的元数据，包括自身的命名空间、服务名、被调接口、对端命名空间、对端服务名、对端接口等。该元数据不会被传递到下游服务。系统元数据将在 ServletFilter 或者 ReactiveFilter 中被初始化，即服务收到请求后，会在上下文初始化系统元数据。
+- 系统环境变量读取
+- 配置文件读取
+- 服务链路上游传递
 
-## 静态打标
+元数据有些是需要传递到下游服务的，有些是只允许当前服务实例使用的，因此元数据还可以根据传递类型分为：
+
+- 可传递元数据
+- 不可传递元数据
+
+# 代码结构
+
+在项目内，元数据相关逻辑主要在两个模块内。
+
+1. `spring-cloud-tencent-commons`，其中包含微服务实例本地元数据存储和读取等逻辑。
+2. `spring-cloud-starter-tencent-metadata-transfer`，其中包含元数据在上下游传递的具体行为逻辑，包括从上游传下来的元数据读取和向下游传递可传递元数据。
+
+# 使用说明
+
+## 系统环境变量读取
+
+元数据管理支持从系统环境变量读取。开发者可以在系统环境变量中添加以 `SCT_METADATA_CONTENT_` 开头的环境变量，设置需要被读取的元数据键值对，同时添加 `SCT_METADATA_CONTENT_TRANSITIVE` 环境变量用于表示需要传递到下游的元数据键的列表，用“,”分隔。元数据管理还支持三个特定的环境变量读取，即 `SCT_METADATA_ZONE`、`SCT_METADATA_REGION` 和 `SCT_METADATA_CAMPUS`，用于表示服务实例的位置信息，用于就近路由。如下所示，自定义元数据总共包含三个，即 `(env,blue)`、`(label,value1)`、`(name,zhangsan)`，从第四行可以得出，只有 `(env,blue)` 和 `(label,value1)` 两个元数据键值对需要传递到下游服务。最后三行是位置信息元数据，依次是华南地区、深圳地域、深圳1区，该元数据会被上报到注册中心，并使用于就近路由。
+
+```shell
+SCT_METADATA_CONTENT_env=blue
+SCT_METADATA_CONTENT_label=value1
+SCT_METADATA_CONTENT_name=zhangsan
+SCT_METADATA_CONTENT_TRANSITIVE=env,label
+SCT_METADATA_ZONE=huanan
+SCT_METADATA_REGION=shenzhen
+SCT_METADATA_CAMPUS=shenzhen1
+```
+
+## 配置文件读取
+
 自定义元数据通过 `spring.cloud.tencent.metadata.content` 打标，需要被链路上传递的标签则需要在 `spring.cloud.tencent.metadata.transitive` 指定 Key。不在 `spring.cloud.tencent.metadata.transitive` 中的 Key 则不会被传递到链路上。
 
-如下所示 `(a,1)`将会被传递到下游服务，而`(b,2)`不会被传递。
+如下所示 `(a,1)` 将会被传递到下游服务，而 `(b,2)` 不会被传递。
 
 ```yml
 spring:
@@ -30,9 +56,13 @@ spring:
           - a
 ```
 
-## 动态打标
+## 服务链路上游传递
 
-除了通过配置文件的方式静态打标以外，也可以通过拦截器动态打标。实现方式为在拦截器中往请求里写入 Key 为 `SCT-CUSTOM-METADATA` 的 Header。`Spring-Cloud-Tencent-Metadata` 内置的拦截器会合并动态打标和静态打标的元数据，并通过请求 Header 传递到下游。
+元数据也支持在服务链路上进行传递，开发者可以在HTTP头部加入以 `X-SCT-Metadata-Transitive-` 开头的键值对，然后被 `spring-cloud-starter-tencent-metadata-transfer` 模块识别后，纳入可传递元数据之中。例如：
+
+```shell
+curl -L -X GET 'localhost:48083/router/service/caller/feign?name=skye' -H 'X-SCT-Metadata-Transitive-env: env2'
+```
 
 ## 引入 `Spring Cloud Tencent Metadata Transfer` 依赖
 
@@ -45,7 +75,7 @@ spring:
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.0-Hoxton.SR9</version>
+            <version>${latest.version}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -61,64 +91,83 @@ spring:
 
 
 # 元数据 API
+## 可传递的自定义 Metadata
 
-### 系统属性
+1. `MetadataContextHolder` 途径
 
-> 一些常用的系统属性，包含于 `MetadataContext` 的静态变量中。
+该途径为获取ThreadLocal。
 
-```
-MetadataContext.LOCAL_NAMESPACE
-MetadataContext.LOCAL_SERVICE
-```
+- 获取可传递的元数据映射表
 
-### 可传递的自定义 Metadata
-
-- 获取上游传递的自定义 Metadata 的映射表
-
-```
-Map<String, String> customMetadataMap = MetadataContextHolder.get().getAllTransitiveCustomMetadata();
+```java
+MetadataContextHolder.get().getFragmentContext(MetadataContext.FRAGMENT_TRANSITIVE);
 ```
 
-- 获取上游传递的自定义 Metadata 特定的 Key
-```
-String value = MetadataContextHolder.get().getTransitiveCustomMetadata(KEY);
+2. `StaticMetadataManager`途径
+
+该途径首先需要获取对应的 Bean ，然后再进行使用操作。
+
+```java
+@Autowired
+private StaticMetadataManager staticMetadataManager;
 ```
 
-- 新增 Metadata 自定义参数，新增的参数也会被传递到下游 
-```
-MetadataContextHolder.get().putTransitiveCustomMetadata(KEY, VALUE);
+- 获取zone
+
+```java
+staticMetadataManager.getZone();
 ```
 
-- 新增一批 Metadata 自定义参数，新增的参数也会被传递到下游  
-```
-MetadataContextHolder.get().putAllTransitiveCustomMetadata(ANOTHER_MAP);
+- 获取region
+
+```java
+staticMetadataManager.getRegion();
 ```
 
-### 系统 Metadata
+- 获取campus
 
-> 系统 Metadata 只会在当前节点中使用，并不会传递到链路上
-
-- 获取所有系统 Metadata 的映射表
-```
-Map<String, String> systemMetadataMap = MetadataContextHolder.get().getAllSystemMetadata();
+```java
+staticMetadataManager.getCampus();
 ```
 
-- 获取特定 Key 的系统 Metadata
-```
-String value = MetadataContextHolder.get().getSystemMetadata(KEY);
+- 获取所有地理信息元数据映射表
+
+```java
+staticMetadataManager.getLocationMetadata();
 ```
 
-- 新增单个系统 Metadata
-```
-MetadataContextHolder.get().putSystemMetadata(KEY, VALUE);
+- 获取所有环境变量读取到的元数据映射表
+
+```java
+staticMetadataManager.getAllEnvMetadata();
 ```
 
-- 新增一批系统 Metadata
-```
-MetadataContextHolder.get().putAllSystemMetadata(ANOTHER_MAP);
+- 获取环境变量中可传递的元数据映射表
+
+```java
+staticMetadataManager.getEnvTransitiveMetadata();
 ```
 
-- 系统 Metadata 内置的 Key 如下所示：
-- PEER_NAMESPACE （对端 Namespace）
-- PEER_SERVICE （对端服务）
-- PEER_PATH （调用的 Path 信息）
+- 获取所有配置文件读取到的元数据映射表
+
+```java
+staticMetadataManager.getAllConfigMetadata();
+```
+
+- 获取配置文件中可传递的元数据映射表
+
+```java
+staticMetadataManager.getConfigTransitiveMetadata();
+```
+
+- 获取所有读取到的元数据映射表
+
+```java
+staticMetadataManager.getMergedStaticMetadata();
+```
+
+- 获取所有读取到的可传递的元数据映射表
+
+```java
+staticMetadataManager.getMergedStaticTransitiveMetadata();
+```
