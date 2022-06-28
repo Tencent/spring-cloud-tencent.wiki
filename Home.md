@@ -1,4 +1,6 @@
-# Spring Cloud Tencent
+<img src="https://user-images.githubusercontent.com/4991116/176166888-9c8a4074-ba42-41b8-93db-d6e95b16656b.png" width="60%" height="60%"  alt="Spring-Cloud-Tencent-Logo"/>
+
+# Introduction
 
 Spring Cloud Tencent is a open source one-stop microservice solution from Tencent.
 
