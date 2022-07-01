@@ -7,8 +7,8 @@
 动态配置刷新能力，则通过 Spring Cloud 标准的 ```@RefreshScope``` 机制实现。
 
 > 注意： 
-> 1. 由于 Spring Cloud PropertySourceLoader SPI 是在 Bootstrap 阶段调用，所以 Polaris Config 相关的配置内容（例如Polaris 服务地址）需要放在 bootstrap.yml 文件里，而不能放在 application.yml 文件里，否则会初始化失败。
-> 2. 如果开发者原本的服务名（`spring.application.name`）配置在`application.yml`、`application-*.yml`、`application.properties`或`application-*.properties`内，使用 Spring Cloud Tencent Config 的功能时，需要在bootstrap.yml手动配置`spring.cloud.polaris.service`以指定文件分组名。
+> 1. 由于 Spring Cloud PropertySourceLoader SPI 是在 Bootstrap 阶段调用，所以 Polaris Config 相关的配置内容（例如Polaris 服务地址）需要放在 `bootstrap.yml` 文件里，而不能放在 `application.yml` 文件里，否则会初始化失败。
+> 2. 如果开发者原本的服务名（ `spring.application.name` ）配置在 `application.yml` 、`application-*.yml` 、`application.properties` 或 `application-*.properties` 内，使用 Spring Cloud Tencent Config 的功能时，需要将 `spring.application.name` 配置在 `bootstrap.yml` 内，或者在 `bootstrap.yml` 手动配置 `spring.cloud.polaris.service` 以指定文件分组名。
 
 # 快速入门
 
