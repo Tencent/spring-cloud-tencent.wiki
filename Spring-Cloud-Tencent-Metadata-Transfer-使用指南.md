@@ -165,6 +165,18 @@ staticMetadataManager.getAllConfigMetadata();
 staticMetadataManager.getConfigTransitiveMetadata();
 ```
 
+- 获取`InstanceMetadataProvider`实现类读取到的元数据映射表
+
+```java
+staticMetadataManager.getAllCustomMetadata();
+```
+
+- 获取`InstanceMetadataProvider`实现类中可传递的元数据映射表
+
+```java
+staticMetadataManager.getCustomSPITransitiveMetadata();
+```
+
 - 获取所有读取到的元数据映射表
 
 ```java
