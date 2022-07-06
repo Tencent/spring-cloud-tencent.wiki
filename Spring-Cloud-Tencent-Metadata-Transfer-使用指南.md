@@ -8,6 +8,7 @@
 
 - 系统环境变量读取
 - 配置文件读取
+- `InstanceMetadataProvider`接口的实现类读取
 - 服务链路上游传递
 
 元数据有些是需要传递到下游服务的，有些是只允许当前服务实例使用的，因此元数据还可以根据传递类型分为：
@@ -55,6 +56,10 @@ spring:
         transitive:
           - a
 ```
+
+## `InstanceMetadataProvider`接口的实现类读取
+
+元数据支持通过实现内部提供的接口来进行读取，开发者可以实现相关的方法，提供对应的元数据，包括静态元数据、可传递元数据和地域信息等。具体开发可以参考[InstanceMetadataProvider接口实现样例](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-examples/polaris-discovery-example/discovery-callee-service/src/main/java/com/tencent/cloud/polaris/discovery/service/callee/CustomMetadata.java)。
 
 ## 服务链路上游传递
 
