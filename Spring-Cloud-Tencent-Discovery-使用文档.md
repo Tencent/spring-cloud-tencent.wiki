@@ -38,7 +38,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.0-Hoxton.SR9</version>
+            <version>1.5.3-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -152,7 +152,12 @@ grep "Loaded static metadata info" xx.log
 
 如下图所示，可以在控制台上对实例进行一系列管控操作，例如隔离实例，调整实例权重等。
 
-![image](https://user-images.githubusercontent.com/4991116/161026971-f57814fc-6e26-47ad-aa6d-16ff1e8d57ad.png)
+<img src="https://user-images.githubusercontent.com/4991116/161026971-f57814fc-6e26-47ad-aa6d-16ff1e8d57ad.png" width="50%" height="50%" />
+
+
+## 心跳上报
+
+Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求，表示当前实例是存活的状态。为了更准确的表达“健康”的语义，用户可以配置 `spring.cloud.polaris.discovery.health-check-url` 配置项。配置 `health-check-url` 之后，Spring Cloud Tencent 在向北极星服务端发送心跳之前，先自检一下健康状态，如果健康才会发送心跳请求。
 
 ## 自定义参数
 
@@ -169,6 +174,7 @@ grep "Loaded static metadata info" xx.log
 | spring.cloud.polaris.discovery.enabled          | true                       | 否    | 是否开启服务发现               |
 | spring.cloud.polaris.discovery.register          | true                       | 否    | 是否开启服务注册              |
 | spring.cloud.polaris.discovery.instance-enabled | true                       | 否    | 当前微服务实例是否可以被访问            |
+| spring.cloud.polaris.discovery.health-check-url | 无 | 否 | 健康检查 url，向北极星服务端发送心跳前回调健康检查 url 判断当前服务是否健康，只有健康才会发送心跳
 | spring.cloud.polaris.discovery.token            | 无                          | 否    | 鉴权 Token                   |
 | spring.cloud.polaris.discovery.version          | null                       | 否    | 微服务版本                     |
 | spring.cloud.polaris.discovery.protocol                   | null                       | 否    | 微服务协议类型                   |
