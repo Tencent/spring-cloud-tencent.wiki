@@ -119,3 +119,11 @@ Polaris 控制台提供了动态下发熔断配置的能力，如下图所示可
 | ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
 | spring.cloud.polaris.circuitbreaker.enabled    | true                      |否| 是否开启故障熔断   |
 
+# 针对`Feign` & `RestTemplate` 请求异常时，依据Http状态码是否上报北极星的配置
+
+| 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
+| ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
+| spring.cloud.tencent.rpc-enhancement.enabled    | true                      |否| 是否开启故障熔断   |
+| spring.cloud.tencent.rpc-enhancement.ignore-internal-server-error    | true                      |否| 是否忽略 http 500 状态码   |
+| spring.cloud.tencent.rpc-enhancement.series    | server_error                      |否| Http状态码场景枚举，取值范围：INFORMATIONAL, SUCCESSFUL, REDIRECTION, CLIENT_ERROR, SERVER_ERROR   |
+| spring.cloud.tencent.rpc-enhancement.statuses    | 空                      |否| 自定义需要进入熔断上报的状态码列表   |
