@@ -4,7 +4,7 @@
 在应用启动 Bootstrap 阶段，Spring Cloud 会调用 PolarisConfigFileLocator 从 Polaris 服务端获取配置文件并加载到 Spring 上下文里。通过 Spring Boot 标准的 
 ```@Value```，```@ConfigurationProperties``` 注解即可获取配置内容。
 
-动态配置刷新能力，则通过 Spring Cloud 标准的 ```@RefreshScope``` 机制实现。
+动态配置刷新能力，1.6.0 版本之前通过 Spring Cloud 标准的 ```@RefreshScope``` 机制实现。 1.6.0 版本之后，通过反射的方式实现。反射的方式不用重新构建 bean 对象，影响面更小、性能更优。
 
 > 注意： 
 > 1. 由于 Spring Cloud PropertySourceLoader SPI 是在 Bootstrap 阶段调用，所以 Polaris Config 相关的配置内容（例如Polaris 服务地址）需要放在 `bootstrap.yml` 文件里，而不能放在 `application.yml` 文件里，否则会初始化失败。
@@ -44,7 +44,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.3-Hoxton.SR9</version>
+            <version>1.6.0-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -64,9 +64,9 @@
 
 ## 第三步：增加 Spring Cloud Tencent Config Starter 的配置文件
 
-在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。
+在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。因为应用启动强依赖配置，所以 Spring Cloud Config 是在 Bootstrap 阶段加载配置文件，所以需要把北极星相关的配置放在 ``bootstrap.yml`` 里。
 
-核心配置内容为配置北极星服务端地址以及注入的配置文件信息
+``bootstrap.yml`` 核心配置内容为配置北极星服务端地址以及注入的配置文件信息。
 
 ### 1. 配置 Polaris 配置中心地址
 
@@ -129,6 +129,7 @@ private int timeout;
 
 ### 2. 通过 ```@ConfigurationProperties``` 注入
 ````java
+// 1.6.0 版本之后，无需 @RefreshScope 注解
 @RefreshScope
 @Component
 @ConfigurationProperties(prefix = "teacher")
@@ -195,7 +196,9 @@ Spring Cloud 通过在配置变更的时候，重建 Bean 的方式实现动态�
 
 在 ```bootstrap.yml``` 里配置 ```spring.cloud.polaris.config.auto-refresh=true```
 
-#### 步骤二：给 Bean 打上 ```@RefreshScope``` 注解
+#### 步骤二：给 Bean 打上 ```@RefreshScope``` 注解 
+
+1.6.0 版本（不包含）以前通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.6.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式，反射方式无需重新构建 Bean、Context，影响面更小、性能更佳。
 
 # 自定义配置监听器 （1.6.0 版本之后支持）
 可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
