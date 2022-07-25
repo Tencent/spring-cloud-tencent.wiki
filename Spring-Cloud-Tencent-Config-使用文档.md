@@ -200,8 +200,8 @@ Spring Cloud 通过在配置变更的时候，重建 Bean 的方式实现动态�
 
 1.6.0 版本（不包含）以前通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.6.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式，反射方式无需重新构建 Bean、Context，影响面更小、性能更佳。
 
-# 自定义配置监听器 （1.6.0 版本之后支持）
-可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
+# 自定义配置监听器
+1.6.0 版本(包含)之后，新增了配置变更回调事件能力。可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
 
 > 注意：目前只支持 KV 结构的配置文件监听
 
@@ -224,6 +224,10 @@ public final class PersonConfigChangeListener {
 
 }
 ```
+
+# Actuator Endpoint
+
+``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里配置文件内容，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95)
 
 # 完整的配置参数
 
