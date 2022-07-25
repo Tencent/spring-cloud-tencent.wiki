@@ -190,15 +190,11 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 ## 第七步： 实现动态刷新配置能力
 
-Spring Cloud 通过在配置变更的时候，重建 Bean 的方式实现动态刷新能力。通过以下两个步骤即可实现刷新能力:
+``Spring Cloud Tencent`` 1.6.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.6.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式，反射方式无需重新构建 Bean、Context，影响面更小、性能更佳。
 
-#### 步骤一：开启动态刷新开关（默认为打开状态）
+### 关闭动态刷新能力
 
-在 ```bootstrap.yml``` 里配置 ```spring.cloud.polaris.config.auto-refresh=true```
-
-#### 步骤二：给 Bean 打上 ```@RefreshScope``` 注解 
-
-1.6.0 版本（不包含）以前通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.6.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式，反射方式无需重新构建 Bean、Context，影响面更小、性能更佳。
+在 ```bootstrap.yml``` 里配置 ```spring.cloud.polaris.config.auto-refresh=false```
 
 # 自定义配置监听器
 1.6.0 版本(包含)之后，新增了配置变更回调事件能力。可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
