@@ -27,6 +27,7 @@ management:
           - polaris-config
           - polaris-metadata
           - polaris-ratelimit
+          - polaris-router
 ```
 
 # 输出样例
