@@ -14,7 +14,7 @@ RPC增强模块 `spring-cloud-tencent-rpc-enhancement` 旨在增强开发者的R
 
 ### 使用步骤
 
-开发者根据自身需求，实现对应类型的增强插件。最后通过Bean的方式实例化插件即可。
+开发者根据自身需求，实现对应类型的增强插件，最后通过Bean的方式实例化插件即可。可以参考 `com.tencent.cloud.rpc.enhancement.feign.plugin.reporter.SuccessPolarisReporter` 的实现方式。
 
 ## RestTemplate增强（待实现）
 
