@@ -154,7 +154,7 @@ HttpCode 默认为 429
 
 # Actuator Endpoint
 
-``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里限流规则，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95)
+``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里限流规则，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#4-%E9%99%90%E6%B5%81%E7%AB%AF%E7%82%B9)
 
 # 配置列表
 
