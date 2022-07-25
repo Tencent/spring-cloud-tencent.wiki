@@ -13,7 +13,7 @@
     - [规则路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E4%B9%8B%E8%A7%84%E5%88%99%E8%B7%AF%E7%94%B1)
     - [自定义路由-待补充]()
   - [元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
-  - [服务端点](https://github.com/Tencent/spring-cloud-tencent/wiki/服务端点)
+  - [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95)
 - 最佳实践案例
   - [多特性环境](https://github.com/Tencent/spring-cloud-tencent/wiki/多特性环境)
   - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
