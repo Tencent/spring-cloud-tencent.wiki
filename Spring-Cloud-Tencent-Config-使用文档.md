@@ -190,7 +190,10 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 ## 第七步： 实现动态刷新配置能力
 
-``Spring Cloud Tencent`` 1.6.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.6.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式，反射方式无需重新构建 Bean、Context，影响面更小、性能更佳。
+``Spring Cloud Tencent`` 1.6.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.6.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式
+
+1. 反射方式无需重新构建 Bean、Context，影响面更小、性能更佳。
+2. 代码里无需加 ``@RefreshScope`` 注解，侵入更低
 
 ### 关闭动态刷新能力
 
