@@ -38,7 +38,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.3-Hoxton.SR9</version>
+            <version>1.6.0-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -139,14 +139,14 @@ SCT_METADATA_CONTENT_ENV=dev1
 grep "Loaded static metadata info" xx.log
 ```
 
-#### 来源四：自定义实现 SPI （待实现）
+#### 来源四：自定义实现 SPI 
 
 前面三种方式为 SCT（Spring Cloud Tencent 的缩写） 内置的方式，但是并不一定符合每个公司自己的规范或者实现。例如：
 
 - 把元数据放到机器上的某一个配置文件里，例如 /etc/metadata 
 - 启动时，调用 CMDB 的接口获取元信息
 
-所以 SCT 定义了一个 SPI，方便用户自己实现元数据来源。SCT 在注册前，回调 SPI 获取元数据信息，并注册到注册中心。
+所以 SCT 定义了 [InstanceMetadataProvider](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-commons/src/main/java/com/tencent/cloud/common/spi/InstanceMetadataProvider.java) SPI，方便用户自己实现元数据来源。SCT 在注册前，回调 SPI 获取元数据信息，并注册到注册中心。
 
 ## 控制台调整实例的权重、下线实现等操作
 
@@ -158,6 +158,12 @@ grep "Loaded static metadata info" xx.log
 ## 心跳上报
 
 Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求，表示当前实例是存活的状态。为了更准确的表达“健康”的语义，用户可以配置 `spring.cloud.polaris.discovery.health-check-url` 配置项。配置 `health-check-url` 之后，Spring Cloud Tencent 在向北极星服务端发送心跳之前，先自检一下健康状态，如果健康才会发送心跳请求。
+
+心跳上报时间间隔可通过 ```spring.cloud.polaris.discovery.heartbeat-interval``` 参数调整，默认为 5s。
+
+## Actuator Endpoint
+
+``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力。通过 Actuator 接口，可以实时查询当前运行实例内存里存储的服务实例列表，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#1-%E6%9C%8D%E5%8A%A1%E5%8F%91%E7%8E%B0%E7%AB%AF%E7%82%B9)
 
 ## 自定义参数
 
