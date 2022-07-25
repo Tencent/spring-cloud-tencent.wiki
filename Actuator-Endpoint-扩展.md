@@ -26,6 +26,7 @@ management:
           - polaris-discovery
           - polaris-config
           - polaris-metadata
+          - polaris-ratelimit
 ```
 
 # 输出样例
@@ -260,3 +261,100 @@ management:
     "EnvTransitive": {}
 }
 ```
+
+## 4. 限流端点
+
+
+- Request URL 样例
+
+> http://127.0.0.1:8080/actuator/polaris-ratelimit
+
+- Response body 样例
+
+```json
+{
+    "rateLimitRules":[
+        {
+            "amounts":"[{maxAmount=4, validDuration=1s}]",
+            "service":"RateLimitCalleeService",
+            "disable":"false",
+            "namespace":"default",
+            "action":"UNIRATE",
+            "ctime":"2022-06-14 14:32:57",
+            "id":"947ba6c1cc6b43e0a35335ada3cf360c",
+            "priority":"0",
+            "type":"LOCAL",
+            "mtime":"2022-07-14 15:42:17",
+            "labels":"{*={type=REGEX, value=*}, method={type=REGEX, value=/business/info/*}}",
+            "revision":"879b902e2144455aa5e11575cbda2883"
+        }
+    ],
+    "service":"RateLimitCalleeService",
+    "namespace":"default",
+    "properties":{
+        "rejectRequestTips":null,
+        "rejectRequestTipsFilePath":"reject-tips.html",
+        "rejectHttpCode":429,
+        "maxQueuingTime":500
+    }
+}
+
+```
+
+## 5. 路由端点
+- Request URL 样例
+
+> http://127.0.0.1:8080/actuator/polaris-router/${被调端服务名}
+
+````json
+{
+    "routerRules":[
+        {
+            "sources":[
+                {
+                    "metadata":"{${http.header.uid}={value=1000}}",
+                    "service":"*",
+                    "namespace":"*"
+                }
+            ],
+            "destinations":[
+                {
+                    "isolate":"false",
+                    "metadata":"{label={value=value1}}",
+                    "service":"RouterCalleeService",
+                    "namespace":"default",
+                    "weight":"100",
+                    "priority":"0"
+                },
+                {
+                    "isolate":"true",
+                    "metadata":"{dd={value=ddd}}",
+                    "service":"RouterCalleeService",
+                    "namespace":"default",
+                    "weight":"100",
+                    "priority":"0"
+                }
+            ]
+        },
+        {
+            "sources":[
+                {
+                    "metadata":"{*={value=*}}",
+                    "service":"*",
+                    "namespace":"*"
+                }
+            ],
+            "destinations":[
+                {
+                    "isolate":"false",
+                    "metadata":"{q={value=q}}",
+                    "service":"RouterCalleeService",
+                    "namespace":"default",
+                    "weight":"100",
+                    "priority":"0"
+                }
+            ]
+        }
+    ]
+}
+````
