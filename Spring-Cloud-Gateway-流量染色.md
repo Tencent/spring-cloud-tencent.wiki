@@ -224,6 +224,10 @@ spring:
 [SCT] rule stained labels. {"env":"green"}
 ```
 
+# 拓展使用
+
+如果您想额外扩展其它流量染色能力，实现 [TrafficStainer](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-plugin-starters/spring-cloud-tencent-gateway-plugin/src/main/java/com/tencent/cloud/plugin/gateway/staining/TrafficStainer.java) SPI 即可。
+
 # 完整参数说明
 
 | 配置项Key                                          | 默认值                        | 是否必填 | 配置项说明                     |
