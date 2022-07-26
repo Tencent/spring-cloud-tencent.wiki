@@ -146,8 +146,7 @@ private int timeout;
 
 ### 2. 通过 ```@ConfigurationProperties``` 注入
 ````java
-// 1.6.0 版本之后，无需 @RefreshScope 注解
-@RefreshScope
+
 @Component
 @ConfigurationProperties(prefix = "teacher")
 public class Person {
