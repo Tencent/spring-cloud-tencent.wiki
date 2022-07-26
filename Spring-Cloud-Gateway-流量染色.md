@@ -14,20 +14,20 @@
 规则流量染色核心是基于染色规则实现动态流量染色。如下所示的规则实现：
 
 1. 请求查询参数 uid=1000 时，增加 env=blue 标签
-2. uid=1001 是，增加 env=green 标签。
+2. uid=1001 是，增加 env=green 标签
 
 ````json
 {
     "rules":[
         {
-            "conditions":[
+            "conditions":[ # 一条规则中的多个 conditions 为与的关系
                 {
                     "key":"${http.query.uid}",
-                    "values":["1000"],
-                    "operation":"EQUAL"
+                    "values":["1000"], # 如果是 EQUALS 操作符只需要填第一个，IN，NOT_IN 操作符可以填多个
+                    "operation":"EQUALS" # 支持 EQUALS、NOT_EQUALS、IN、NOT_IN、REGEX、BLANK、NOT_BLANK 操作符
                 }
             ],
-            "labels":[
+            "labels":[ # 当满足满足所有 conditions 之后，增加的标签信息
                 {
                     "key":"env",
                     "value":"blue"
@@ -39,7 +39,7 @@
                 {
                     "key":"${http.query.uid}",
                     "values":["1001"],
-                    "operation":"EQUAL"
+                    "operation":"EQUALS"
                 }
             ],
             "labels":[
@@ -144,7 +144,78 @@ spring:
 
 根据第三步配置的染色规则配置文件三元组[namespace, group, fileName]信息，到北极星控制台上配置染色规则。
 
-<img width="1789" alt="image" src="https://user-images.githubusercontent.com/4991116/180961407-8b771535-59d0-4c0a-82a8-300bf4c7cccc.png">
+<img width="1792" alt="image" src="https://user-images.githubusercontent.com/4991116/180965453-fb7bd3b3-1fc0-4a9a-998f-1757a1389f2d.png">
+
+#### 规则说明
+
+**conditions**
+一条规则中的所有 conditions 之间为与的关系。
+
+**key 支持的表达式列表**
+- ${http.query.xxx}
+  - 匹配查询参数
+- ${http.header.xxx}
+  - 匹配请求头中的参数
+- ${http.cookie.xxx}
+  - 匹配 cookie 中的参数
+- ${http.method}
+  - 匹配 HTTP Method，例如 GET、POST
+- ${http.uri}
+  - 匹配请求 Path
+
+**operation 支持的操作符**
+
+- EQUALS (等于，区分大小写)
+- NOT_EQUALS (不等于，区分大小写)
+- IN (是否在集合中)
+- NOT_IN (不在集合中)
+- BLANK (是否为空)
+- NOT_BLANK (是否不为空)
+- REGEX (正则匹配)
+
+**规则样例**
+
+以下规则实现：
+
+1. 请求查询参数 uid=1000 时，增加 env=blue 标签
+2. uid=1001 是，增加 env=green 标签
+
+````json
+{
+    "rules":[ # 多条规则之间互相独立
+        {
+            "conditions":[ # 一条规则中的多个 conditions 为与的关系
+                {
+                    "key":"${http.query.uid}",
+                    "values":["1000"], # 如果是 EQUALS 操作符只需要填第一个，IN，NOT_IN 操作符可以填多个
+                    "operation":"EQUALS" # 支持 EQUALS、NOT_EQUALS、IN、NOT_IN、REGEX、BLANK、NOT_BLANK 操作符
+                }
+            ],
+            "labels":[ # 当满足满足所有 conditions 之后，增加的标签信息
+                {
+                    "key":"env",
+                    "value":"blue"
+                }
+            ]
+        },
+        {
+            "conditions":[
+                {
+                    "key":"${http.query.uid}",
+                    "values":["1001"],
+                    "operation":"EQUALS"
+                }
+            ],
+            "labels":[
+                {
+                    "key":"env",
+                    "value":"green"
+                }
+            ]
+        }
+    ]
+}
+````
 
 ### 第六步：验证
 
@@ -152,3 +223,16 @@ spring:
 ```
 [SCT] rule stained labels. {"env":"green"}
 ```
+
+# 完整参数说明
+
+| 配置项Key                                          | 默认值                        | 是否必填 | 配置项说明                     |
+|-------------------------------------------------|----------------------------|---------------------------|--|
+spring.cloud.tencent.plugin.scg.enabled | true | 否 | SCG 插件总开关 |
+spring.cloud.tencent.plugin.scg.staining.enabled | false | 否 | SCG 染色插件开关，默认为 false 需要显示打开 |
+spring.cloud.tencent.plugin.scg.staining.rule-staining.enabled | true | 否 | SCG 规则染色插件开关 |
+spring.cloud.tencent.plugin.scg.staining.rule-staining.namespace | default | 否 | 染色规则配置文件的 Namespace，默认为 default |
+spring.cloud.tencent.plugin.scg.staining.rule-staining.group | ${spring.application.name} | 否 | 染色规则配置文件的 Group，默认为 SCG 的应用名
+spring.cloud.tencent.plugin.scg.staining.rule-staining.fileName | rule/staining.json | 否 | 染色规则配置文件名
+
+
