@@ -1,3 +1,20 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [快速入门](#快速入门)
+  - [第一步：引入 Polaris 服务端](#第一步引入-polaris-服务端)
+  - [第二步：引入动态配置依赖](#第二步引入动态配置依赖)
+  - [第三步：增加相关配置文件](#第三步增加相关配置文件)
+  - [第四步：代码里使用配置](#第四步代码里使用配置)
+  - [第五步：在北极星控制台添加配置文件](#第五步在北极星控制台添加配置文件)
+  - [第六步：启动应用](#第六步启动应用)
+  - [第七步：实现动态刷新配置能力](#第七步实现动态刷新配置能力)
+- [拓展使用](#拓展使用)
+  - [自定义配置监听器](#自定义配置监听器)
+  - [Actuator Endpoint](#Actuator-Endpoint)
+  - [完整的配置参数](#完整的配置参数)
+- [北极星配置中心原理介绍](#北极星配置中心原理介绍)
+
 # 模块简介
 配置中心模块是 Spring Cloud Tencent 最核心的模块之一，实现了 Spring Cloud PropertySourceLoader SPI 接口([PolarisConfigFileLocator.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-config/src/main/java/com/tencent/cloud/polaris/config/adapter/PolarisConfigFileLocator.java))。
 
@@ -34,7 +51,7 @@
 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
 
-## 第二步：引入 Spring Cloud Tencent Config 依赖
+## 第二步：引入动态配置依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -62,7 +79,7 @@
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Config Starter 的配置文件
+## 第三步：增加相关配置文件
 
 在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。因为应用启动强依赖配置，所以 Spring Cloud Config 是在 Bootstrap 阶段加载配置文件，所以需要把北极星相关的配置放在 ``bootstrap.yml`` 里。
 
@@ -188,7 +205,7 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 到此接入 Spring Cloud Tencent Config 即已完成。
 
-## 第七步： 实现动态刷新配置能力
+## 第七步：实现动态刷新配置能力
 
 ``Spring Cloud Tencent`` 1.6.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.6.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式
 
@@ -199,7 +216,9 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 在 ```bootstrap.yml``` 里配置 ```spring.cloud.polaris.config.auto-refresh=false```
 
-# 自定义配置监听器
+# 拓展使用
+
+## 自定义配置监听器
 1.6.0 版本(包含)之后，新增了配置变更回调事件能力。可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
 
 > 注意：目前只支持 KV 结构的配置文件监听
@@ -224,11 +243,11 @@ public final class PersonConfigChangeListener {
 }
 ```
 
-# Actuator Endpoint
+## Actuator Endpoint
 
 ``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里配置文件内容，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#2-%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E7%AB%AF%E7%82%B9)
 
-# 完整的配置参数
+## 完整的配置参数
 
 
 | 配置项Key                                          | 默认值                        | 是否必填 | 配置项说明                     |
