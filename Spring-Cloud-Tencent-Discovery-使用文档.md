@@ -1,3 +1,18 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [快速入门](#快速入门)
+  - [第一步：引入 Polaris 服务端](#第一步引入-polaris-服务端)
+  - [第二步：引入服务注册与发现依赖](#第二步引入服务注册与发现依赖)
+  - [第三步：增加相关配置文件](#第三步增加相关配置文件)
+  - [第四步：启动应用](#第四步启动应用)
+  - [服务路由端点](#5-服务路由端点)
+- [拓展使用](#拓展使用)
+  - [元数据](#元数据)
+  - [心跳上报](#心跳上报)
+  - [Actuator Endpoint](#Actuator-Endpoint)
+  - [自定义参数](#自定义参数)
+
 # 模块简介
 
 服务注册发现模块是 Spring Cloud Tencent 最核心的模块之一，实现了标准的 Spring Cloud Discovery SPI 接口 （[PolarisDiscoveryClient.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-discovery/src/main/java/com/tencent/cloud/polaris/discovery/PolarisDiscoveryClient.java)）。任何一个 Spring Cloud 标准应用都能快速平滑的使用 Spring Cloud Tencent Discovery。
@@ -28,7 +43,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 
 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
-## 第二步：引入 Spring Cloud Tencent Discovery 依赖
+## 第二步：引入服务注册与发现依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -56,7 +71,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Discovery Starter 的配置文件
+## 第三步：增加相关配置文件
 
 1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
 
