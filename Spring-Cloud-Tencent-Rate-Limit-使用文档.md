@@ -1,3 +1,16 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [快速入门](#快速入门)
+  - [第一步：引入 Polaris 服务端](#第一步引入-polaris-服务端)
+  - [第二步：引入服务限流依赖](#第二步引入服务限流依赖)
+  - [第三步：增加相关配置文件](#第三步增加相关配置文件)
+  - [第四步：配置限流规则](#第四步配置限流规则)
+  - [第五步：启动应用](#第五步启动应用)
+- [拓展使用](#拓展使用)
+  - [Actuator Endpoint](#Actuator-Endpoint)
+  - [配置列表](#配置列表)
+
 # 模块简介
 
 服务限流是最常见的一种服务自我保护措施之一，防止流量洪峰打垮服务。Spring Cloud Tencent Rate Limit 模块内置了针对 Spring Web 和 Spring WebFlux 场景的限流 Filter，结合 [Polaris](https://github.com/polarismesh/polaris) 的限流功能帮忙业务快速接入限流能力。
@@ -32,7 +45,7 @@
 
 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
-## 第二步：引入 Spring Cloud Tencent Rate Limit 依赖
+## 第二步：引入服务限流依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -59,7 +72,7 @@
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Rate Limit Starter 的配置文件
+## 第三步：增加相关配置文件
 
 1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
 
@@ -152,11 +165,13 @@ HttpCode 默认为 429
 
 至此即已完成限流的接入。
 
-# Actuator Endpoint
+# 拓展使用
+
+## Actuator Endpoint
 
 ``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里限流规则，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#4-%E9%99%90%E6%B5%81%E7%AB%AF%E7%82%B9)
 
-# 配置列表
+## 配置列表
 
 | 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
 | ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
