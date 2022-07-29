@@ -149,6 +149,7 @@ private int timeout;
 
 @Component
 @ConfigurationProperties(prefix = "teacher")
+@RefreshScope //如果使用反射模式，则不需要加这个注解
 public class Person {
 
 	private String name;
