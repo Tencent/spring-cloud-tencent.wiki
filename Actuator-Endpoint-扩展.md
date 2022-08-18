@@ -275,8 +275,7 @@ management:
 }
 ```
 
-## 4. 服务限流端点
-
+## 4. 服务限流端点（1.7.0 版本开始提供）
 
 - Request URL 样例
 
@@ -314,7 +313,8 @@ management:
 
 ```
 
-## 5. 服务路由端点
+## 5. 服务路由端点（1.7.0 版本开始提供）
+
 - Request URL 样例
 
 > http://127.0.0.1:8080/actuator/polaris-router/${被调端服务名}
