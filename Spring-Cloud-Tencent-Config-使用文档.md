@@ -260,6 +260,7 @@ public final class PersonConfigChangeListener {
 | spring.cloud.polaris.config.auto-refresh           | true                    | 否    |  是否动态更新配置               |
 | spring.cloud.polaris.config.groups         | 无                       | 否    | 从北极星服务端获取自定义的配置文件               |
 | spring.cloud.polaris.config.connect-remote-server          | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
+| spring.cloud.polaris.config.refresh-behavior  | ALL_BEANS  | 否| 配置刷新行为。`ALL_BEANS` 为刷新所有 `ConfigurationPropertiesBean` ，`SPECIFIC_BEAN` 为刷新更新配置对应的 `ConfigurationPropertiesBean` |
 |spring.cloud.polaris.config.refresh-type | refresh_context | 否 | 动态刷新的实现方式，refresh_context 为 Spring Cloud 默认的方式, reflect 为 SCT 实现的通过反射的机制实现的
 
 # 北极星配置中心原理介绍
