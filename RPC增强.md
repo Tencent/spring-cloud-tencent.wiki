@@ -39,13 +39,14 @@ RPC增强模块 `spring-cloud-tencent-rpc-enhancement` 旨在增强开发者的R
 
 ### 指标监控插件
 
-`spring-cloud-tencent-rpc-enhancement` 也提供北极星指标监控的功能支持，开发者只需要设置 `spring.cloud.polaris.stat.enabled` 为 `true` 并设置 `spring.cloud.polaris.stat.host` 即可快速开启北极星指标监控的功能。
+`spring-cloud-tencent-rpc-enhancement` 也提供北极星指标监控的功能支持，开发者只需要设置 `spring.cloud.polaris.stat.enabled` 为 `true` 并设置 `spring.cloud.polaris.stat.host` 即可快速开启北极星指标监控的功能。如果需要使用路由监控的指标上报，还需要设置 `spring.cloud.tencent.rpc-enhancement.reporter.enabled` 为 `true`。
 
 ## 自定义参数
 
 | 配置项Key          | 默认值                        | 是否必填 | 初始版本| 配置项说明           |
 |-------------------------------------------------|----------------------------|------|---------------------------|--|
 | spring.cloud.tencent.rpc-enhancement.enabled       | true         | 否    | 1.7.0 | 是否开启RPC增强               |
+| spring.cloud.tencent.rpc-enhancement.reporter.enabled       | false    | 否    | 1.7.0 | 是否开启上报调用结果 |
 | spring.cloud.tencent.rpc-enhancement.reporter.ignore-internal-server-error       | true    | 否    | 1.7.0 | 上报调用结果是否忽略500状态码  |
 | spring.cloud.tencent.rpc-enhancement.reporter.series       | HttpStatus.Series.SERVER_ERROR         | 否    | 1.7.0 | 需要上报FAILED调用结果的HTTP状态码系列，默认为5xx               |
 | spring.cloud.tencent.rpc-enhancement.reporter.statuses       | 无         | 否    | 1.7.0 | 需要上报FAILED调用结果的HTTP状态码列表  
