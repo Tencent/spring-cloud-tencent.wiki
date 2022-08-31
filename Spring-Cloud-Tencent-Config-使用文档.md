@@ -207,7 +207,7 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 ## 第七步：实现动态刷新配置能力
 
-``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.7.0 版本（包含）之后，则通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式
+``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.7.0 版本（包含）之后，新增通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式
 
 1. 反射方式无需重新构建 Bean、Context，影响面更小、性能更佳
 2. 代码里无需加 ``@RefreshScope`` 注解，侵入更低
@@ -261,7 +261,6 @@ public final class PersonConfigChangeListener {
 | spring.cloud.polaris.config.groups         | 无                       | 否    | 从北极星服务端获取自定义的配置文件               |
 | spring.cloud.polaris.config.connect-remote-server          | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
 |spring.cloud.polaris.config.refresh-type | refresh_context | 否 | 动态刷新配置的实现方式。<br/> `refresh_context` 为 Spring Cloud 默认的方式, <br/> `reflect` 为 SCT 实现的通过反射的机制实现的，优点是无需重建 Bean |
-| spring.cloud.polaris.config.refresh-behavior  | ALL_BEANS  | 否| 配置刷新行为，仅当动态刷新的实现方式为 reflect 生效。<br/>  `ALL_BEANS` 为刷新所有 `ConfigurationPropertiesBean` <br/>  `SPECIFIC_BEAN` 为刷新更新配置对应的 `ConfigurationPropertiesBean` |
 
 
 # 北极星配置中心原理介绍
