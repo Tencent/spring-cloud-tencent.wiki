@@ -55,8 +55,8 @@ SCT_METADATA_CONTENT_name=zhangsan
 SCT_METADATA_CONTENT_disposable=zhangsan
 SCT_METADATA_CONTENT_TRANSITIVE=env,label
 SCT_METADATA_CONTENT_DISPOSABLE=disposable
-SCT_METADATA_ZONE=huanan
-SCT_METADATA_REGION=shenzhen
+SCT_METADATA_REGION=huanan
+SCT_METADATA_ZONE=shenzhen
 SCT_METADATA_CAMPUS=shenzhen1
 ```
 
@@ -163,16 +163,16 @@ localDisposableMetadatas.forEach((key, value) -> {
 private StaticMetadataManager staticMetadataManager;
 ```
 
-- 获取zone
-
-```java
-staticMetadataManager.getZone();
-```
-
 - 获取region
 
 ```java
 staticMetadataManager.getRegion();
+```
+
+- 获取zone
+
+```java
+staticMetadataManager.getZone();
 ```
 
 - 获取campus
