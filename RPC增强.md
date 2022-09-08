@@ -47,7 +47,7 @@ RPC增强模块 `spring-cloud-tencent-rpc-enhancement` 旨在增强开发者的R
 |-------------------------------------------------|----------------------------|------|---------------------------|--|
 | spring.cloud.tencent.rpc-enhancement.enabled       | true         | 否    | 1.7.0 | 是否开启RPC增强               |
 | spring.cloud.tencent.rpc-enhancement.reporter.enabled       | false    | 否    | 1.7.0 | 是否开启上报调用结果 |
-| spring.cloud.tencent.rpc-enhancement.reporter.ignore-internal-server-error       | true    | 否    | 1.7.0 | 上报调用结果是否忽略500状态码  |
+| spring.cloud.tencent.rpc-enhancement.reporter.ignore-internal-server-error       | true    | 否    | 1.7.0 | 上报调用结果是否将500状态码判定为调用失败，默认为不判定  |
 | spring.cloud.tencent.rpc-enhancement.reporter.series       | HttpStatus.Series.SERVER_ERROR         | 否    | 1.7.0 | 需要上报FAILED调用结果的HTTP状态码系列，默认为5xx               |
 | spring.cloud.tencent.rpc-enhancement.reporter.statuses       | 无         | 否    | 1.7.0 | 需要上报FAILED调用结果的HTTP状态码列表  
 | spring.cloud.polaris.stat.enabled       | false         | 否    | 1.7.0 | 是否开启指标监控               |
