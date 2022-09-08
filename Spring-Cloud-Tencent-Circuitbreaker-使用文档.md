@@ -137,4 +137,4 @@ Polaris 控制台提供了动态下发熔断配置的能力，如下图所示可
 
 ## 针对`Feign` & `RestTemplate` 请求异常时，依据Http状态码是否上报北极星的配置
 
-参考 [RPC增强自定义参数](https://github.com/Tencent/spring-cloud-tencent/wiki/RPC%E5%A2%9E%E5%BC%BA#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8F%82%E6%95%B0)中 `spring.cloud.tencent.rpc-enhancement.reporter` 开头的配置。
+默认配置下，仅 `5xx` 且不为 `500` 的状态码将会触发熔断。详细配置参考 [RPC增强自定义参数](https://github.com/Tencent/spring-cloud-tencent/wiki/RPC%E5%A2%9E%E5%BC%BA#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8F%82%E6%95%B0)中 `spring.cloud.tencent.rpc-enhancement.reporter` 开头的配置。
