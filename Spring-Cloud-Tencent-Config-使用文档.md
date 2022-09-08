@@ -261,7 +261,7 @@ public final class PersonConfigChangeListener {
 | spring.cloud.polaris.config.groups         | 无                       | 否    | 从北极星服务端获取自定义的配置文件               |
 | spring.cloud.polaris.config.connect-remote-server          | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
 |spring.cloud.polaris.config.refresh-type | refresh_context | 否 | 动态刷新配置的实现方式。<br/> `refresh_context` 为 Spring Cloud 默认的方式, <br/> `reflect` 为 SCT 实现的通过反射的机制实现的，优点是无需重建 Bean |
-
+|spring.cloud.polaris.config.shutdown-if-connect-to-config-server-failed | true | 否 | 应用启动时检查配置中心的后端连接，如果连接配置中心失败，是否需要终止应用启动（true 为终止启动） |
 
 # 北极星配置中心原理介绍
 
