@@ -22,4 +22,4 @@
   - [项目概览](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
   - [参与共建](https://github.com/Tencent/spring-cloud-tencent/wiki/参与共建)
 - 学习教程
-  - [B站 Spring Cloud Tencent 微服务系列教程](https://www.bilibili.com/video/BV1re4y1Z7QT?share_source=copy_web)
+  - [B站 Spring Cloud Tencent 微服务系列教程 @北冥](https://www.bilibili.com/video/BV1re4y1Z7QT?share_source=copy_web)
