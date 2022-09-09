@@ -1,3 +1,17 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [快速入门](#快速入门)
+  - [第一步：引入 Polaris 服务端](#第一步引入-polaris-服务端)
+  - [第二步：引入服务注册与发现和熔断依赖](#第二步引入服务注册与发现和熔断依赖)
+  - [第三步：增加相关配置文件](#第三步增加相关配置文件)
+  - [第四步：启动应用](#第四步启动应用)
+  - [第五步：验证](#第五步验证)
+- [拓展使用](#拓展使用)
+  - [调整熔断参数配置](#调整熔断参数配置)
+  - [配置列表](#配置列表)
+  - [针对`Feign` & `RestTemplate` 请求异常时，依据Http状态码是否上报北极星的配置](#针对feign--resttemplate-请求异常时依据http状态码是否上报北极星的配置)
+
 # 模块简介
 
 故障实例熔断是常见的一种容错保护机制。故障实例熔断能实现主调方迅速自动屏蔽错误率高或故障的服务实例，并启动定时任务对熔断实例进行探活。在达到恢复条件后对其进行半开恢复。在半开恢复后，释放少量请求去进行真实业务探测。并根据真实业务探测结果去判断是否完全恢复正常。
@@ -36,7 +50,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 
 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
-## 第二步：引入 Spring Cloud Tencent Discovery 和 Spring Cloud Tencent Circuitbreaker 依赖
+## 第二步：引入服务注册与发现和熔断依赖
 
 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -54,9 +68,9 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 </dependencyManagement>
 ````
 
-### 1. 主调方和被调方都引入 Spring Cloud Tencent Discovery 依赖
+### 1. 主调方和被调方都引入服务注册与发现依赖
 
-因为熔断能力依赖服务发现能力，所以需要主调方和被调方都引入 Spring Cloud Tencent Discovery 依赖。
+因为熔断能力依赖服务发现能力，所以需要主调方和被调方都引入服务注册与发现依赖。
 
 #### 1.1 引入 Spring Cloud Tencent Discovery Starter
 
@@ -67,7 +81,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 </dependency>
 ```
 
-### 2. 主调方引入 Spring Cloud Tencent Circuitbreaker 依赖
+### 2. 主调方引入熔断依赖
 
 ```XML
 <dependency>
@@ -76,7 +90,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Discovery Starter 的配置文件
+## 第三步：增加相关配置文件
 
 1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
 
@@ -105,7 +119,9 @@ spring:
 
 到此接入 Spring Cloud Tencent Circuitbreaker 即已完成。
 
-# 调整熔断参数配置
+# 拓展使用
+
+## 调整熔断参数配置
 
 Polaris 控制台提供了动态下发熔断配置的能力，如下图所示可以根据自身业务的实际场景调整参数。
 
@@ -113,9 +129,12 @@ Polaris 控制台提供了动态下发熔断配置的能力，如下图所示可
 
 > 注意：熔断规则需要配置在被调方的服务
 
-# 配置列表
+## 配置列表
 
 | 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
 | ----------------------------------------------- | -----------------------| --------- | ---------------------------- |
 | spring.cloud.polaris.circuitbreaker.enabled    | true                      |否| 是否开启故障熔断   |
 
+## 针对`Feign` & `RestTemplate` 请求异常时，依据Http状态码是否上报北极星的配置
+
+默认配置下，仅 `5xx` 且不为 `500` 的状态码将会触发熔断。详细配置参考 [RPC增强自定义参数](https://github.com/Tencent/spring-cloud-tencent/wiki/RPC%E5%A2%9E%E5%BC%BA#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8F%82%E6%95%B0)中 `spring.cloud.tencent.rpc-enhancement.reporter` 开头的配置。

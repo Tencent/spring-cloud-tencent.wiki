@@ -1,3 +1,16 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [快速入门](#快速入门)
+  - [第一步：引入 Polaris 服务端](#第一步引入-polaris-服务端)
+  - [第二步：引入服务限流依赖](#第二步引入服务限流依赖)
+  - [第三步：增加相关配置文件](#第三步增加相关配置文件)
+  - [第四步：配置限流规则](#第四步配置限流规则)
+  - [第五步：启动应用](#第五步启动应用)
+- [拓展使用](#拓展使用)
+  - [Actuator Endpoint](#Actuator-Endpoint)
+  - [配置列表](#配置列表)
+
 # 模块简介
 
 服务限流是最常见的一种服务自我保护措施之一，防止流量洪峰打垮服务。Spring Cloud Tencent Rate Limit 模块内置了针对 Spring Web 和 Spring WebFlux 场景的限流 Filter，结合 [Polaris](https://github.com/polarismesh/polaris) 的限流功能帮忙业务快速接入限流能力。
@@ -32,7 +45,7 @@
 
 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
-## 第二步：引入 Spring Cloud Tencent Rate Limit 依赖
+## 第二步：引入服务限流依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -42,7 +55,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.3-Hoxton.SR9</version>
+            <version>1.6.0-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -59,7 +72,7 @@
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Rate Limit Starter 的配置文件
+## 第三步：增加相关配置文件
 
 1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
 
@@ -114,8 +127,11 @@ spring:
 
 按照 Restful 规范，Path 中经常带有请求参数，例如以下 GET 请求 `/users/{userId}/orders` 表达的含义是获取特定用户的订单列表。通过正则表达式即可实现这类接口的限流 `/users/.*/orders` ，如下图所示：
 
-![image](https://user-images.githubusercontent.com/4991116/173303891-240da1de-36ad-4bd4-99e7-1ad581f76342.png)
+<img width="436" alt="image" src="https://user-images.githubusercontent.com/4991116/180736828-f961306b-9f9b-4f64-bf1c-d79fb5bf74a2.png">
 
+合并计算阈值
+
+默认情况下，`/users/1000/orders` 和 `/user/1001/orders` 独立计算 QPS。如果打开合并计算阈值开关，则以 `/users/.*/orders` 为计算单位，所有满足正则表达式的接口共享 QPS。
 
 #### 4.2.1 使用分布式限流
 
@@ -149,7 +165,13 @@ HttpCode 默认为 429
 
 至此即已完成限流的接入。
 
-# 配置列表
+# 拓展使用
+
+## Actuator Endpoint
+
+``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里限流规则，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#4-%E9%99%90%E6%B5%81%E7%AB%AF%E7%82%B9)
+
+## 配置列表
 
 | 配置项Key                                       | 默认值                     |是否必填| 配置项说明                   |
 | ----------------------------------------------- | -----------------------| --------- | ---------------------------- |

@@ -1,3 +1,10 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [服务路由实现原理](#服务路由实现原理)
+- [使用服务路由](#使用服务路由)
+- [调整负载均衡策略](#调整负载均衡策略)
+
 # 模块简介
 
 当 A 服务调用 B 服务时，先从注册中心获取全量 B 服务地址信息。当没有服务路由，直接进行负载均衡，根据负载均衡算法从全量 B 服务地址中挑选一个服务实例发起服务调用。
@@ -33,17 +40,16 @@
 
 在使用每种类型的服务路由之前，需要参考 [服务路由基础](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C) 引入 Router 的依赖以及填写相关的配置以开启服务路由能力。
 
+在 1.6.0(包含)版本之后，`Spring Cloud Gateway` 也支持了以上三种路由能力。
+
 # 调整负载均衡策略
 
 ## Hoxton 版本
 Hoxton 版本由于服务路由是在 Ribbon 的 IRule 上做的扩展以实现服务路由的能力，所以破坏了原有的负载均衡策略模型（通过注入相应的 LoadBalancer Bean）。Spring Cloud Tencent 提供了另外一种通过配置（`spring.cloud.polaris.loadbalancer.strategy`）的方式来达到调整负载均衡策略的方式。可设置的值为：
-| 值 | 负载均衡策略
-|---|---
-|random| 随机算法
-|roundRobin| 轮训算法
-|polarisWeighted| 北极星权重算法，通过北极星页面调整权重生效的前提是负载均衡算法是 polarisWeighted
-|responseTimeWeighted|响应时间权重算法
-|bestAvailable|并发量最小算法
-
-
-
+| 值 | 负载均衡策略|
+|---|---|
+|random| 随机算法|
+|roundRobin| 轮询算法 |
+|polarisWeighted| 北极星权重算法，通过北极星页面调整权重生效的前提是负载均衡算法是 polarisWeighted|
+|responseTimeWeighted|响应时间权重算法|
+|bestAvailable|并发量最小算法|

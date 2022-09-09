@@ -1,3 +1,17 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [快速入门](#快速入门)
+  - [第一步：引入 Polaris 服务端](#第一步引入-polaris-服务端)
+  - [第二步：引入服务注册与发现依赖](#第二步引入服务注册与发现依赖)
+  - [第三步：增加相关配置文件](#第三步增加相关配置文件)
+  - [第四步：启动应用](#第四步启动应用)
+- [拓展使用](#拓展使用)
+  - [元数据](#元数据)
+  - [心跳上报](#心跳上报)
+  - [Actuator Endpoint](#Actuator-Endpoint)
+  - [自定义参数](#自定义参数)
+
 # 模块简介
 
 服务注册发现模块是 Spring Cloud Tencent 最核心的模块之一，实现了标准的 Spring Cloud Discovery SPI 接口 （[PolarisDiscoveryClient.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-discovery/src/main/java/com/tencent/cloud/polaris/discovery/PolarisDiscoveryClient.java)）。任何一个 Spring Cloud 标准应用都能快速平滑的使用 Spring Cloud Tencent Discovery。
@@ -28,7 +42,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 
 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
-## 第二步：引入 Spring Cloud Tencent Discovery 依赖
+## 第二步：引入服务注册与发现依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -38,7 +52,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.3-Hoxton.SR9</version>
+            <version>1.6.0-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -56,7 +70,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Discovery Starter 的配置文件
+## 第三步：增加相关配置文件
 
 1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
 
@@ -139,14 +153,14 @@ SCT_METADATA_CONTENT_ENV=dev1
 grep "Loaded static metadata info" xx.log
 ```
 
-#### 来源四：自定义实现 SPI （待实现）
+#### 来源四：自定义实现 SPI 
 
 前面三种方式为 SCT（Spring Cloud Tencent 的缩写） 内置的方式，但是并不一定符合每个公司自己的规范或者实现。例如：
 
 - 把元数据放到机器上的某一个配置文件里，例如 /etc/metadata 
 - 启动时，调用 CMDB 的接口获取元信息
 
-所以 SCT 定义了一个 SPI，方便用户自己实现元数据来源。SCT 在注册前，回调 SPI 获取元数据信息，并注册到注册中心。
+所以 SCT 定义了 [InstanceMetadataProvider](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-commons/src/main/java/com/tencent/cloud/common/spi/InstanceMetadataProvider.java) SPI，方便用户自己实现元数据来源。SCT 在注册前，回调 SPI 获取元数据信息，并注册到注册中心。
 
 ## 控制台调整实例的权重、下线实现等操作
 
@@ -159,25 +173,32 @@ grep "Loaded static metadata info" xx.log
 
 Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求，表示当前实例是存活的状态。为了更准确的表达“健康”的语义，用户可以配置 `spring.cloud.polaris.discovery.health-check-url` 配置项。配置 `health-check-url` 之后，Spring Cloud Tencent 在向北极星服务端发送心跳之前，先自检一下健康状态，如果健康才会发送心跳请求。
 
+心跳上报时间间隔可通过 ```spring.cloud.polaris.discovery.heartbeat-interval``` 参数调整，默认为 5s。
+
+## Actuator Endpoint
+
+``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力。通过 Actuator 接口，可以实时查询当前运行实例内存里存储的服务实例列表，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#1-%E6%9C%8D%E5%8A%A1%E5%8F%91%E7%8E%B0%E7%AB%AF%E7%82%B9)
+
 ## 自定义参数
 
 除了控制台页面可以调整参数以外，Spring Cloud Tencent Discovery 提供了很多自定义参数满足各类场景。以权重随机策略为例，您可以在项目里的 bootstrap.yml 配置文件里配置 ```spring.cloud.polaris.weight``` 既可以调整权重值（默认为 100）。
 
 **完整的的配置列表如下**
 
-| 配置项Key                                          | 默认值                        | 是否必填 | 配置项说明                     |
-|-------------------------------------------------|----------------------------|------|---------------------------|
-| spring.cloud.polaris.address                | 无                          | 是    | Polaris 后端地址               |
-| spring.cloud.polaris.namespace                  | default                    | 否    | 服务所在的命名空间名称               |
-| spring.cloud.polaris.service          | ${spring.application.name} | 否    | 服务名称                      |
-| spring.cloud.polaris.local-ip-address           | 无                    | 否    | 注册的 IP 地址，默认情况下 Spring Boot 会自动获取 IP 地址无需指定 IP 地址，当需要自定义 IP 地址时才需要设置               |
-| spring.cloud.polaris.discovery.enabled          | true                       | 否    | 是否开启服务发现               |
-| spring.cloud.polaris.discovery.register          | true                       | 否    | 是否开启服务注册              |
-| spring.cloud.polaris.discovery.instance-enabled | true                       | 否    | 当前微服务实例是否可以被访问            |
-| spring.cloud.polaris.discovery.health-check-url | 无 | 否 | 健康检查 url，向北极星服务端发送心跳前回调健康检查 url 判断当前服务是否健康，只有健康才会发送心跳
-| spring.cloud.polaris.discovery.token            | 无                          | 否    | 鉴权 Token                   |
-| spring.cloud.polaris.discovery.version          | null                       | 否    | 微服务版本                     |
-| spring.cloud.polaris.discovery.protocol                   | null                       | 否    | 微服务协议类型                   |
-| spring.cloud.polaris.discovery.weight                     | 100                        | 否    | 微服务权重                     |
-|spring.cloud.polaris.discovery.service-list-refresh-interval| 60000                        | 否    | 服务列表刷新间隔（毫秒）                     |
+| 配置项Key                                          | 默认值                        | 是否必填 | 初始版本| 配置项说明                     |
+|-------------------------------------------------|----------------------------|------|---------------------------|--|
+| spring.cloud.polaris.address                | 无                          | 是    |  | Polaris 后端地址               |
+| spring.cloud.polaris.namespace                  | default                    | 否    |  | 服务所在的命名空间名称               |
+| spring.cloud.polaris.service          | ${spring.application.name} | 否    |  | 服务名称                      |
+| spring.cloud.polaris.local-ip-address           | 无                    | 否    |  | 注册的 IP 地址，默认情况下 Spring Boot 会自动获取 IP 地址无需指定 IP 地址，当需要自定义 IP 地址时才需要设置               |
+| spring.cloud.polaris.discovery.enabled          | true                       | 否    |  | 是否开启服务发现               |
+| spring.cloud.polaris.discovery.register          | true                       | 否    |  | 是否开启服务注册              |
+| spring.cloud.polaris.discovery.instance-enabled | true                       | 否    |  | 当前微服务实例是否可以被访问            |
+| spring.cloud.polaris.discovery.health-check-url | 无 | 否 | |  健康检查 url，向北极星服务端发送心跳前回调健康检查 url 判断当前服务是否健康，只有健康才会发送心跳
+| spring.cloud.polaris.discovery.token            | 无                          | 否    |  | 鉴权 Token                   |
+| spring.cloud.polaris.discovery.version          | null                       | 否     | | 微服务版本                     |
+| spring.cloud.polaris.discovery.protocol                   | null                       | 否    |  | 微服务协议类型                   |
+| spring.cloud.polaris.discovery.weight                     | 100                        | 否   |   | 微服务权重                     |
+|spring.cloud.polaris.discovery.service-list-refresh-interval| 60000                        | 否    |  | 服务列表刷新间隔（毫秒）            |
+|spring.cloud.polaris.discovery.heartbeat-interval| 5000                        | 否    | 1.7.0 | 心跳间隔（毫秒）        |
 

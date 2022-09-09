@@ -1,10 +1,28 @@
+# 目录
+
+- [模块简介](#模块简介)
+- [快速入门](#快速入门)
+  - [第一步：引入 Polaris 服务端](#第一步引入-polaris-服务端)
+  - [第二步：引入动态配置依赖](#第二步引入动态配置依赖)
+  - [第三步：增加相关配置文件](#第三步增加相关配置文件)
+  - [第四步：代码里使用配置](#第四步代码里使用配置)
+  - [第五步：在北极星控制台添加配置文件](#第五步在北极星控制台添加配置文件)
+  - [第六步：启动应用](#第六步启动应用)
+  - [第七步：实现动态刷新配置能力](#第七步实现动态刷新配置能力)
+- [拓展使用](#拓展使用)
+  - [自定义配置监听器](#自定义配置监听器)
+  - [支持 Spring Config Data](#支持-Spring-Config-Data)
+  - [Actuator Endpoint](#Actuator-Endpoint)
+  - [完整的配置参数](#完整的配置参数)
+- [北极星配置中心原理介绍](#北极星配置中心原理介绍)
+
 # 模块简介
-配置中心模块是 Spring Cloud Tencent 最核心的模块之一，实现了 Spring Cloud PropertySourceLoader SPI 接口([PolarisConfigFileLocator.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-config/src/main/java/com/tencent/cloud/polaris/config/adapter/PolarisConfigFileLocator.java))。
+配置中心模块是 Spring Cloud Tencent 最核心的模块之一，实现了 Spring Cloud PropertySourceLocator SPI 接口([PolarisConfigFileLocator.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-config/src/main/java/com/tencent/cloud/polaris/config/adapter/PolarisConfigFileLocator.java))。
 
 在应用启动 Bootstrap 阶段，Spring Cloud 会调用 PolarisConfigFileLocator 从 Polaris 服务端获取配置文件并加载到 Spring 上下文里。通过 Spring Boot 标准的 
 ```@Value```，```@ConfigurationProperties``` 注解即可获取配置内容。
 
-动态配置刷新能力，则通过 Spring Cloud 标准的 ```@RefreshScope``` 机制实现。
+动态配置刷新能力，1.6.0 版本之前通过 Spring Cloud 标准的 ```@RefreshScope``` 机制实现。 1.6.0 版本之后，通过反射的方式实现。反射的方式不用重新构建 bean 对象，影响面更小、性能更优。
 
 > 注意： 
 > 1. 由于 Spring Cloud PropertySourceLoader SPI 是在 Bootstrap 阶段调用，所以 Polaris Config 相关的配置内容（例如Polaris 服务地址）需要放在 `bootstrap.yml` 文件里，而不能放在 `application.yml` 文件里，否则会初始化失败。
@@ -34,7 +52,7 @@
 腾讯云提供了免运维的北极星云服务，基于云服务可以快速开通生产级高可用北极星集群 [了解更多](https://cloud.tencent.com/product/tse)
 
 
-## 第二步：引入 Spring Cloud Tencent Config 依赖
+## 第二步：引入动态配置依赖
 
 1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
 
@@ -44,7 +62,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.3-Hoxton.SR9</version>
+            <version>1.6.0-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -62,11 +80,11 @@
 </dependency>
 ```
 
-## 第三步：增加 Spring Cloud Tencent Config Starter 的配置文件
+## 第三步：增加相关配置文件
 
-在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。
+在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。因为应用启动强依赖配置，所以 Spring Cloud Config 是在 Bootstrap 阶段加载配置文件，所以需要把北极星相关的配置放在 ``bootstrap.yml`` 里。
 
-核心配置内容为配置北极星服务端地址以及注入的配置文件信息
+``bootstrap.yml`` 核心配置内容为配置北极星服务端地址以及注入的配置文件信息。
 
 ### 1. 配置 Polaris 配置中心地址
 
@@ -129,9 +147,10 @@ private int timeout;
 
 ### 2. 通过 ```@ConfigurationProperties``` 注入
 ````java
-@RefreshScope
+
 @Component
 @ConfigurationProperties(prefix = "teacher")
+@RefreshScope //如果使用反射模式，则不需要加这个注解
 public class Person {
 
 	private String name;
@@ -187,18 +206,34 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 到此接入 Spring Cloud Tencent Config 即已完成。
 
-## 第七步： 实现动态刷新配置能力
+## 第七步：实现动态刷新配置能力
 
-Spring Cloud 通过在配置变更的时候，重建 Bean 的方式实现动态刷新能力。通过以下两个步骤即可实现刷新能力:
+``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。`@RefreshScope` 存在以下局限性：
 
-#### 步骤一：开启动态刷新开关（默认为打开状态）
+1. 每次刷新配置，需要重新构建整个 Spring Context 重建 Bean，影响面非常大
+2. 代码里层面需要引入 ``@RefreshScope`` 注解
 
-在 ```bootstrap.yml``` 里配置 ```spring.cloud.polaris.config.auto-refresh=true```
+1.7.1 版本（包含）之后，SCT 优化了动态刷新的实现方式。
 
-#### 步骤二：给 Bean 打上 ```@RefreshScope``` 注解
+**刷新 @Value 属性**
 
-# 自定义配置监听器 （1.6.0 版本支持，当前 Release 版本未包含）
-可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
+应用启动时扫描所有的 Bean，构建 `@Value` 属性对应的 Bean 的映射关系。当属性配置更新时，找到所有的待更新的 Bean 并利用 Java 的反射机制更新属性。
+
+**刷新 @ConfigurationProperties 配置类**
+
+相比于 `@RefreshScope` 重建所有的 Bean，优化之后的刷新机制只需要重建更新的配置对应的 @ConfigurationProperties Bean，影响面更小。实现原理请看 `PolarisRefreshAffectedContextRefresher` 和 `AffectedConfigurationPropertiesRebinder` 
+
+
+如果您想使用传统的 `@RefreshScope` 方式刷新配置，可以配置 `spring.cloud.polaris.config.refresh-type=refresh_context` 。
+
+### 关闭动态刷新能力
+
+在 ```bootstrap.yml``` 里配置 ```spring.cloud.polaris.config.auto-refresh=false```
+
+# 拓展使用
+
+## 自定义配置监听器
+1.6.0 版本(包含)之后，新增了配置变更回调事件能力。可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
 
 > 注意：目前只支持 KV 结构的配置文件监听
 
@@ -222,7 +257,29 @@ public final class PersonConfigChangeListener {
 }
 ```
 
-# 完整的配置参数
+## 支持 Spring Config Data 
+
+SCT 2021 版本支持了标准的 Spring Config Data 方式注入配置文件。同样的 SCT 默认会注入 `application.yml` 、`application-${activeProfile}.yml`、`bootstrap.yml`、`bootstrap-${activeProfile}.yml`，除此之外可以通过以下配置注入额外的配置文件。
+
+```yaml
+spring
+  config:
+    import:
+      - optional:polaris
+      - optional:polaris:test.yml
+      - optional:polaris:configdataexample:test.yml
+      - optional:polaris:config/bootstrap.yml
+```
+
+**格式说明**
+
+optional:${数据来源，固定值 polaris}:${配置分组名：缺省值为当前应用名}:${配置文件名}
+
+## Actuator Endpoint
+
+``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里配置文件内容，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#2-%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E7%AB%AF%E7%82%B9)
+
+## 完整的配置参数
 
 
 | 配置项Key                                          | 默认值                        | 是否必填 | 配置项说明                     |
@@ -233,7 +290,8 @@ public final class PersonConfigChangeListener {
 | spring.cloud.polaris.config.auto-refresh           | true                    | 否    |  是否动态更新配置               |
 | spring.cloud.polaris.config.groups         | 无                       | 否    | 从北极星服务端获取自定义的配置文件               |
 | spring.cloud.polaris.config.connect-remote-server          | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
-
+|spring.cloud.polaris.config.refresh-type | refresh_context | 否 | 动态刷新配置的实现方式。<br/> `refresh_context` 为 Spring Cloud 默认的方式, <br/> `reflect` 为 SCT 实现的通过反射的机制实现的，优点是无需重建 Bean |
+|spring.cloud.polaris.config.shutdown-if-connect-to-config-server-failed | true | 否 | 应用启动时检查配置中心的后端连接，如果连接配置中心失败，是否需要终止应用启动（true 为终止启动） |
 
 # 北极星配置中心原理介绍
 
