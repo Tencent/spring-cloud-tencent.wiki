@@ -11,6 +11,7 @@
   - [第七步：实现动态刷新配置能力](#第七步实现动态刷新配置能力)
 - [拓展使用](#拓展使用)
   - [自定义配置监听器](#自定义配置监听器)
+  - [支持 Spring Config Data](#支持-Spring-Config-Data)
   - [Actuator Endpoint](#Actuator-Endpoint)
   - [完整的配置参数](#完整的配置参数)
 - [北极星配置中心原理介绍](#北极星配置中心原理介绍)
@@ -255,6 +256,24 @@ public final class PersonConfigChangeListener {
 
 }
 ```
+
+## 支持 Spring Config Data 
+
+SCT 2021 版本支持了标准的 Spring Config Data 方式注入配置文件。同样的 SCT 默认会注入 `application.yml` 、`application-${activeProfile}.yml`、`bootstrap.yml`、`bootstrap-${activeProfile}.yml`，除此之外可以通过以下配置注入额外的配置文件。
+
+```yaml
+spring
+  config:
+    import:
+      - optional:polaris
+      - optional:polaris:test.yml
+      - optional:polaris:configdataexample:test.yml
+      - optional:polaris:config/bootstrap.yml
+```
+
+**格式说明**
+
+optional:${数据来源，固定值 polaris}:${配置分组名：缺省值为当前应用名}:${配置文件名}
 
 ## Actuator Endpoint
 
