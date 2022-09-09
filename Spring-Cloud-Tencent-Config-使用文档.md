@@ -221,7 +221,7 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 **刷新 @ConfigurationProperties 配置类**
 
-相比于 `@RefreshScope` 重建所有的 Bean，优化之后的刷新机制只需要重建更新的配置对应的 @ConfigurationProperties Bean，影响面更小。
+相比于 `@RefreshScope` 重建所有的 Bean，优化之后的刷新机制只需要重建更新的配置对应的 @ConfigurationProperties Bean，影响面更小。实现原理请看 `PolarisRefreshAffectedContextRefresher` 和 `AffectedConfigurationPropertiesRebinder` 
 
 
 如果您想使用传统的 `@RefreshScope` 方式刷新配置，可以配置 `spring.cloud.polaris.config.refresh-type=refresh_context` 。
