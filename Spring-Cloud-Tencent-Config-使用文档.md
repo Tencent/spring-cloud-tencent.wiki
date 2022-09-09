@@ -207,12 +207,23 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 ## 第七步：实现动态刷新配置能力
 
-``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。1.7.0 版本（包含）之后，新增通过反射的方式实现属性动态刷新。相比于 ``@RefreshScope`` 的方式
+``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。`@RefreshScope` 存在以下局限性：
 
-1. 反射方式无需重新构建 Bean、Context，影响面更小、性能更佳
-2. 代码里无需加 ``@RefreshScope`` 注解，侵入更低
+1. 每次刷新配置，需要重新构建整个 Spring Context 重建 Bean，影响面非常大
+2. 代码里层面需要引入 ``@RefreshScope`` 注解
 
-为了平滑升级，默认的动态刷新方式还是 @RefreshScope，可以通过 `spring.cloud.polaris.config.refresh-type=reflect` 配置切换成反射更新模式。
+1.7.1 版本（包含）之后，SCT 优化了动态刷新的实现方式。
+
+**刷新 @Value 属性**
+
+应用启动时扫描所有的 Bean，构建 `@Value` 属性对应的 Bean 的映射关系。当属性配置更新时，找到所有的待更新的 Bean 并利用 Java 的反射机制更新属性。
+
+**刷新 @ConfigurationProperties 配置类**
+
+相比于 `@RefreshScope` 重建所有的 Bean，优化之后的刷新机制只需要重建更新的配置对应的 @ConfigurationProperties Bean，影响面更小。
+
+
+如果您想使用传统的 `@RefreshScope` 方式刷新配置，可以配置 `spring.cloud.polaris.config.refresh-type=refresh_context` 。
 
 ### 关闭动态刷新能力
 
