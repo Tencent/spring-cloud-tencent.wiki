@@ -81,6 +81,15 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 </dependency>
 ```
 
+如果使用 Spring Cloud 2021 版本，还需要添加如下依赖：
+
+```xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-bootstrap</artifactId>
+</dependency>
+```
+
 ### 2. 主调方引入熔断依赖
 
 ```XML
