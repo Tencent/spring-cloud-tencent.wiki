@@ -1,3 +1,5 @@
+> Spring Cloud 对 Spring Boot 和 Spring Framework 版本号有严格的要求。引入 Spring Cloud Tencent 版本时，请严格检查 Spring Boot 和 Spring Framework 版本兼容性
+
 # 目录
 
 - [2021 系列](#2021-系列)
