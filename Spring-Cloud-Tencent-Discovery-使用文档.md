@@ -70,6 +70,15 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 </dependency>
 ```
 
+如果使用 Spring Cloud 2021 版本，还需要添加如下依赖：
+
+```xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-bootstrap</artifactId>
+</dependency>
+```
+
 ## 第三步：增加相关配置文件
 
 1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
