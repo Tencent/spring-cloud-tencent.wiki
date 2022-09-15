@@ -63,21 +63,21 @@
 </dependencyManagement>
 ````
 
-如果使用 Spring Cloud 2021 版本，还需要添加如下依赖：
-
-```xml
-<dependency>
-    <groupId>org.springframework.cloud</groupId>
-    <artifactId>spring-cloud-starter-bootstrap</artifactId>
-</dependency>
-```
-
 2. 引入 Spring Cloud Tencent Rate Limit Starter
 
 ```XML
 <dependency>
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-starter-tencent-polaris-ratelimit</artifactId>
+</dependency>
+```
+
+如果使用 Spring Cloud 2021 版本，还需要添加如下依赖：
+
+```xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-bootstrap</artifactId>
 </dependency>
 ```
 
