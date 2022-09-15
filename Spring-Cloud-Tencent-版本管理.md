@@ -1,11 +1,11 @@
 # 目录
 
-- [Hoxton 系列](#Hoxton-系列)
-- [2020 系列](#2020-系列)
 - [2021 系列](#2021-系列)
+- [2020 系列](#2020-系列)
+- [Hoxton 系列](#Hoxton-系列)
 - [Greenwich 系列](#Greenwich-系列)
 
-# Hoxton 系列
+# 2021 系列
 ## 引入版本
 如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
@@ -16,7 +16,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.7.1-Hoxton.SR12</version>
+            <version>1.7.0-2021.0.3</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -26,14 +26,13 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| ```1.7.1-Hoxton.SR12（推荐）``` |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.1-Hoxton.SR12) |
-| 1.7.0-Hoxton.SR12 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.0-Hoxton.SR12) |
-| 1.6.0-Hoxton.SR12 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-Hoxton.SR12) |
-| 1.5.3-Hoxton.SR9|  Hoxton.SR9  | 2.3.2.RELEASE | 5.2.15.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-Hoxton.SR9) |
+| ``` 1.7.0-2021.0.3 （推荐）``` |  2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.0-2021.0.3) |
+| 1.6.0-2021.0.3 |  2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-2021.0.3) |
+| 1.5.3-2021.0.2 |  2021.0.2 | 2.6.7 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-2021.0.2) |
 
 ## 组件兼容性
-- Spring Boot 2.2.x, 2.3.x (Starting with SR5)
-- JDK 8-15
+- Spring Boot 2.6.x
+- JDK 8-19
 
 # 2020 系列
 ## 引入版本
@@ -64,7 +63,7 @@
 - Spring Boot 2.4.x, 2.5.x (Starting with 2020.0.3)
 - JDK 8-15
 
-# 2021 系列
+# Hoxton 系列
 ## 引入版本
 如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
@@ -75,7 +74,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.7.0-2021.0.3</version>
+            <version>1.7.1-Hoxton.SR12</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -85,13 +84,14 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| ``` 1.7.0-2021.0.3 （推荐）``` |  2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.0-2021.0.3) |
-| 1.6.0-2021.0.3 |  2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-2021.0.3) |
-| 1.5.3-2021.0.2 |  2021.0.2 | 2.6.7 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-2021.0.2) |
+| ```1.7.1-Hoxton.SR12（推荐）``` |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.1-Hoxton.SR12) |
+| 1.7.0-Hoxton.SR12 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.0-Hoxton.SR12) |
+| 1.6.0-Hoxton.SR12 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-Hoxton.SR12) |
+| 1.5.3-Hoxton.SR9|  Hoxton.SR9  | 2.3.2.RELEASE | 5.2.15.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-Hoxton.SR9) |
 
 ## 组件兼容性
-- Spring Boot 2.6.x
-- JDK 8-19
+- Spring Boot 2.2.x, 2.3.x (Starting with SR5)
+- JDK 8-15
 
 # Greenwich 系列
 ## 引入版本
