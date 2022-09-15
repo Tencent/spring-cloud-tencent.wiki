@@ -119,8 +119,11 @@ curl -L -X GET 'localhost:48083/router/service/caller/feign?name=skye' -H 'X-SCT
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-starter-tencent-metadata-transfer</artifactId>
 </dependency>
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-bootstrap</artifactId>
+</dependency>
 ```
-
 
 # 元数据 API
 ## 可传递的自定义 Metadata
