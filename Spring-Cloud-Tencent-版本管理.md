@@ -30,6 +30,16 @@
     </dependencies>
 </dependencyManagement>
 ```
+
+**注意**：由于 Spring Cloud 2021 对于 `bootstrap.yml` 和 `bootstrap.xml` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.xml` 内，必须引入如下依赖：
+
+```xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-bootstrap</artifactId>
+</dependency>
+```
+
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
