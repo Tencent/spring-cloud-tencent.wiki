@@ -323,18 +323,18 @@ optional:${数据来源，固定值 polaris}:${配置分组名：缺省值为当
 ## 完整的配置参数
 
 
-| 配置项Key                                          | 默认值                        | 是否必填 | 配置项说明                     |
-|-------------------------------------------------|----------------------------|------|---------------------------|
-| spring.cloud.polaris.config.enabled                | true                          | 否    | 是否开启配置模块               |
-| spring.cloud.polaris.config.address                  | 无                    | 否    | 北极星服务端地址，可不填。当配置中心和注册中心为不同的地址时候才需要填写               |
-| spring.cloud.polaris.config.port          | 8093 | 否    | 北极星配置中心的端口号，默认为 8093                      |
-| spring.cloud.polaris.config.auto-refresh           | true                    | 否    |  是否动态更新配置               |
-| spring.cloud.polaris.config.groups         | 无                       | 否    | 从北极星服务端获取自定义的配置文件               |
-| spring.cloud.polaris.config.connect-remote-server          | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
-|spring.cloud.polaris.config.refresh-type | refresh_context | 否 | 动态刷新配置的实现方式。<br/> `refresh_context` 为 Spring Cloud 默认的方式, <br/> `reflect` 为 SCT 实现的通过反射的机制实现的，优点是无需重建 Bean |
-|spring.cloud.polaris.config.shutdown-if-connect-to-config-server-failed | true | 否 | 应用启动时检查配置中心的后端连接，如果连接配置中心失败，是否需要终止应用启动（true 为终止启动） |
-|spring.cloud.polaris.config.data-source | polaris | 否 | 动态配置数据源类型，当前支持 polaris 和 local 两种模式，默认为 polaris。<br/> - polaris: 从北极星服务端获取配置文件。<br/> - local: 从本地磁盘读取配置文件
-|spring.cloud.polaris.config.local-file-root-path| ./polaris/backup/config | 否 | 当 `spring.cloud.polaris.config.data-source=local` 时，可设置本地磁盘读取配置文件根目录
+| 配置项Key                                          |起始版本| 默认值                        | 是否必填 | 配置项说明                     |
+|-------------------------------------------------|----------------------------|-----------------------------|------|---------------------------|
+| spring.cloud.polaris.config.enabled                | | true                          | 否    | 是否开启配置模块               |
+| spring.cloud.polaris.config.address                  | | 无                    | 否    | 北极星服务端地址，可不填。当配置中心和注册中心为不同的地址时候才需要填写               |
+| spring.cloud.polaris.config.port          | | 8093 | 否    | 北极星配置中心的端口号，默认为 8093                      |
+| spring.cloud.polaris.config.auto-refresh           | | true                    | 否    |  是否动态更新配置               |
+| spring.cloud.polaris.config.groups         | | 无                       | 否    | 从北极星服务端获取自定义的配置文件               |
+| spring.cloud.polaris.config.connect-remote-server          | | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
+|spring.cloud.polaris.config.refresh-type | 1.7.0 | refresh_context | 否 | 动态刷新配置的实现方式。<br/> `refresh_context` 为 Spring Cloud 默认的方式, <br/> `reflect` 为 SCT 实现的通过反射的机制实现的，优点是无需重建 Bean |
+|spring.cloud.polaris.config.shutdown-if-connect-to-config-server-failed | 1.7.0 | true | 否 | 应用启动时检查配置中心的后端连接，如果连接配置中心失败，是否需要终止应用启动（true 为终止启动） |
+|spring.cloud.polaris.config.data-source | 1.8.0| polaris | 否 | 动态配置数据源类型，当前支持 polaris 和 local 两种模式，默认为 polaris。<br/> - polaris: 从北极星服务端获取配置文件。<br/> - local: 从本地磁盘读取配置文件
+|spring.cloud.polaris.config.local-file-root-path| 1.8.0 | ./polaris/backup/config | 否 | 当 `spring.cloud.polaris.config.data-source=local` 时，可设置本地磁盘读取配置文件根目录
 
 # 北极星配置中心原理介绍
 
