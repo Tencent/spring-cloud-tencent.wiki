@@ -12,6 +12,7 @@
 - [拓展使用](#拓展使用)
   - [自定义配置监听器](#自定义配置监听器)
   - [支持 Spring Config Data](#支持-Spring-Config-Data)
+  - [本地开发模式](#本地开发模式)
   - [Actuator Endpoint](#Actuator-Endpoint)
   - [完整的配置参数](#完整的配置参数)
 - [北极星配置中心原理介绍](#北极星配置中心原理介绍)
@@ -242,6 +243,9 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 # 拓展使用
 
 ## 自定义配置监听器
+
+### 方式一：使用 SCT 的事件回调机制
+
 1.6.0 版本(包含)之后，新增了配置变更回调事件能力。可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
 
 > 注意：目前只支持 KV 结构的配置文件监听
@@ -266,6 +270,23 @@ public final class PersonConfigChangeListener {
 }
 ```
 
+### 方式二：使用 Spring Boot 的事件机制
+
+1.8.0 版本之后，可通过 Spring Boot 标准事件机制来监听配置的变更，代码如下所示：
+
+````java
+@Component
+public class PersonConfigChangeSpringListener implements ApplicationListener<ConfigChangeSpringEvent> {
+
+	@Override
+	public void onApplicationEvent(ConfigChangeSpringEvent event) {
+		for (String key : event.changedKeys()) {
+			System.out.println("Change Key = " + key + ", info = " + event.getChange(key));
+		}
+	}
+}
+````
+
 ## 支持 Spring Config Data 
 
 SCT 2021 版本支持了标准的 Spring Config Data 方式注入配置文件。同样的 SCT 默认会注入 `application.yml` 、`application-${activeProfile}.yml`、`bootstrap.yml`、`bootstrap-${activeProfile}.yml`，除此之外可以通过以下配置注入额外的配置文件。
@@ -284,6 +305,17 @@ spring
 
 optional:${数据来源，固定值 polaris}:${配置分组名：缺省值为当前应用名}:${配置文件名}
 
+## 本地开发模式
+在某些场景下，期望使用本地的配置文件而不是从远端的北极星服务获取配置。例如：
+
+1. 当前开发环境处于一个没有网络的环境，飞机上、游轮上等
+2. 避免修改北极星服务端的配置从而影响其它环境的配置
+
+**1.8.0 版本之后**，动态配置模块将会在本地 `./polaris/backup/config` 目录下缓存从北极星服务端获取的所有配置文件。SCT 配置 `spring.cloud.polaris.config.data-source=local` 参数即可切换到本地模式（ `./polaris/backup/config` 读取配置）。此时如果您需要修改配置，则只需要修改 `./polaris/backup/config` 下的配置文件即可。
+> 注意：修改配置文件时需要同时增加版本号，因为需要通过版本号来做乐观锁，只有在版本号增大时，才认为配置文件有修改
+
+另外，您需要需要自定义本地文件目录可以通过 `spring.cloud.polaris.config.local-file-root-path` 配置项指定根目录。
+
 ## Actuator Endpoint
 
 ``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力，通过 Actuator 接口，可以实时查询当前运行实例内存里配置文件内容，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#2-%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E7%AB%AF%E7%82%B9)
@@ -301,6 +333,8 @@ optional:${数据来源，固定值 polaris}:${配置分组名：缺省值为当
 | spring.cloud.polaris.config.connect-remote-server          | true                       | 否    | 是否连接到远程北极星配置中心服务端，当没有网络环境或者无北极星服务端时可关闭             |
 |spring.cloud.polaris.config.refresh-type | refresh_context | 否 | 动态刷新配置的实现方式。<br/> `refresh_context` 为 Spring Cloud 默认的方式, <br/> `reflect` 为 SCT 实现的通过反射的机制实现的，优点是无需重建 Bean |
 |spring.cloud.polaris.config.shutdown-if-connect-to-config-server-failed | true | 否 | 应用启动时检查配置中心的后端连接，如果连接配置中心失败，是否需要终止应用启动（true 为终止启动） |
+|spring.cloud.polaris.config.data-source | polaris | 否 | 动态配置数据源类型，当前支持 polaris 和 local 两种模式，默认为 polaris。<br/> - polaris: 从北极星服务端获取配置文件。<br/> - local: 从本地磁盘读取配置文件
+|spring.cloud.polaris.config.local-file-root-path| ./polaris/backup/config | 否 | 当 `spring.cloud.polaris.config.data-source=local` 时，可设置本地磁盘读取配置文件根目录
 
 # 北极星配置中心原理介绍
 
