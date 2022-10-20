@@ -311,10 +311,10 @@ optional:${数据来源，固定值 polaris}:${配置分组名：缺省值为当
 1. 当前开发环境处于一个没有网络的环境，飞机上、游轮上等
 2. 避免修改北极星服务端的配置从而影响其它环境的配置
 
-**1.8.0 版本之后**，动态配置模块将会在本地 `./polaris/backup/config` 目录下缓存从北极星服务端获取的所有配置文件。SCT 配置 `spring.cloud.polaris.config.data-source=local` 参数即可切换到本地模式（ `./polaris/backup/config` 读取配置）。此时如果您需要修改配置，则只需要修改 `./polaris/backup/config` 下的配置文件即可。
+**1.8.0 版本之后**，动态配置模块将会在本地 `./polaris/backup/config` 目录下缓存从北极星服务端获取的所有配置文件。SCT 配置 `spring.cloud.polaris.config.data-source=local` 参数即可切换到本地模式（从 `./polaris/backup/config` 读取配置）。此时如果您需要修改配置，则只需要修改 `./polaris/backup/config` 下的配置文件即可。
 > 注意：修改配置文件时需要同时增加版本号，因为需要通过版本号来做乐观锁，只有在版本号增大时，才认为配置文件有修改
 
-另外，您需要需要自定义本地文件目录可以通过 `spring.cloud.polaris.config.local-file-root-path` 配置项指定根目录。
+另外，您需要自定义本地文件目录可以通过 `spring.cloud.polaris.config.local-file-root-path` 配置项指定根目录。
 
 ## Actuator Endpoint
 
