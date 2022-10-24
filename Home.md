@@ -13,8 +13,7 @@ The core of Spring Cloud Tencent relies on Tencent's open-source one-stop servic
 
 The capabilities provided by Spring Cloud Tencent include but are not limited to:
 
-<img width="1727" alt="sc" src="https://user-images.githubusercontent.com/4991116/197529819-78b20ba8-0e60-450c-a8e3-0c2bf04caa15.png">
-
+<img width="1029" alt="image" src="https://user-images.githubusercontent.com/4991116/170412323-ecaf544c-1d7b-45db-9cf0-591544e50c64.png">
 
 - Service registration and discovery
 - Dynamic configuration management
@@ -37,7 +36,7 @@ If you only experience Spring Cloud Tencent, you can run any example directly wi
 
 ## Screenshots
 
-<img width="1792" alt="image" src="https://user-images.githubusercontent.com/4991116/163402268-48493802-4555-4b93-8e31-011410f2166b.png">
+<img width="1727" alt="sc" src="https://user-images.githubusercontent.com/4991116/197529819-78b20ba8-0e60-450c-a8e3-0c2bf04caa15.png">
 
 
 ## Use guide
