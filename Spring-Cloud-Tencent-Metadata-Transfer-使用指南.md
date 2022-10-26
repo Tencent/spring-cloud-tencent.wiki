@@ -45,6 +45,7 @@
 元数据管理支持从系统环境变量读取。开发者可以在系统环境变量中添加以 `SCT_METADATA_CONTENT_` 开头的环境变量，设置需要被读取的元数据键值对，同时添加:
 - `SCT_METADATA_CONTENT_TRANSITIVE` 环境变量用于表示需要传递到下游的元数据键的列表，用“,”分隔。
 - `SCT_METADATA_CONTENT_DISPOSABLE` 环境变量用于表示需要传递到下游的一跳（一次性）的元数据键列表，用“,”分隔。（1.7.0及以上版本包含此功能）
+- `SCT_TRAFFIC_CONTENT_RAW_TRANSHEADERS` 环境变量用于表示需要传递到下游的原始HTTP头部的头部键列表，用“,”分隔。（1.8.0及以上版本包含此功能）
 
 元数据管理还支持三个特定的环境变量读取，即 `SCT_METADATA_ZONE`、`SCT_METADATA_REGION` 和 `SCT_METADATA_CAMPUS`，用于表示服务实例的位置信息，用于就近路由。如下所示，自定义元数据总共包含三个，即 `(env,blue)`、`(label,value1)`、`(name,zhangsan)`，从第四行可以得出，只有 `(env,blue)` 和 `(label,value1)` 两个元数据键值对需要传递到下游服务。最后三行是位置信息元数据，依次是华南地区、深圳地域、深圳1区，该元数据会被上报到注册中心，并使用于就近路由。
 
@@ -55,6 +56,7 @@ SCT_METADATA_CONTENT_name=zhangsan
 SCT_METADATA_CONTENT_disposable=zhangsan
 SCT_METADATA_CONTENT_TRANSITIVE=env,label
 SCT_METADATA_CONTENT_DISPOSABLE=disposable
+SCT_TRAFFIC_CONTENT_RAW_TRANSHEADERS=custom-header
 SCT_METADATA_REGION=huanan
 SCT_METADATA_ZONE=shenzhen
 SCT_METADATA_CAMPUS=shenzhen1
