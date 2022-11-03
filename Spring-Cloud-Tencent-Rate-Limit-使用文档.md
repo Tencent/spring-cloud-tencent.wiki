@@ -146,6 +146,7 @@ spring:
 ![image](https://user-images.githubusercontent.com/4991116/199637808-484d4310-645b-4368-91c6-3a965630c539.png)
 
 **场景三：SCT 版本 >= 1.8.1**
+
 高版本的 SCT 兼容了所有格式。
 
 **对 Path 中带有参数的请求限流**
