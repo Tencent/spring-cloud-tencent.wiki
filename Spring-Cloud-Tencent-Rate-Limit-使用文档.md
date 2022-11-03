@@ -113,9 +113,13 @@ spring:
 
 ![image](https://user-images.githubusercontent.com/4991116/161224923-73dbca77-0005-4a77-b09a-da8518a65bc6.png)
 
-**表达式标签，自动解析 Query、Header、Cookie 里的参数**
+#### 表达式标签，自动解析 Query、Header、Cookie 里的参数
 
-把 Http 请求里的某些字段作为流量标签，并且只针对带有某些标签的请求进行限流。例如 Query Param 有一个 uid 字段，期望只对某些 uid 限流。为了支持这种场景，我们定义了一套标签规则表达式，例如 `${http.query.uid}` 表示请求 Query Param 里的 uid 字段，如下图所示，表示 `uid=1000` 的用户。
+把 Http 请求里的某些字段作为流量标签，并且只针对带有某些标签的请求进行限流。例如 Query Param 有一个 uid 字段，期望只对某些 uid 限流。
+
+**场景一：SCT 版本 < 1.8.1，Polaris 版本 < 1.11.0**
+
+老版本的 SCT 和 Polaris 为了支持这种场景，我们定义了一套标签规则表达式，例如 `${http.query.uid}` 表示请求 Query Param 里的 uid 字段，如下图所示，表示 `uid=1000` 的用户。
 
 <img width="861" alt="image" src="https://user-images.githubusercontent.com/4991116/170997823-cb4470f2-ccae-42ee-9bd1-772154ae107a.png">
 
@@ -131,6 +135,18 @@ spring:
   - 表示请求的方法，GET、POST、PUT 等
 - ${http.uri}
   - 表示请求的 Path，注意 / 开头，例如：/user
+
+**场景二：SCT < 1.8.1，Polaris 版本 >= 1.11.0**
+
+北极星从 1.11.0 之后，支持了页面选择 Header、Query 等参数表单，但是格式有所不同，例如 $header.user,所以低版本的 SCT 解析不了这种格式。 
+
+![image](https://user-images.githubusercontent.com/4991116/199638752-6b9efba6-138e-47f2-9fd5-0c3dd2794b55.png)
+
+1.8.1 版本之后，兼容了 $header.user 格式。所以如果您的 SCT 版本低于 1.8.1 可通过自定义标签来实现，表达式格式和上一节一致，如下图所示：
+![image](https://user-images.githubusercontent.com/4991116/199637808-484d4310-645b-4368-91c6-3a965630c539.png)
+
+**场景三：SCT 版本 >= 1.8.1**
+高版本的 SCT 兼容了所有格式。
 
 **对 Path 中带有参数的请求限流**
 
