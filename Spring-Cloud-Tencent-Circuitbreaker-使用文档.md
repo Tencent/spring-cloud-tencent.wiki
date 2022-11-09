@@ -60,7 +60,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.5.0-Hoxton.SR9</version>
+            <version>1.8.2-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
