@@ -52,7 +52,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.6.0-Hoxton.SR9</version>
+            <version>1.8.2-Hoxton.SR9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
