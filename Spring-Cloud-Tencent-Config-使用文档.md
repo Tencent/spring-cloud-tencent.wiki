@@ -114,7 +114,7 @@ spring:
       namespace: default # 全局 namespace 参数
       config:
         address: grpc://${独立的配置中心}:8093 # 选填，只有在配置中心和注册中心是两个不同的地址时才需要配置
-        auto-refresh: true # 选填，当配置发布后，动态刷新 Spring 上下文，默认值为 true面
+        auto-refresh: true # 选填，当配置发布后，动态刷新 Spring 上下文，默认值为 true
 ```
 
 ### 2. 注入配置文件
