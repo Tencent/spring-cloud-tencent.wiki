@@ -34,12 +34,14 @@ Spring Cloud 是 Java 语言生态下的分布式微服务架构的一站式解�
 
 ##### 下载 Polaris Java Agent 发布包
 
+[Polaris Java Agent 安装包](https://github.com/polarismesh/polaris-java-agent/releases/tag/1.3.0-beta)
+
 ```bash
 # 从 Github Release 中下载最新 Java Agent 发布包
-wget https://github.com/polarismesh/polaris-java-agent/releases/download/1.3.0-beta/polaris-java-agent-1.3.0-beta.zip
+wget https://github.com/polarismesh/polaris-java-agent/releases/download/${version}/polaris-java-agent-${version}.zip
 
 # 解压
-unzip polaris-java-agent-1.3.0-SNAPSHOT.zip
+unzip polaris-java-agent-${version}.zip
 ```
 
 ##### Polaris Java Agent 目录结构
@@ -52,7 +54,7 @@ unzip polaris-java-agent-1.3.0-SNAPSHOT.zip
 │       └── springcloud2021
 │           └── application.properties              # Spring Cloud Tencent Java Agent 的配置文件
 ├── plugins
-│   └── spring-cloud-2021-plugin-1.3.0-SNAPSHOT.jar # Spring Cloud Tencent Java Agent 插件
+│   └── spring-cloud-2021-plugin-${version}.jar # Spring Cloud Tencent Java Agent 插件
 └── polaris-agent-core-bootstrap.jar                # Polaris Java Agent 主程序
 
 ```
