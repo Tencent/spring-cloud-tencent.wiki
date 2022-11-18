@@ -53,7 +53,7 @@ java -javaagent:/data/consumer-agent/polaris-java-agent-${version}/polaris-agent
 
 ## 设置限流规则
 
-![](./images/polaris-java-agent-ratelimit.png)
+![polaris-java-agent-ratelimit](https://user-images.githubusercontent.com/4991116/202612169-d8a1209f-90de-40ab-9068-0ba98759b353.png)
 
 
 ## 验证
