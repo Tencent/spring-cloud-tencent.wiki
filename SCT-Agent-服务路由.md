@@ -66,11 +66,12 @@ java -javaagent:/data/consumer-agent/polaris-java-agent-${version}/polaris-agent
 
 设置服务兜底规则
 
-![](./images/polaris-java-agent-router-base.png)
+![polaris-java-agent-router-base](https://user-images.githubusercontent.com/4991116/202612270-ef973f6e-a3f5-48db-bc18-48ec492d9cde.png)
+
 
 设置测试环境路由规则, 我们规定携带了 http header 为 uid: polaris 的请求全部走到带有标签 env: dev 的服务实例
 
-![](./images/polaris-java-agent-router-dev.png)
+![polaris-java-agent-router-dev](https://user-images.githubusercontent.com/4991116/202612278-c1436a77-33b9-424c-8940-561825afa628.png)
 
 
 ## 验证
