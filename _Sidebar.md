@@ -26,6 +26,7 @@
     - [概述](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%A6%82%E8%BF%B0)
     - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
     - [服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E9%99%90%E6%B5%81)
+    - [服务路由](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1)
 - 最佳实践
   - [可观测性实践](https://github.com/Tencent/spring-cloud-tencent/wiki/可观测性实践)
   - [多注册与多发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Multi-registration-and-multi-discovery)
