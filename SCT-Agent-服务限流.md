@@ -26,8 +26,9 @@ spring.cloud.polaris.ratelimit.rejectHttpCode=429
 
 ## 示例 demo
 
-[服务提供者]()
-[服务调用者]()
+[服务提供者](https://github.com/polarismesh/polaris-java-agent/tree/main/polaris-agent-examples/spring-cloud-plugins-examples/spring-cloud-2021-examples/quickstart-examples/provider)
+
+[服务调用者](https://github.com/polarismesh/polaris-java-agent/tree/main/polaris-agent-examples/spring-cloud-plugins-examples/spring-cloud-2021-examples/quickstart-examples/consumer)
 
 ## 验证
 
