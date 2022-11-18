@@ -36,7 +36,7 @@ Spring Cloud 是 Java 语言生态下的分布式微服务架构的一站式解�
 
 ```bash
 # 从 Github Release 中下载最新 Java Agent 发布包
-wget https://github.com/polarismesh/polaris-java-agent/releases/download/1.3.0-SNAPSHOT/polaris-java-agent-1.3.0-SNAPSHOT.zip
+wget https://github.com/polarismesh/polaris-java-agent/releases/download/1.3.0-beta/polaris-java-agent-1.3.0-beta.zip
 
 # 解压
 unzip polaris-java-agent-1.3.0-SNAPSHOT.zip
