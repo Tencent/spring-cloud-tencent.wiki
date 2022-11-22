@@ -6,6 +6,7 @@
   - [第二步：引入服务注册与发现依赖](#第二步引入服务注册与发现依赖)
   - [第三步：增加相关配置文件](#第三步增加相关配置文件)
   - [第四步：启动应用](#第四步启动应用)
+  - [第五步：服务调用](#第五步服务调用)
 - [拓展使用](#拓展使用)
   - [元数据](#元数据)
   - [心跳上报](#心跳上报)
@@ -14,14 +15,14 @@
 
 # 模块简介
 
-服务注册发现模块是 Spring Cloud Tencent 最核心的模块之一，实现了标准的 Spring Cloud Discovery SPI 接口 （[PolarisDiscoveryClient.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-discovery/src/main/java/com/tencent/cloud/polaris/discovery/PolarisDiscoveryClient.java)）。任何一个 Spring Cloud 标准应用都能快速平滑的使用 Spring Cloud Tencent Discovery。
+服务注册发现模块是 `Spring Cloud Tencent` 最核心的模块之一，实现了标准的 `Spring Cloud Discovery SPI` 接口 （[PolarisDiscoveryClient.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-discovery/src/main/java/com/tencent/cloud/polaris/discovery/PolarisDiscoveryClient.java)）。任何一个 Spring Cloud 标准应用都能快速平滑的使用 Spring Cloud Tencent Discovery。
 
-Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发现和治理平台 [Polaris](https://github.com/PolarisMesh/polaris) 
+`Spring Cloud Tencent Discovery` 背后对接的是社区流行的统一服务发现和治理平台 [Polaris](https://github.com/PolarisMesh/polaris) 
 
 
 # 快速入门
 
-本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Discovery 的功能。
+本章节将介绍如何在 `Spring Cloud` 项目中使用 `Spring Cloud Tencent Discovery` 的功能。
 
 完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-discovery-example)
 
@@ -31,7 +32,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 
 ## 第二步：引入服务注册与发现依赖
 
-1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
+1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 `Spring Cloud Tencent Bom`，例如：
 
 ```` XML
 <dependencyManagement>
@@ -68,7 +69,7 @@ Spring Cloud Tencent Discovery 背后对接的是社区流行的统一服务发�
 
 ## 第三步：增加相关配置文件
 
-1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+1. 在您的 `bootstrap.yml` 配置文件中加入以下配置内容
 
 ```yaml
 spring:
@@ -86,7 +87,36 @@ spring:
 ![image](https://user-images.githubusercontent.com/4991116/161026188-62cb1916-c071-4f0a-b7c7-f7f3b4baafdf.png)
 
 
-到此接入 Spring Cloud Tencent Discovery 即已完成。
+到此接入 `Spring Cloud Tencent Discovery` 即已完成。
+
+## 第五步：服务调用
+
+在 Spring Cloud 中可通过 `RestTemplate` 或者 `Feign` 发起服务调用。无论通过哪种方式，都需要引入 `spring-cloud-starter-tencent-polaris-discovery` 依赖，才能从北极星获取服务提供者的地址信息。
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-polaris-discovery</artifactId>
+</dependency>
+```
+
+
+### RestTemplate
+
+只需要在实例化 `RestTemplate` 的地方加上 `@LoadBalanced` 注解即可。
+
+```
+@Bean
+@LoadBalanced
+public RestTemplate restTemplate() {
+	return new RestTemplate();
+}
+```
+
+### Feign
+
+通过 `Feign` 框架调用，无需做任何适配工作，按照标准的 `Feign` 方式即可。实际代码可参考 [polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-discovery-example)
+
 
 # 拓展使用
 
@@ -102,7 +132,7 @@ spring:
 
 #### 来源一：项目里的配置文件
 
-在 Spring Cloud 项目里的 application.yml 中配置以下内容:
+在 `Spring Cloud` 项目里的 `application.yml` 中配置以下内容:
 
 ```yml
 spring:
@@ -119,7 +149,7 @@ spring:
 
 #### 来源二：应用启动参数
 
-众所周知，Spring Boot 应用配置文件定义的配置项都可以通过 -D 启动参数覆盖，例如通过以下方式覆盖 env 值为 dev2 ：
+众所周知，`Spring Boot` 应用配置文件定义的配置项都可以通过 -D 启动参数覆盖，例如通过以下方式覆盖 env 值为 dev2 ：
 
 ```
 Java -jar -Dspring.cloud.tencent.metadata.content.env=dev2  demo.jar
@@ -133,7 +163,7 @@ Java -jar -Dspring.cloud.tencent.metadata.content.env=dev2  demo.jar
 
 #### 来源三：环境变量
 
-环境变量的方式则完全跟运行的应用解耦，是完完全全的机器信息。Spring Cloud Tencent 约定了前缀 `SCT_METADATA_CONTENT_` 的环境变量为应用的元数据信息。例如：
+环境变量的方式则完全跟运行的应用解耦，是完完全全的机器信息。`Spring Cloud Tencent` 约定了前缀 `SCT_METADATA_CONTENT_` 的环境变量为应用的元数据信息。例如：
 
 ```
 SCT_METADATA_CONTENT_IDC=shanghai
@@ -167,7 +197,7 @@ grep "Loaded static metadata info" xx.log
 
 ## 心跳上报
 
-Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求，表示当前实例是存活的状态。为了更准确的表达“健康”的语义，用户可以配置 `spring.cloud.polaris.discovery.health-check-url` 配置项。配置 `health-check-url` 之后，Spring Cloud Tencent 在向北极星服务端发送心跳之前，先自检一下健康状态，如果健康才会发送心跳请求。
+Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求，表示当前实例是存活的状态。为了更准确的表达“健康”的语义，用户可以配置 `spring.cloud.polaris.discovery.health-check-url` 配置项。配置 `health-check-url` 之后，`Spring Cloud Tencent` 在向北极星服务端发送心跳之前，先自检一下健康状态，如果健康才会发送心跳请求。
 
 心跳上报时间间隔可通过 ```spring.cloud.polaris.discovery.heartbeat-interval``` 参数调整，默认为 5s。
 
@@ -177,7 +207,7 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 
 ## 自定义参数
 
-除了控制台页面可以调整参数以外，Spring Cloud Tencent Discovery 提供了很多自定义参数满足各类场景。以权重随机策略为例，您可以在项目里的 bootstrap.yml 配置文件里配置 ```spring.cloud.polaris.weight``` 既可以调整权重值（默认为 100）。
+除了控制台页面可以调整参数以外，`Spring Cloud Tencent Discovery` 提供了很多自定义参数满足各类场景。以权重随机策略为例，您可以在项目里的 bootstrap.yml 配置文件里配置 ```spring.cloud.polaris.weight``` 既可以调整权重值（默认为 100）。
 
 **完整的的配置列表如下**
 
