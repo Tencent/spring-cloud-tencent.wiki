@@ -13,7 +13,7 @@
 
 # 模块简介
 
-服务限流是最常见的一种服务自我保护措施之一，防止流量洪峰打垮服务。Spring Cloud Tencent Rate Limit 模块内置了针对 Spring Web 和 Spring WebFlux 场景的限流 Filter，结合 [Polaris](https://github.com/polarismesh/polaris) 的限流功能帮忙业务快速接入限流能力。
+服务限流是最常见的一种服务自我保护措施之一，防止流量洪峰打垮服务。`Spring Cloud Tencent Rate Limit` 模块内置了针对 `Spring Web` 和 `Spring WebFlux` 场景的限流 `Filter`，结合 [Polaris](https://github.com/polarismesh/polaris) 的限流功能帮忙业务快速接入限流能力。
 
 支持的限流场景包括：
 
@@ -25,7 +25,7 @@
 
 # 快速入门
 
-本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent RateLimit 的功能。
+本章节将介绍如何在 `Spring Cloud` 项目中使用 `Spring Cloud Tencent RateLimit` 的功能。
 完整的 Example 代码请参考：[polaris-ratelimit-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-ratelimit-example)
 
 ## 第一步：引入 Polaris 服务端
@@ -34,7 +34,7 @@
 
 ## 第二步：引入服务限流依赖
 
-1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
+1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 `Spring Cloud Tencent Bom`，例如：
 
 ```` XML
 <dependencyManagement>
@@ -59,7 +59,7 @@
 </dependency>
 ```
 
-如果使用 Spring Cloud 2021 版本，还需要添加如下依赖：
+如果使用 `Spring Cloud 2021` 版本，还需要添加如下依赖：
 
 ```xml
 <dependency>
@@ -70,7 +70,7 @@
 
 ## 第三步：增加相关配置文件
 
-1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+1. 在您的 `bootstrap.yml` 配置文件中加入以下配置内容
 
 ```yaml
 spring:
@@ -88,7 +88,7 @@ spring:
 
 ### 4.1 创建服务
 
-如果您没有使用 Spring Cloud Tencent Discovery 能力，则需要在控制台手工创建服务信息。如下图所示：
+如果您没有使用 `Spring Cloud Tencent Discovery` 能力，则需要在控制台手工创建服务信息。如下图所示：
 ![image](https://user-images.githubusercontent.com/4991116/161224002-7b4406a5-2118-45c1-a193-e363b3e986d9.png)
 
 ### 4.2 创建限流规则
@@ -102,37 +102,37 @@ spring:
 
 #### 表达式标签，自动解析 Query、Header、Cookie 里的参数
 
-把 Http 请求里的某些字段作为流量标签，并且只针对带有某些标签的请求进行限流。例如 Query Param 有一个 uid 字段，期望只对某些 uid 限流。
+把 Http 请求里的某些字段作为流量标签，并且只针对带有某些标签的请求进行限流。例如 `Query Param` 有一个 `uid` 字段，期望只对某些 `uid` 限流。
 
-**场景一：SCT 版本 < 1.8.1，Polaris 版本 < 1.11.0**
+**场景一：SCT 版本 < `1.8.1`，Polaris 版本 < `1.11.0`**
 
-老版本的 SCT 和 Polaris 为了支持这种场景，我们定义了一套标签规则表达式，例如 `${http.query.uid}` 表示请求 Query Param 里的 uid 字段，如下图所示，表示 `uid=1000` 的用户。
+老版本的 SCT 和 Polaris 为了支持这种场景，我们定义了一套标签规则表达式，例如 `${http.query.uid}` 表示请求 `Query Param` 里的 `uid` 字段，如下图所示，表示 `uid=1000` 的用户。
 
 <img width="861" alt="image" src="https://user-images.githubusercontent.com/4991116/170997823-cb4470f2-ccae-42ee-9bd1-772154ae107a.png">
 
 当前支持的标签规则表达式如下：
 
-- ${http.query.xxx} 
+- `${http.query.xxx}` 
   - 表示查询请求的参数
-- ${http.header.xxx}
+- `${http.header.xxx}`
   - 表示请求头里的参数
-- ${http.cookie.xxx}
+- `${http.cookie.xxx}`
   - 表示 cookie 里的参数
-- ${http.method}
-  - 表示请求的方法，GET、POST、PUT 等
-- ${http.uri}
+- `${http.method}`
+  - 表示请求的方法，`GET`、`POST`、`PUT` 等
+- `${http.uri}`
   - 表示请求的 Path，注意 / 开头，例如：/user
 
-**场景二：SCT < 1.8.1，Polaris 版本 >= 1.11.0**
+**场景二：SCT < `1.8.1`，Polaris 版本 >= `1.11.0`**
 
-北极星从 1.11.0 之后，支持了页面选择 Header、Query 等参数表单，但是格式有所不同，例如 $header.user,所以低版本的 SCT 解析不了这种格式。 
+北极星从 `1.11.0` 之后，支持了页面选择 `Header`、`Query` 等参数表单，但是格式有所不同，例如 `$header.user`,所以低版本的 SCT 解析不了这种格式。 
 
 ![image](https://user-images.githubusercontent.com/4991116/199638752-6b9efba6-138e-47f2-9fd5-0c3dd2794b55.png)
 
-1.8.1 版本之后，兼容了 $header.user 格式。所以如果您的 SCT 版本低于 1.8.1 可通过自定义标签来实现，表达式格式和上一节一致，如下图所示：
+`1.8.1` 版本之后，兼容了 `$header.user` 格式。所以如果您的 SCT 版本低于 `1.8.1` 可通过自定义标签来实现，表达式格式和上一节一致，如下图所示：
 ![image](https://user-images.githubusercontent.com/4991116/199637808-484d4310-645b-4368-91c6-3a965630c539.png)
 
-**场景三：SCT 版本 >= 1.8.1**
+**场景三：SCT 版本 >= `1.8.1`**
 
 高版本的 SCT 兼容了所有格式。
 
