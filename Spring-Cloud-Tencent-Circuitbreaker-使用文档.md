@@ -16,20 +16,20 @@
 
 故障实例熔断是常见的一种容错保护机制。故障实例熔断能实现主调方迅速自动屏蔽错误率高或故障的服务实例，并启动定时任务对熔断实例进行探活。在达到恢复条件后对其进行半开恢复。在半开恢复后，释放少量请求去进行真实业务探测。并根据真实业务探测结果去判断是否完全恢复正常。
 
-如下图所示当被调端 Instance3 出现异常时，主调端会自动的把请求只打到 Instance1，Instance2，通过这种方式保证主调端能够正常的调用服务。
+如下图所示当被调端 `Instance3` 出现异常时，主调端会自动的把请求只打到 `Instance1`，`Instance2`，通过这种方式保证主调端能够正常的调用服务。
 
 <img width="539" alt="image" src="https://user-images.githubusercontent.com/4991116/161234560-ad9fb472-29da-41ff-95fc-3c805cd86357.png">
 
 ## 熔断策略
-- 故障比例熔断：当服务实例在上一个时间窗（默认1分钟）内，通过的请求量达到或超过最小请求阈值（默认10个），且错误率达到或超过故障比率阈值（默认50%），实例会进入隔离状态。故障比率的阈值范围是 [0.0, 1.0]，代表 0% - 100%。
+- 故障比例熔断：当服务实例在上一个时间窗（默认1分钟）内，通过的请求量达到或超过最小请求阈值（默认10个），且错误率达到或超过故障比率阈值（默认`50%`），实例会进入隔离状态。故障比率的阈值范围是 `[0.0, 1.0]`，代表 `0% - 100%`。
 - 连续故障熔断：当实例在上一个时间窗（默认1分钟）内，连续失败的请求数达到或者超过连续故障阈值（默认10个），实例会进入隔离状态。
-- 熔断隔离时间：默认隔离30s，支持可配置。
+- 熔断隔离时间：默认隔离`30s`，支持可配置。
 
 Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisMesh/polaris) 的熔断能力提供了标准的熔断实现。
 
 # 快速入门
 
-本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Circuitbreaker 的功能。
+本章节将介绍如何在 `Spring Cloud` 项目中使用 `Spring Cloud Tencent Circuitbreaker` 的功能。
 
 完整 Example 代码请参考：[polaris-discovery-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-circuitbreaker-example)
 
@@ -39,7 +39,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 
 ## 第二步：引入服务注册与发现和熔断依赖
 
-参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
+参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 `Spring Cloud Tencent Bom`，例如：
 
 ```` XML
 <dependencyManagement>
@@ -68,7 +68,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 </dependency>
 ```
 
-如果使用 Spring Cloud 2021 版本，还需要添加如下依赖：
+如果使用 `Spring Cloud 2021` 版本，还需要添加如下依赖：
 
 ```xml
 <dependency>
@@ -88,7 +88,7 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 
 ## 第三步：增加相关配置文件
 
-1. 在您的 bootstrap.yml 配置文件中加入以下配置内容
+1. 在您的 `bootstrap.yml` 配置文件中加入以下配置内容
 
 ```yaml
 spring:
@@ -113,7 +113,7 @@ spring:
 
 测试主调方向被调方发起服务调用，前几个请求会出现往有问题的服务发起调用，这时候会触发熔断，后面的请求都只会往正常的服务发起调用。
 
-到此接入 Spring Cloud Tencent Circuitbreaker 即已完成。
+到此接入 `Spring Cloud Tencent Circuitbreaker` 即已完成。
 
 # 拓展使用
 
