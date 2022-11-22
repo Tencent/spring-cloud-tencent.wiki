@@ -18,12 +18,12 @@
 - [北极星配置中心原理介绍](#北极星配置中心原理介绍)
 
 # 模块简介
-配置中心模块是 Spring Cloud Tencent 最核心的模块之一，实现了 Spring Cloud PropertySourceLocator SPI 接口([PolarisConfigFileLocator.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-config/src/main/java/com/tencent/cloud/polaris/config/adapter/PolarisConfigFileLocator.java))。
+配置中心模块是 `Spring Cloud Tencent` 最核心的模块之一，实现了 `Spring Cloud PropertySourceLocator SPI` 接口([PolarisConfigFileLocator.java](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-starter-tencent-polaris-config/src/main/java/com/tencent/cloud/polaris/config/adapter/PolarisConfigFileLocator.java))。
 
-在应用启动 Bootstrap 阶段，Spring Cloud 会调用 PolarisConfigFileLocator 从 Polaris 服务端获取配置文件并加载到 Spring 上下文里。通过 Spring Boot 标准的 
+在应用启动 Bootstrap 阶段，`Spring Cloud` 会调用 `PolarisConfigFileLocator` 从 Polaris 服务端获取配置文件并加载到 Spring 上下文里。通过 `Spring Boot` 标准的 
 ```@Value```，```@ConfigurationProperties``` 注解即可获取配置内容。
 
-动态配置刷新能力，1.6.0 版本之前通过 Spring Cloud 标准的 ```@RefreshScope``` 机制实现。 1.6.0 版本之后，通过反射的方式实现。反射的方式不用重新构建 bean 对象，影响面更小、性能更优。
+动态配置刷新能力，1.6.0 版本之前通过 `Spring Cloud` 标准的 ```@RefreshScope``` 机制实现。 1.6.0 版本之后，通过反射的方式实现。反射的方式不用重新构建 bean 对象，影响面更小、性能更优。
 
 > 注意： 
 > 1. 由于 Spring Cloud PropertySourceLoader SPI 是在 Bootstrap 阶段调用，所以 Polaris Config 相关的配置内容（例如Polaris 服务地址）需要放在 `bootstrap.yml` 文件里，而不能放在 `application.yml` 文件里，否则会初始化失败。
@@ -31,7 +31,7 @@
 
 # 快速入门
 
-本章节将介绍如何在 Spring Cloud 项目中使用 Spring Cloud Tencent Config 的功能。
+本章节将介绍如何在 `Spring Cloud` 项目中使用 `Spring Cloud Tencent Config` 的功能。
 
 完整 Example 代码请参考：[polaris-config-example](https://github.com/Tencent/spring-cloud-tencent/tree/main/spring-cloud-tencent-examples/polaris-config-example)
 
@@ -42,7 +42,7 @@
 
 ## 第二步：引入动态配置依赖
 
-1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 Spring Cloud Tencent Bom，例如：
+1. 参考 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档获取最新的版本号，引入 `Spring Cloud Tencent Bom`，例如：
 
 ```` XML
 <dependencyManagement>
@@ -68,7 +68,7 @@
 </dependency>
 ```
 
-如果使用 Spring Cloud 2021 版本，还需要添加如下依赖：
+如果使用 `Spring Cloud 2021` 版本，还需要添加如下依赖：
 
 ```xml
 <dependency>
@@ -79,7 +79,7 @@
 
 ## 第三步：增加相关配置文件
 
-在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。因为应用启动强依赖配置，所以 Spring Cloud Config 是在 Bootstrap 阶段加载配置文件，所以需要把北极星相关的配置放在 ``bootstrap.yml`` 里。
+在您项目的 ```bootstrap.yml``` 配置文件中加入以下配置内容，注意一定要放在 ```bootstrap.yml``` 里。因为应用启动强依赖配置，所以 `Spring Cloud Config` 是在 Bootstrap 阶段加载配置文件，所以需要把北极星相关的配置放在 ``bootstrap.yml`` 里。
 
 ``bootstrap.yml`` 核心配置内容为配置北极星服务端地址以及注入的配置文件信息。
 
@@ -106,7 +106,7 @@ spring:
 
 ### 2. 注入配置文件
 
-我们推荐的最佳实践是在北极星管控端创建一个名为当前应用名（ `${spring.application.name}`） 的配置分组，Spring Cloud Tencent Config 会自动注入当前应用名分组下的 
+我们推荐的最佳实践是在北极星管控端创建一个名为当前应用名（ `${spring.application.name}`） 的配置分组，`Spring Cloud Tencent Config` 会自动注入当前应用名分组下的 
 
 - `application-${activeProfile}.properties`
 - `application-${activeProfile}.yml` 
@@ -121,7 +121,7 @@ spring:
 
 >  注意：是 yml 后缀，而不是 yaml
 
-自动注入以上配置文件符合 Spring Boot 的规范，能够满足绝大部分应用场景了。
+自动注入以上配置文件符合 `Spring Boot` 的规范，能够满足绝大部分应用场景了。
 
 只有当您需要注入额外自定义的配置文件时，才需要在 `bootstrap.yml` 里配置 `spring.cloud.polaris.config.groups`，如下所示：
 ```yaml
@@ -182,7 +182,7 @@ public class Person {
 
 ### 1. 创建 Namespace
 
-Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源，例如通常用于标识不同的环境、不同的集群。
+`Namespace` 为北极星里核心的概念，通过 `Namespace` 逻辑隔离资源，例如通常用于标识不同的环境、不同的集群。
 
 ### 2. 创建配置文件分组
 
@@ -192,7 +192,7 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 ### 3. 创建并发布配置文件
 北极星配置中心的控制台，配置文件名可以通过 / 来按树状目录结构展示，树状结构可以清晰的管理配置文件。例如一个应用下分不同的模块，每个模块都有独立的一组配置文件，则可以创建 ``` module1/file1.properties```, ```module1/file2.yaml```, ```module2/file3.yaml```。
 
-> 注意：配置文件名强烈建议带文件后缀，例如 .properties .yaml .yml .json 等。因为客户端会通过文件名后缀来解析文件内容，如果客户端发现不认识的后缀名则默认当做 .properties 文件处理。
+> 注意：配置文件名强烈建议带文件后缀，例如 `.properties` `.yaml` `.yml` `.json` 等。因为客户端会通过文件名后缀来解析文件内容，如果客户端发现不认识的后缀名则默认当做 `.properties` 文件处理。
 
 配置好的实例如下图所示：
 
@@ -201,13 +201,13 @@ Namespace 为北极星里核心的概念，通过 Namespace 逻辑隔离资源�
 
 ## 第六步：启动应用
 
-到此接入 Spring Cloud Tencent Config 即已完成。
+到此接入 `Spring Cloud Tencent Config` 即已完成。
 
 ## 第七步：实现动态刷新配置能力
 
-``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 Spring Cloud 标准的 ```@RefreshScope``` 实现配置动态刷新。`@RefreshScope` 存在以下局限性：
+``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 `Spring Cloud` 标准的 ```@RefreshScope``` 实现配置动态刷新。`@RefreshScope` 存在以下局限性：
 
-1. 每次刷新配置，需要重新构建整个 Spring Context 重建 Bean，影响面非常大
+1. 每次刷新配置，需要重新构建整个 `Spring Context` 重建 Bean，影响面非常大
 2. 代码里层面需要引入 ``@RefreshScope`` 注解
 
 1.7.1 版本（包含）之后，SCT 优化了动态刷新的实现方式。
@@ -259,7 +259,7 @@ public final class PersonConfigChangeListener {
 
 ### 方式二：使用 Spring Boot 的事件机制
 
-1.8.0 版本之后，可通过 Spring Boot 标准事件机制来监听配置的变更，代码如下所示：
+1.8.0 版本之后，可通过 `Spring Boot` 标准事件机制来监听配置的变更，代码如下所示：
 
 ````java
 @Component
@@ -276,7 +276,7 @@ public class PersonConfigChangeSpringListener implements ApplicationListener<Con
 
 ## 支持 Spring Config Data 
 
-SCT 2021 版本支持了标准的 Spring Config Data 方式注入配置文件。同样的 SCT 默认会注入 `application.yml` 、`application-${activeProfile}.yml`、`bootstrap.yml`、`bootstrap-${activeProfile}.yml`，除此之外可以通过以下配置注入额外的配置文件。
+`SCT 2021` 版本支持了标准的 `Spring Config Data` 方式注入配置文件。同样的 SCT 默认会注入 `application.yml` 、`application-${activeProfile}.yml`、`bootstrap.yml`、`bootstrap-${activeProfile}.yml`，除此之外可以通过以下配置注入额外的配置文件。
 
 ```yaml
 spring
