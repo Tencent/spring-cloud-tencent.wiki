@@ -8,7 +8,7 @@
 
 ![image](https://user-images.githubusercontent.com/4991116/159690456-c6597923-1b75-4bdc-bca9-893ce6fafbd1.png)
 
-如上图所示，polaris-java-sdk 实现了多注册多发现的能力，业务应用只需对接 polaris 的服务发现能力即可。但是需要注意的是，polaris-java-sdk 需要知道 consul 的相关信息，所以业务应用还需要增加 consul 相关的配置。
+如上图所示，`polaris-java-sdk` 实现了多注册多发现的能力，业务应用只需对接 polaris 的服务发现能力即可。但是需要注意的是，`polaris-java-sdk` 需要知道 consul 的相关信息，所以业务应用还需要增加 consul 相关的配置。
 
 ## 使用方式
 
@@ -69,8 +69,8 @@ Consider marking one of the beans as @Primary, updating the consumer to accept m
 
 ### 第三步：修改 application.yml 配置
 
-1. 配置完整的 spring cloud polaris discovery 配置
-2. 配置完整的 spring cloud consul discovery 配置，注意需要打开所有的开关，包括：
+1. 配置完整的 `spring cloud polaris discovery` 配置
+2. 配置完整的 `spring cloud consul discovery` 配置，注意需要打开所有的开关，包括：
    *  spring.cloud.consul.enabled
    *  spring.cloud.consul.discovery.register
    *  spring.cloud.consul.discovery.enabled
