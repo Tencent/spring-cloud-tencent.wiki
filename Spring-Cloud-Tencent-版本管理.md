@@ -14,7 +14,7 @@
 
 # 2021 系列
 ## 引入版本
-如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
+如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 `pom.xml` 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
 
 ```xml
@@ -31,7 +31,7 @@
 </dependencyManagement>
 ```
 
-**注意**：由于 Spring Cloud 2021 对于 `bootstrap.yml` 和 `bootstrap.xml` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.xml` 内，必须引入如下依赖：
+**注意**：由于 `Spring Cloud 2021` 对于 `bootstrap.yml` 和 `bootstrap.xml` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.xml` 内，必须引入如下依赖：
 
 ```xml
 <dependency>
@@ -54,7 +54,7 @@
 
 # 2020 系列
 ## 引入版本
-如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
+如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 `pom.xml` 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
 
 ```xml
@@ -84,7 +84,7 @@
 
 # Hoxton 系列
 ## 引入版本
-如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
+如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 `pom.xml` 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
 
 ```xml
@@ -114,7 +114,7 @@
 
 # Greenwich 系列
 ## 引入版本
-如果您想使用 Spring Cloud Tencent 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
+如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 pom.xml 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
 
 
 ```xml
