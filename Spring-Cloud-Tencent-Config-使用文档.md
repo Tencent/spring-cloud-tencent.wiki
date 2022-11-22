@@ -23,7 +23,7 @@
 在应用启动 Bootstrap 阶段，`Spring Cloud` 会调用 `PolarisConfigFileLocator` 从 Polaris 服务端获取配置文件并加载到 Spring 上下文里。通过 `Spring Boot` 标准的 
 ```@Value```，```@ConfigurationProperties``` 注解即可获取配置内容。
 
-动态配置刷新能力，1.6.0 版本之前通过 `Spring Cloud` 标准的 ```@RefreshScope``` 机制实现。 1.6.0 版本之后，通过反射的方式实现。反射的方式不用重新构建 bean 对象，影响面更小、性能更优。
+动态配置刷新能力，`1.6.0` 版本之前通过 `Spring Cloud` 标准的 ```@RefreshScope``` 机制实现。 `1.6.0` 版本之后，通过反射的方式实现。反射的方式不用重新构建 bean 对象，影响面更小、性能更优。
 
 > 注意： 
 > 1. 由于 Spring Cloud PropertySourceLoader SPI 是在 Bootstrap 阶段调用，所以 Polaris Config 相关的配置内容（例如Polaris 服务地址）需要放在 `bootstrap.yml` 文件里，而不能放在 `application.yml` 文件里，否则会初始化失败。
@@ -119,7 +119,7 @@ spring:
 
 > 优先级从上到下依次降低
 
->  注意：是 yml 后缀，而不是 yaml
+>  注意：是 `yml` 后缀，而不是 `yaml`
 
 自动注入以上配置文件符合 `Spring Boot` 的规范，能够满足绝大部分应用场景了。
 
@@ -180,7 +180,7 @@ public class Person {
 
 ## 第五步：在北极星控制台添加配置文件
 
-### 1. 创建 Namespace
+### 1. 创建 `Namespace`
 
 `Namespace` 为北极星里核心的概念，通过 `Namespace` 逻辑隔离资源，例如通常用于标识不同的环境、不同的集群。
 
@@ -205,12 +205,12 @@ public class Person {
 
 ## 第七步：实现动态刷新配置能力
 
-``Spring Cloud Tencent`` 1.7.0（不包含） 之前的版本通过 `Spring Cloud` 标准的 ```@RefreshScope``` 实现配置动态刷新。`@RefreshScope` 存在以下局限性：
+``Spring Cloud Tencent`` `1.7.0`（不包含） 之前的版本通过 `Spring Cloud` 标准的 ```@RefreshScope``` 实现配置动态刷新。`@RefreshScope` 存在以下局限性：
 
 1. 每次刷新配置，需要重新构建整个 `Spring Context` 重建 Bean，影响面非常大
 2. 代码里层面需要引入 ``@RefreshScope`` 注解
 
-1.7.1 版本（包含）之后，SCT 优化了动态刷新的实现方式。
+`1.7.1` 版本（包含）之后，SCT 优化了动态刷新的实现方式。
 
 **刷新 @Value 属性**
 
@@ -233,7 +233,7 @@ public class Person {
 
 ### 方式一：使用 SCT 的事件回调机制
 
-1.6.0 版本(包含)之后，新增了配置变更回调事件能力。可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
+`1.6.0` 版本(包含)之后，新增了配置变更回调事件能力。可通过注解`@PolarisConfigKVFileChangeListener`实现针对指定的配置属性名称或者属性前缀进行监听，配置发生变更时会触发方法回调。
 
 > 注意：目前只支持 KV 结构的配置文件监听
 
@@ -259,7 +259,7 @@ public final class PersonConfigChangeListener {
 
 ### 方式二：使用 Spring Boot 的事件机制
 
-1.8.0 版本之后，可通过 `Spring Boot` 标准事件机制来监听配置的变更，代码如下所示：
+`1.8.0` 版本之后，可通过 `Spring Boot` 标准事件机制来监听配置的变更，代码如下所示：
 
 ````java
 @Component
@@ -292,13 +292,13 @@ spring
 
 optional:${数据来源，固定值 polaris}:${配置分组名：缺省值为当前应用名}:${配置文件名}
 
-## 本地开发模式(自1.8.0 版本)
+## 本地开发模式(自`1.8.0` 版本)
 在某些场景下，期望使用本地的配置文件而不是从远端的北极星服务获取配置。例如：
 
 1. 当前开发环境处于一个没有网络的环境，飞机上、游轮上等
 2. 避免修改北极星服务端的配置从而影响其它环境的配置
 
-**1.8.0 版本之后**，动态配置模块将会在本地 `./polaris/backup/config` 目录下缓存从北极星服务端获取的所有配置文件。SCT 配置 `spring.cloud.polaris.config.data-source=local` 参数即可切换到本地模式（从 `./polaris/backup/config` 读取配置）。此时如果您需要修改配置，则只需要修改 `./polaris/backup/config` 下的配置文件即可。
+**`1.8.0` 版本之后**，动态配置模块将会在本地 `./polaris/backup/config` 目录下缓存从北极星服务端获取的所有配置文件。SCT 配置 `spring.cloud.polaris.config.data-source=local` 参数即可切换到本地模式（从 `./polaris/backup/config` 读取配置）。此时如果您需要修改配置，则只需要修改 `./polaris/backup/config` 下的配置文件即可。
 > 注意：修改配置文件时需要同时增加版本号，因为需要通过版本号来做乐观锁，只有在版本号增大时，才认为配置文件有修改
 
 另外，您需要自定义本地文件目录可以通过 `spring.cloud.polaris.config.local-file-root-path` 配置项指定根目录。
