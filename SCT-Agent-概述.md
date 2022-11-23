@@ -1,5 +1,5 @@
 # 概述
-Spring Cloud 是 Java 语言生态下的分布式微服务架构的一站式解决方案，为了方便 Spring Cloud 用户快速接入北极星，我们通过以下几个示例帮助用户如何在 Spring Cloud 中体验北极星的相关功能。
+我们通过 Java Agent 字节码增强技术，将 Spring Cloud Tencent 的能力通过字节码增强的方式织入用户的程序中，方便用户能够在不修改原本 Spring Cloud 项目代码的情况下快速接入北极星，体验北极星的相关服务治理能力。
 
 ## 快速入门
 
@@ -16,7 +16,7 @@ Spring Cloud 是 Java 语言生态下的分布式微服务架构的一站式解�
 [INFO] |  +- org.springframework.boot:spring-boot-starter:jar:2.6.9:compile
 ```
 
-根据命令查询到的 `spring boot` 版本信息，我们在根据下面的版本列表对应关系选择合适的 Spring Cloud 以及 Spring Cloud Tencent 版本
+根据命令查询到的 `spring boot` 版本信息，我们在根据下面的版本列表对应关系选择合适的 Spring Cloud 以及 Polaris Java Agent Plugin 版本
 
 ##### 版本列表
 
@@ -26,7 +26,7 @@ Spring Cloud 是 Java 语言生态下的分布式微服务架构的一站式解�
 
 | Spring Boot 兼容版本 | Spring Cloud 版本 | Spring Cloud Tencent 版本 | Polaris Java Agent 版本 |
 | -------------------- | ----------------- | ------------------------- | ----------------------- |
-| 2.6.13               | 2021.0.4          | 1.9.0-2021.0.3-SNAPSHOT   | 1.3.0-SNAPSHOT          |
+| 2.6.13               | 2021.0.4          | 1.9.0-2021.0.3-SNAPSHOT   | 1.3.0-beta          |
 
 
 ### 使用 Polaris Java Agent
@@ -71,6 +71,4 @@ java -javaagent:xxx/polaris-agent-core-bootstrap.jar -jar {你的 Java 程序名
  -Dpolaris.agent.user.application.conf=application-{服务名称}.properties
 ```
 
-
-接下来所有的示例我们将基于 Spring Cloud 版本为 2021.0.4、Spring Cloud Alibaba 版本为 2021.0.4.0 开展。
 
