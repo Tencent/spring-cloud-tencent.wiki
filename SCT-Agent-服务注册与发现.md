@@ -10,21 +10,7 @@ spring.cloud.discovery.enabled=true
 # 设置北极星注册中心地址
 spring.cloud.polaris.address=grpc\://127.0.0.1\:8091
 # 设置注册的命名空间信息
-#  注意：
-#   1. 如果需要开启多注册能力，需要确保已经在 nacos 上创建了命名空间 id 为 ${spring.cloud.polaris.namespace} 的 namespace
-#   2. 北极星的默认命名空间等同于 nacos 的默认命名空间
 spring.cloud.polaris.namespace=default
-# 开启双注册双发现到 nacos
-spring.cloud.nacos.enabled=true
-# 设置 nacos 服务注册中心的地址
-spring.cloud.nacos.discovery.server-addr=127.0.0.1\:8848
-# 设置 nacos 的账户信息
-spring.cloud.nacos.username=nacos
-spring.cloud.nacos.password=nacos
-# 是否开启从 nacos 拉取服务实例信息
-spring.cloud.nacos.discovery.enabled=true
-# 是否开启将服务注册到 nacos
-spring.cloud.nacos.discovery.register=true
 ```
 
 
