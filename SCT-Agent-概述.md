@@ -24,9 +24,9 @@
 您需要先查看您当前使用的 Spring Cloud 版本，从而确定需要引入的 Spring Cloud Tencent 版本。
 
 
-| Spring Boot 兼容版本 | Spring Cloud 版本 | Spring Cloud Tencent 版本 | Polaris Java Agent 版本 |
+| Spring Boot 兼容版本 | Spring Cloud 版本 | Polaris Java Agent 版本 | Spring Cloud Java Agent Plugin 版本 | 
 | -------------------- | ----------------- | ------------------------- | ----------------------- |
-| 2.6.13               | 2021.0.4          | 1.9.0-2021.0.3-SNAPSHOT   | 1.3.0-beta          |
+| 2.6.13               | 2021.0.4          | 1.3.0-beta          | spring-cloud-2021-plugin-1.3.0-beta.jar   |
 
 
 ### 使用 Polaris Java Agent
