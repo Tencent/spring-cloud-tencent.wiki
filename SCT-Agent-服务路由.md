@@ -10,11 +10,7 @@ spring.cloud.discovery.enabled=true
 # 设置北极星注册中心地址
 spring.cloud.polaris.address=grpc\://127.0.0.1\:8091
 # 设置注册的命名空间信息
-#  注意：
-#   1. 如果需要开启多注册能力，需要确保已经在 nacos 上创建了命名空间 id 为 ${spring.cloud.polaris.namespace} 的 namespace
-#   2. 北极星的默认命名空间等同于 nacos 的默认命名空间
 spring.cloud.polaris.namespace=default
-
 ## 启用 Spring Cloud Tencent 的就近路由能力
 spring.cloud.polaris.router.enabled=true
 # 启用北极星的自定义路由能力
