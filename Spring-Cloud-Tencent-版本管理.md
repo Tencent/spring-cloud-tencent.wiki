@@ -3,6 +3,7 @@
 # 目录
 
 - [Maven Repository 页面](#maven-repository-页面)
+- [2022 系列](#2022-系列-即将发布)
 - [2021 系列](#2021-系列)
 - [2020 系列](#2020-系列)
 - [Hoxton 系列](#Hoxton-系列)
@@ -11,6 +12,48 @@
 # Maven Repository 页面
 
 [Mvn repository](https://mvnrepository.com/artifact/com.tencent.cloud/spring-cloud-tencent-dependencies)
+
+# 2022 系列-即将发布
+
+## 引入版本
+如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 `pom.xml` 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
+
+
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.tencent.cloud</groupId>
+            <artifactId>spring-cloud-tencent-dependencies</artifactId>
+            <version>1.8.1-2022.0.0</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
+**注意**：由于 `Spring Cloud 2022` 对于 `bootstrap.yml` 和 `bootstrap.xml` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.xml` 内，必须引入如下依赖：
+
+```xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-bootstrap</artifactId>
+</dependency>
+```
+
+## 版本列表
+| Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
+| --- | --- | --- | --- | --- | -- |
+| ``` 1.8.1-2022.0.0 （推荐）``` | >=3.0.0 | 2022.0.0 | 3.0.0 | 6.0.1 | 待发布 |
+
+## 组件兼容性
+
+- JDK 17
+- Spring Framework 6.0
+- Spring Boot 3.0
+
+
 
 # 2021 系列
 ## 引入版本
