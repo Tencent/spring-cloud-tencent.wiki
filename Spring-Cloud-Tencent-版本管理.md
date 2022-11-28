@@ -25,7 +25,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.8.1-2022.0.0</version>
+            <version>1.8.1-2022.0.0-RC2</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -45,7 +45,7 @@
 ## 版本列表
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ``` 1.8.1-2022.0.0 （推荐）``` | >=3.0.0 | 2022.0.0 | 3.0.0 | 6.0.1 | 待发布 |
+| ``` 1.8.1-2022.0.0-RC2 （推荐）``` | >=3.0.0 | 2022.0.0 | 3.0.0 | 6.0.1 | 待发布 |
 
 ## 组件兼容性
 
