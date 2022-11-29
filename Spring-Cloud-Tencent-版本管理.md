@@ -3,7 +3,7 @@
 # 目录
 
 - [Maven Repository 页面](#maven-repository-页面)
-- [2022 系列](#2022-系列-即将发布)
+- [2022 系列](#2022-系列目前为RC版本)
 - [2021 系列](#2021-系列)
 - [2020 系列](#2020-系列)
 - [Hoxton 系列](#Hoxton-系列)
@@ -13,7 +13,7 @@
 
 [Mvn repository](https://mvnrepository.com/artifact/com.tencent.cloud/spring-cloud-tencent-dependencies)
 
-# 2022 系列-即将发布
+# 2022 系列（目前为RC版本）
 
 ## 引入版本
 如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 `pom.xml` 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
