@@ -14,7 +14,7 @@
 
 # 版本号规则说明
 
-**版本号规则**
+**规则**
 
 SCT 版本号由两部分组成：
 
@@ -26,7 +26,7 @@ SCT 版本号由两部分组成：
 
 - `1.8.1-Hoxton.SR12` 对应 `Spring Cloud` `Hoxton.SR12` 版本，而 `1.8.1-2022.0.0-RC2` 对应的是 `2022.0.0-RC2` 版本。
 
-**版本号规则设计初衷**
+**设计初衷**
 
 - `Spring Cloud` 、 `Spring Boot` 、 `Spring Framework` 版本之间有严格的兼容性要求。所以在版本号中引入 `Spring Cloud` 版本是为了一眼就能识别 `Spring Cloud` 版本，便于开发者引入正确的版本。
 - SCT 自身版本号在各个 `Spring Cloud` 系列中严格一致，这样开发者在升级 `Spring Cloud` 版本时，能够清晰明了升级对应的 SCT 版本号。
