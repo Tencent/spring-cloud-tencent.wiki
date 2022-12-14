@@ -31,7 +31,9 @@ SCT 版本号由两部分组成：
 - `Spring Cloud` 、 `Spring Boot` 、 `Spring Framework` 版本之间有严格的兼容性要求。所以在版本号中引入 `Spring Cloud` 版本是为了一眼就能识别 `Spring Cloud` 版本，便于开发者引入正确的版本。
 - SCT 自身版本号在各个 `Spring Cloud` 系列中严格一致，这样开发者在升级 `Spring Cloud` 版本时，能够清晰明了升级对应的 SCT 版本号。
 
-开发者优先选择跟自己版本一致的 `Spring Cloud` 版本，再选择最新的 SCT 版本。
+**最佳实践**
+
+开发者应对照组件兼容性列表，根据自身应用的 `Spring Boot` & `Spring Framework` 版本选择兼容的 `Spring Cloud` 版本，再选择推荐的 SCT 版本。
 
 
 # 2022 系列（目前为RC版本）
