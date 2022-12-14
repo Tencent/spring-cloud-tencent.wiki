@@ -1,8 +1,7 @@
-> Spring Cloud 对 Spring Boot 和 Spring Framework 版本号有严格的要求。引入 Spring Cloud Tencent 版本时，请严格检查 Spring Boot 和 Spring Framework 版本兼容性
-
 # 目录
 
 - [Maven Repository 页面](#maven-repository-页面)
+- [版本号规则说明](#版本号规则说明)
 - [2022 系列](#2022-系列目前为RC版本)
 - [2021 系列](#2021-系列)
 - [2020 系列](#2020-系列)
@@ -12,6 +11,28 @@
 # Maven Repository 页面
 
 [Mvn repository](https://mvnrepository.com/artifact/com.tencent.cloud/spring-cloud-tencent-dependencies)
+
+# 版本号规则说明
+
+**版本号规则**
+
+SCT 版本号由两部分组成：
+
+> {SCT 自身版本}-{对应的 Spring Cloud 版本}
+
+**说明**
+
+- SCT 自身版本号在各个 `Spring Cloud` 系列版本之间功能对齐，例如 `1.8.1-Hoxton.SR12` 和 `1.8.1-2022.0.0-RC2` ，SCT 版本号都是 `1.8.1`，功能完全对齐，只是对应的 `Spring Cloud` 版本不同。
+
+- `1.8.1-Hoxton.SR12` 对应 `Spring Cloud` `Hoxton.SR12` 版本，而 `1.8.1-2022.0.0-RC2` 对应的是 `2022.0.0-RC2` 版本。
+
+**版本号规则设计初衷**
+
+- `Spring Cloud` 、 `Spring Boot` 、 `Spring Framework` 版本之间有严格的兼容性要求。所以在版本号中引入 `Spring Cloud` 版本是为了一眼就能识别 `Spring Cloud` 版本，便于开发者引入正确的版本。
+- SCT 自身版本号在各个 `Spring Cloud` 系列中严格一致，这样开发者在升级 `Spring Cloud` 版本时，能够清晰明了升级对应的 SCT 版本号。
+
+开发者优先选择跟自己版本一致的 `Spring Cloud` 版本，再选择最新的 SCT 版本。
+
 
 # 2022 系列（目前为RC版本）
 
