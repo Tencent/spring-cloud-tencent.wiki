@@ -102,6 +102,10 @@ curl -L -X GET 'localhost:48083/router/service/caller/feign?name=skye' -H 'X-SCT
 
 使用元数据传递能力需要增加以下依赖
 
+>注意： Spring Cloud 、 Spring Boot 、 Spring Framework 之间有严格的版本对应关系，在 [Spring Cloud Tencent 版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) 文档中有详细罗列版本兼容性关系。请您在引入 Spring Cloud Tencent 版本时，根据项目 Spring Boot 和 Spring Framework 的版本，选择合适的 Spring Cloud Tencent 版本。
+
+例如：
+
 ```xml
 <!-- 引入 Bom -->
 <dependencyManagement>
@@ -137,7 +141,7 @@ curl -L -X GET 'localhost:48083/router/service/caller/feign?name=skye' -H 'X-SCT
 - 获取可传递的元数据映射表
 
 ```java
-MetadataContextHolder.get().getFragmentContext(MetadataContext.FRAGMENT_TRANSITIVE);
+MetadataContextHolder.get().getTransitiveMetadata();
 ```
 
 - 获取上游传递过来的一次性元数据
