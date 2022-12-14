@@ -65,10 +65,23 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 
 #### 1.1 引入 Spring Cloud Tencent Discovery Starter
 
+**方式一：只引入`spring-cloud-starter-tencent-polaris-discovery`**
+
 ```XML
 <dependency>
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-starter-tencent-polaris-discovery</artifactId>
+</dependency>
+```
+
+**方式二：通过 `spring-cloud-starter-tencent-all` 引入 sct 所有 starters**
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-all</artifactId>
+    <!-- 注意需要指定 type=pom-->
+    <type>pom</type> 
 </dependency>
 ```
 
@@ -83,10 +96,23 @@ Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisM
 
 ### 2. 主调方引入熔断依赖
 
+**方式一：只引入 `spring-cloud-starter-tencent-polaris-circuitbreaker`**
+
 ```XML
 <dependency>
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-starter-tencent-polaris-circuitbreaker</artifactId>
+</dependency>
+```
+
+**方式二：通过 `spring-cloud-starter-tencent-all` 引入 sct 所有 starters**
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-all</artifactId>
+    <!-- 注意需要指定 type=pom-->
+    <type>pom</type> 
 </dependency>
 ```
 
