@@ -62,6 +62,16 @@
 </dependency>
 ```
 
+或者通过 `spring-cloud-starter-tencent-all` 一把引入所有 `SCT starters`
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-all</artifactId>
+    <type>pom</type> 
+</dependency>
+```
+
 如果使用 `Spring Cloud 2021` 版本，还需要添加如下依赖：
 
 ```xml
