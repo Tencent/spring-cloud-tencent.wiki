@@ -56,10 +56,23 @@
 
 2. 引入 Spring Cloud Tencent Rate Limit Starter
 
+**方式一：只引入`spring-cloud-starter-tencent-polaris-ratelimit`**
+
 ```XML
 <dependency>
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-starter-tencent-polaris-ratelimit</artifactId>
+</dependency>
+```
+
+**方式二：通过 `spring-cloud-starter-tencent-all` 引入 sct 所有 starters**
+
+```XML
+<dependency>
+    <groupId>com.tencent.cloud</groupId>
+    <artifactId>spring-cloud-starter-tencent-all</artifactId>
+    <!-- 注意需要指定 type=pom-->
+    <type>pom</type> 
 </dependency>
 ```
 
