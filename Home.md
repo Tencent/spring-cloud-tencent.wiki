@@ -12,8 +12,8 @@ Spring Cloud Tencent 实现了Spring Cloud 标准微服务 SPI，开发者可以
 Spring Cloud Tencent 的核心依托腾讯开源的一站式服务发现与治理平台 [PolarisMesh](https://polarismesh.cn/)
 ，实现各种分布式微服务场景。
 
-- [Polaris Github home page](https://github.com/polarismesh/polaris)
-- [Polaris official website](https://polarismesh.cn/)
+- [北极星 Github 主页](https://github.com/polarismesh/polaris)
+- [北极星主页](https://polarismesh.cn/)
 
 Spring Cloud Tencent提供的能力包括但不限于：
 
