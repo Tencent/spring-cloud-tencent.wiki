@@ -36,7 +36,7 @@ SCT 版本号由两部分组成：
 开发者应对照组件兼容性列表，根据自身应用的 `Spring Boot` & `Spring Framework` 版本选择兼容的 `Spring Cloud` 版本，再选择推荐的 SCT 版本。
 
 
-# 2022 系列（目前为RC版本）
+# 2022 系列
 
 ## 引入版本
 如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 `pom.xml` 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
