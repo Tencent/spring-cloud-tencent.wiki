@@ -48,7 +48,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.8.4-2022.0.0</version>
+            <version>1.8.5-2022.0.1</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -68,7 +68,7 @@ SCT 版本号由两部分组成：
 ## 版本列表
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ``` 1.8.4-2022.0.0 （推荐）``` | >=3.0.0 | 2022.0.0 | 3.0.1 | 6.0.4 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.8.4-2022.0.0) |
+| ```1.8.5-2022.0.1（推荐）``` | >=3.0.0 | 2022.0.1 | 3.0.2 | 6.0.4 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.8.5-2022.0.1) |
 
 ## 组件兼容性
 
@@ -109,7 +109,7 @@ SCT 版本号由两部分组成：
 ## 版本列表
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ``` 1.8.3-2021.0.3 （推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.8.3-2021.0.3) |
+| ```1.8.3-2021.0.3（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.8.3-2021.0.3) |
 | 1.7.0-2021.0.3 | >=2.6.1 & <3.0.0-M1 |  2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.0-2021.0.3) |
 | 1.6.0-2021.0.3 | >=2.6.1 & <3.0.0-M1 |  2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-2021.0.3) |
 | 1.5.3-2021.0.2 | >=2.6.1 & <3.0.0-M1 |  2021.0.2 | 2.6.7 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-2021.0.2) |
@@ -199,7 +199,7 @@ SCT 版本号由两部分组成：
 ## 版本列表
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
-| ``` 1.5.3-Greenwich.SR6 （推荐）``` |  Greenwich.SR6  | 2.1.13.RELEASE | 5.1.14.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-Greenwich.SR6) |
+| ```1.5.3-Greenwich.SR6（推荐）``` |  Greenwich.SR6  | 2.1.13.RELEASE | 5.1.14.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-Greenwich.SR6) |
 
 ## 组件兼容性
 - Spring Boot 2.1.x
