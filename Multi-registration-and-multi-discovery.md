@@ -6,7 +6,7 @@
 
 ## 方案设计
 
-![image](https://user-images.githubusercontent.com/4991116/159690456-c6597923-1b75-4bdc-bca9-893ce6fafbd1.png)
+![sct-Page-5 drawio](https://user-images.githubusercontent.com/24446200/217770205-67c55d02-60ef-43fa-9c7e-eaf99f0f342b.png)
 
 如上图所示，`polaris-java-sdk` 实现了多注册多发现的能力，业务应用只需对接 Polaris 的服务发现能力即可。Polaris 可以同时对 Consul 或者 Nacos 进行多注册和多发现。因此，需要增加其他注册中心的相关配置以建立注册发现连接。
 
@@ -194,7 +194,7 @@ spring:
 | spring.cloud.nacos.discovery.server-addr | true   | 是    | Nacos 后端地址      |
 | spring.cloud.nacos.discovery.enabled   | true   | 否    | 是否启用 Nacos 服务发现        |
 | spring.cloud.nacos.discovery.register-enabled   | true   | 否    | 是否启用 Nacos 服务注册        |
-| spring.cloud.nacos.discovery.username   |    | 否    | 用户名        |
-| spring.cloud.nacos.discovery.password   |    | 否    | 密码       |
+| spring.cloud.nacos.discovery.username   |  无  | 否    | 用户名        |
+| spring.cloud.nacos.discovery.password   |  无  | 否    | 密码       |
 | spring.cloud.nacos.discovery.group   | DEFAULT_GROUP   | 否    | 服务分组       |
 | spring.cloud.nacos.discovery.cluster-name   | DEFAULT  | 否    | 集群名称      |
