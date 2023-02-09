@@ -191,7 +191,7 @@ spring:
 | 配置项Key          | 默认值                      | 是否必填 | 配置项说明         |
 |-------------------|----------------------------|------|---------------------|
 | spring.cloud.nacos.enabled          | true   | 否    | 是否启用 Nacos       |
-| spring.cloud.nacos.discovery.server-addr | true   | 是    | Nacos 后端地址      |
+| spring.cloud.nacos.discovery.server-addr | 无   | 是    | Nacos 后端地址      |
 | spring.cloud.nacos.discovery.enabled   | true   | 否    | 是否启用 Nacos 服务发现        |
 | spring.cloud.nacos.discovery.register-enabled   | true   | 否    | 是否启用 Nacos 服务注册        |
 | spring.cloud.nacos.discovery.username   |  无  | 否    | 用户名        |
