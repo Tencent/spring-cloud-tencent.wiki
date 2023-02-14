@@ -131,7 +131,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.9.0-2020.0.5</version>
+            <version>1.9.1-2020.0.5</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -141,7 +141,7 @@ SCT 版本号由两部分组成：
 ## 版本列表
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |--- |
-| ```1.9.0-2020.0.5（推荐）``` | >=2.4.0.M1 & <2.6.0-M1 | 2020.0.5  | 2.4.13 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.9.0-2020.0.5) |
+| ```1.9.1-2020.0.5（推荐）``` | >=2.4.0.M1 & <2.6.0-M1 | 2020.0.5  | 2.4.13 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.9.1-2020.0.5) |
 | 1.8.5-2020.0.5 | >=2.4.0.M1 & <2.6.0-M1 | 2020.0.5  | 2.4.13 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.8.5-2020.0.5) |
 | 1.7.0-2020.0.5 | >=2.4.0.M1 & <2.6.0-M1 |  2020.0.5  | 2.4.13 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.0-2020.0.5) |
 | 1.6.0-2020.0.5 | >=2.4.0.M1 & <2.6.0-M1 |  2020.0.5  | 2.4.13 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-2020.0.5) |
@@ -162,7 +162,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.9.0-Hoxton.SR12</version>
+            <version>1.9.1-Hoxton.SR12</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -172,7 +172,7 @@ SCT 版本号由两部分组成：
 ## 版本列表
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |--- |
-| ```1.9.0-Hoxton.SR12（推荐）``` | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.9.0-Hoxton.SR12) |
+| ```1.9.1-Hoxton.SR12（推荐）``` | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.9.1-Hoxton.SR12) |
 | 1.8.4-Hoxton.SR12 | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.8.4-Hoxton.SR12) |
 | 1.7.1-Hoxton.SR12 | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.7.1-Hoxton.SR12) |
 | 1.6.0-Hoxton.SR12 | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-Hoxton.SR12) |
