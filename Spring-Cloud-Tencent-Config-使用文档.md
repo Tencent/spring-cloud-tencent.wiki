@@ -292,7 +292,7 @@ public class PersonConfigChangeSpringListener implements ApplicationListener<Con
 
 ## 支持 Spring Config Data 
 
-`SCT 2021` 版本支持了标准的 `Spring Config Data` 方式注入配置文件。同样的 SCT 默认会注入 `application.yml` 、`application-${activeProfile}.yml`、`bootstrap.yml`、`bootstrap-${activeProfile}.yml`，除此之外可以通过以下配置注入额外的配置文件。
+`SCT 2021` 及以上版本支持了标准的 `Spring Config Data` 方式注入配置文件。同样的 SCT 默认会注入 `application.yml` 、`application-${activeProfile}.yml`、`bootstrap.yml`、`bootstrap-${activeProfile}.yml`，除此之外可以通过以下配置注入额外的配置文件。
 
 ```yaml
 spring
