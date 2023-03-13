@@ -199,7 +199,7 @@ HttpCode 默认为 429
 
 ## 自定义限流行为（SCT 版本 >= `1.10.0`）
 
-``Spring Cloud Tencent`` 提供了 `PolarisRateLimiterLimitedFallback` 接口以方便开发者自定义限流行为，可以参考example使用：
+``Spring Cloud Tencent`` 提供了 `PolarisRateLimiterLimitedFallback` 接口以方便开发者自定义限流行为，可以参考example使用：`spring-cloud-tencent-examples/polaris-ratelimit-example/ratelimit-callee-service/src/main/java/com/tencent/cloud/ratelimit/example/service/callee/JsonPolarisRateLimiterLimitedFallback.java`。
 
 ## Actuator Endpoint
 
