@@ -13,6 +13,7 @@
     - [集群限流-待补充]()
   - [服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Circuitbreaker-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
     - [服务级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E7%BA%A7%E7%86%94%E6%96%AD)
+    - [接口级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%8E%A5%E5%8F%A3%E7%BA%A7%E7%86%94%E6%96%AD)
     - [节点级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E8%8A%82%E7%82%B9%E7%BA%A7%E7%86%94%E6%96%AD)
   - [服务路由](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Router-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
     - [服务路由基础操作](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C)
