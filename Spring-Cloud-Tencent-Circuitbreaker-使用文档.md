@@ -15,4 +15,4 @@
 - 连续故障熔断：当实例在上一个时间窗（默认1分钟）内，连续失败的请求数达到或者超过连续故障阈值（默认10个），实例会进入隔离状态。
 - 熔断隔离时间：默认隔离`30s`，支持可配置。
 
-Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisMesh/polaris) 的熔断能力提供了标准的熔断实现。
+Spring Cloud Tencent CircuitBreaker 结合 [Polaris](https://github.com/PolarisMesh/polaris) 的熔断能力提供了标准的熔断实现，并提供服务级、接口级、节点级三种熔断级别，你可以根据需求组合搭配，来实现期望的熔断效果。
