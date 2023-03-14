@@ -5,7 +5,7 @@
 - [2022 系列](#2022-系列)
 - [2021 系列](#2021-系列)
 - [2020 系列](#2020-系列)
-- [Hoxton 系列](#Hoxton-系列)
+- [Hoxton 系列](#Hoxton-系列已停止维护)
 - [Greenwich 系列](#Greenwich-系列已停止维护)
 
 # Maven Repository 页面
