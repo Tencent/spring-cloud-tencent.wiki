@@ -44,6 +44,11 @@ Consider marking one of the beans as @Primary, updating the consumer to accept m
     <artifactId>spring-cloud-starter-tencent-polaris-discovery</artifactId>
     <version>${version}</version>
 </dependency>
+
+<dependency>
+    <groupId>com.tencent.polaris</groupId>
+    <artifactId>connector-consul</artifactId>
+</dependency>
 ```
 ##### 第二种方式通过 spring cloud tencent bom 引入
 
@@ -67,6 +72,10 @@ Consider marking one of the beans as @Primary, updating the consumer to accept m
    </dependency>
 </dependencies>
 
+<dependency>
+    <groupId>com.tencent.polaris</groupId>
+    <artifactId>connector-consul</artifactId>
+</dependency>
 ```
 
 #### 第三步：修改 application.yml 配置
@@ -130,6 +139,11 @@ spring:
     <artifactId>spring-cloud-starter-tencent-polaris-discovery</artifactId>
     <version>${version}</version>
 </dependency>
+
+<dependency>
+    <groupId>com.tencent.polaris</groupId>
+    <artifactId>connector-nacos</artifactId>
+</dependency>
 ```
 ##### 第二种方式通过 spring cloud tencent bom 引入
 
@@ -153,6 +167,10 @@ spring:
    </dependency>
 </dependencies>
 
+<dependency>
+    <groupId>com.tencent.polaris</groupId>
+    <artifactId>connector-nacos</artifactId>
+</dependency>
 ```
 
 #### 第三步：修改 application.yml 配置
