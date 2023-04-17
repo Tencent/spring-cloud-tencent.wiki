@@ -232,7 +232,8 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 | spring.cloud.polaris.address                | 无                          | 是    |  | Polaris 后端地址               |
 | spring.cloud.polaris.namespace                  | default                    | 否    |  | 服务所在的命名空间名称               |
 | spring.cloud.polaris.service          | ${spring.application.name} | 否    |  | 服务名称                      |
-| spring.cloud.polaris.local-ip-address           | 无                    | 否    |  | 注册的 IP 地址，默认情况下 Spring Boot 会自动获取 IP 地址无需指定 IP 地址，当需要自定义 IP 地址时才需要设置               |
+| spring.cloud.polaris.local-ip-address           | 无                    | 否    |  | 注册的 IP 地址，默认情况下 Spring Boot 会自动获取 IP 地址无需指定 IP 地址，当需要自定义 IP 地址（比如内网 IP 映射等情况）时才需要设置               |
+| spring.cloud.polaris.local-port           | 无                    | 否    | 1.11.0 | 注册的端口号，默认情况下 Spring Boot 会自动获取 IP 地址无需指定端口号，当需要自定义端口号（比如内网端口映射等情况）时才需要设置               |
 | spring.cloud.polaris.discovery.enabled          | true                       | 否    |  | 是否开启服务发现               |
 | spring.cloud.polaris.discovery.register          | true                       | 否    |  | 是否开启服务注册              |
 | spring.cloud.polaris.discovery.instance-enabled | true                       | 否    |  | 当前微服务实例是否可以被访问            |

@@ -3,7 +3,6 @@
 - [模块简介](#模块简介)
 - [服务路由实现原理](#服务路由实现原理)
 - [使用服务路由](#使用服务路由)
-- [调整负载均衡策略](#调整负载均衡策略)
 
 # 模块简介
 
@@ -18,7 +17,7 @@
 需要明确一下概念：
 
 - **服务路由** ：根据路由规则从全量实例列表中，挑选一部分实例
-- **负载均衡** ：根据负载均衡算法，从一批实例中挑选一个实例
+- **负载均衡** ：根据负载均衡算法，从一批实例中挑选一个实例，详见[负载均衡](https://github.com/Tencent/spring-cloud-tencent/wiki/负载均衡)
 
 服务路由具有广泛的使用场景，例如金丝雀发布、灰度发布、蓝绿发布、按机房收敛流量等。
 
@@ -42,14 +41,3 @@
 
 在 1.6.0(包含)版本之后，`Spring Cloud Gateway` 也支持了以上三种路由能力。
 
-# 调整负载均衡策略
-
-## Hoxton 版本
-Hoxton 版本由于服务路由是在 Ribbon 的 IRule 上做的扩展以实现服务路由的能力，所以破坏了原有的负载均衡策略模型（通过注入相应的 LoadBalancer Bean）。Spring Cloud Tencent 提供了另外一种通过配置（`spring.cloud.polaris.loadbalancer.strategy`）的方式来达到调整负载均衡策略的方式。可设置的值为：
-| 值 | 负载均衡策略|
-|---|---|
-|random| 随机算法|
-|roundRobin| 轮询算法 |
-|polarisWeighted| 北极星权重算法，通过北极星页面调整权重生效的前提是负载均衡算法是 polarisWeighted|
-|responseTimeWeighted|响应时间权重算法|
-|bestAvailable|并发量最小算法|
