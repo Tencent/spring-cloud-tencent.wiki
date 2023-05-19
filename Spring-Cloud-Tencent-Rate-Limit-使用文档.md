@@ -139,6 +139,8 @@ spring:
   - 表示请求的方法，`GET`、`POST`、`PUT` 等
 - `${http.uri}`
   - 表示请求的 Path，注意 / 开头，例如：/user
+- `${http.caller.ip}`
+  - 表示主调方ip地址
 
 **场景二：SCT < `1.8.1`，Polaris 版本 >= `1.11.0`**
 
