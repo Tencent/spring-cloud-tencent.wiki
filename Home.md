@@ -21,15 +21,13 @@ Spring Cloud Tencent提供的能力包括但不限于：
 
 ## 体验环境
 
-- 管控台地址： http://14.22.2.220:80/
+- 管控台地址： http://119.91.66.223:80/
     - 账号：polaris
     - 密码：polaris
-- 控制面地址： `grpc://14.22.2.171:8091`
+- 控制面地址： `grpc://119.91.66.223:8091`
 -
 
-`spring-cloud-tencent-example` 下 example 地址都默认指向了体验服务地址（`grpc://14.22.2.171:8091`），如果您只是体验
-Spring Cloud
-Tencent，可直接一键运行任何 example。
+`spring-cloud-tencent-example` 下 example 地址都默认指向了体验服务地址（`grpc://119.91.66.223:8091`），如果您只是体验 Spring Cloud Tencent，可直接一键运行任何 example。
 
 ## 文档目录
 
