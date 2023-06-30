@@ -27,6 +27,7 @@
     - [测试环境路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E8%B7%AF%E7%94%B1)
     - [Spring Cloud Gateway 流量染色](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Gateway-%E6%B5%81%E9%87%8F%E6%9F%93%E8%89%B2)
     - [Prometheus Push Gateway](https://github.com/Tencent/spring-cloud-tencent/wiki/Prometheus-Push-Gateway-%E6%8F%92%E4%BB%B6)
+    - [其他注册中心适配](https://github.com/Tencent/spring-cloud-tencent/wiki/其他注册中心适配)
   - [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95)
   - [监控数据上报](https://github.com/Tencent/spring-cloud-tencent/wiki/%E7%9B%91%E6%8E%A7%E6%95%B0%E6%8D%AE%E4%B8%8A%E6%8A%A5)
   - SCT Agent 
