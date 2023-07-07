@@ -82,7 +82,7 @@
 </dependency>
 ```
 
-如果使用 `Spring Cloud 2021` 版本，还需要添加如下依赖：
+如果使用 `Spring Cloud 2021` 及以上版本，还需要添加如下依赖：
 
 ```xml
 <dependency>
