@@ -137,7 +137,7 @@ spring:
 - `bootstrap.yml`
 - `bootstrap.yaml`
 
-> 优先级从上到下依次降低
+> 加载顺序依次从上到下。
 
 
 自动注入以上配置文件符合 `Spring Boot` 的规范，能够满足绝大部分应用场景了。
