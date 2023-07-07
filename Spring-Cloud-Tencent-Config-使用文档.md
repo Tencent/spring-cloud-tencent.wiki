@@ -79,8 +79,6 @@
 <dependency>
     <groupId>com.tencent.cloud</groupId>
     <artifactId>spring-cloud-starter-tencent-all</artifactId>
-    <!-- 注意需要指定 type=pom-->
-    <type>pom</type> 
 </dependency>
 ```
 
