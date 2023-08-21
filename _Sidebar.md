@@ -11,7 +11,6 @@
     - [配置中心原理](https://github.com/Tencent/spring-cloud-tencent/wiki/配置中心原理)
   - [服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Rate-Limit-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
     - [匀速排队限流](https://github.com/Tencent/spring-cloud-tencent/wiki/匀速排队限流)
-    - [集群限流-待补充]()
   - [服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Circuitbreaker-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
     - [服务级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E7%BA%A7%E7%86%94%E6%96%AD)
     - [接口级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%8E%A5%E5%8F%A3%E7%BA%A7%E7%86%94%E6%96%AD)
