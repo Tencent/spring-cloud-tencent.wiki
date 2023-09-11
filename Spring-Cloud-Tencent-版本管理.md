@@ -48,7 +48,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.12.0-2022.0.2</version>
+            <version>1.12.0-2022.0.4</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
