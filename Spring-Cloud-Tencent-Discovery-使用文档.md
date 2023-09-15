@@ -11,6 +11,7 @@
   - [元数据](#元数据)
   - [心跳上报](#心跳上报)
   - [Actuator Endpoint](#Actuator-Endpoint)
+  - [服务注册信息个性化](#服务注册信息个性化1120)
   - [自定义参数](#自定义参数)
 
 # 模块简介
@@ -220,6 +221,12 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 ## Actuator Endpoint
 
 ``Spring Cloud Tencent`` 扩展了 ``Spring Boot`` 标准的 Actuator 能力。通过 Actuator 接口，可以实时查询当前运行实例内存里存储的服务实例列表，便于排查问题。详细可以参考: [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95#1-%E6%9C%8D%E5%8A%A1%E5%8F%91%E7%8E%B0%E7%AB%AF%E7%82%B9)
+
+## 服务注册信息个性化（1.12.0+）
+
+从1.12.0版本开始，支持服务注册前，针对 PolarisRegistration 对象进行个性化修改。例如添加元数据、修改注册端口号等。
+
+具体开发方式为，实现 `PolarisRegistrationCustomizer` 接口。
 
 ## 自定义参数
 
