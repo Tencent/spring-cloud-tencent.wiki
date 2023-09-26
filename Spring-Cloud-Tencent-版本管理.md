@@ -137,7 +137,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.12.0-2020.0.6</version>
+            <version>1.12.2-2020.0.6</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -171,7 +171,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.12.0-Hoxton.SR12</version>
+            <version>1.12.1-Hoxton.SR12</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
