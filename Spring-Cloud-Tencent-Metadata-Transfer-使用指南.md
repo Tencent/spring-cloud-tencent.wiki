@@ -88,7 +88,7 @@ spring:
 
 ## `InstanceMetadataProvider`接口的实现类读取（1.6.0及以上版本包含此功能）
 
-元数据支持通过实现内部提供的接口来进行读取，开发者可以实现相关的方法，提供对应的元数据，包括静态元数据、可传递元数据和地域信息等。具体开发可以参考[InstanceMetadataProvider接口实现样例](https://github.com/Tencent/spring-cloud-tencent/blob/main/spring-cloud-tencent-examples/polaris-discovery-example/discovery-callee-service/src/main/java/com/tencent/cloud/polaris/discovery/service/callee/CustomMetadata.java)。
+元数据支持通过实现内部提供的接口来进行读取，开发者可以实现相关的方法，提供对应的元数据，包括静态元数据、可传递元数据和地域信息等。具体开发可以参考[InstanceMetadataProvider接口实现样例](https://github.com/Tencent/spring-cloud-tencent/blob/2021.0/spring-cloud-tencent-examples/quickstart-example/quickstart-callee-service-a/src/main/java/com/tencent/cloud/quickstart/callee/CustomMetadata.java)。
 
 ## 服务链路上游传递
 
