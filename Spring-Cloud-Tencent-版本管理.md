@@ -18,7 +18,7 @@
 
 SCT 版本号由两部分组成：
 
-> {SCT 自身版本}-{对应的 Spring Cloud 版本}
+- {SCT 自身版本}-{对应的 Spring Cloud 版本}
 
 **说明**
 
@@ -56,7 +56,7 @@ SCT 版本号由两部分组成：
 </dependencyManagement>
 ```
 
-**注意**：由于 `Spring Cloud 2022` 对于 `bootstrap.yml` 和 `bootstrap.properties` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.properties` 内，必须引入如下依赖：
+**注意：由于 `Spring Cloud 2022` 对于 `bootstrap.yml` 和 `bootstrap.properties` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.properties` 内，必须引入如下依赖：**
 
 ```xml
 <dependency>
@@ -101,7 +101,7 @@ SCT 版本号由两部分组成：
 </dependencyManagement>
 ```
 
-**注意**：由于 `Spring Cloud 2021` 对于 `bootstrap.yml` 和 `bootstrap.properties` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.properties` 内，必须引入如下依赖：
+**注意：由于 `Spring Cloud 2021` 对于 `bootstrap.yml` 和 `bootstrap.properties` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.properties` 内，必须引入如下依赖：**
 
 ```xml
 <dependency>
