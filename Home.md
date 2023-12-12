@@ -1,7 +1,3 @@
-<img src="https://github.com/Tencent/spring-cloud-tencent/raw/2021.0/doc/logo/rectangle-white.png" width="60%" height="60%"  alt="Spring-Cloud-Tencent-Logo"/>
-
----
-
 ## 介绍
 
 Spring Cloud Tencent 是腾讯开源的一站式微服务解决方案。
