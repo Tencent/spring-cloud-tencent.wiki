@@ -371,3 +371,33 @@ management:
     ]
 }
 ````
+
+## 6. 服务熔断端点（1.13.0 版本开始提供）
+
+- Request URL 样例
+
+> http://127.0.0.1:8080/actuator/polaris-circuit-breaker/${被调端服务名}
+```json
+{
+    "circuitBreakerRules": [
+        {
+            "errorConditions": "[{inputType=RET_CODE, condition={value=502}}]",
+            "ruleMatcher": "{source={service=QuickstartCallerService, namespace=default}, destination={service=QuickstartCalleeService, namespace=default}}",
+            "triggerCondition": "[{triggerType=ERROR_RATE, errorCount=10, errorPercent=50, interval=5, minimumRequest=1}]",
+            "level": "SERVICE",
+            "fallbackConfig": "{enable=true, response={code=203, headers=[{key=name, value=skye}], body=熔断了}}",
+            "mtime": "2023-12-26 16:17:54",
+            "revision": "ad720faf304849b1ab8d27a11b2105dc",
+            "faultDetectConfig": "{}",
+            "recoverCondition": "{sleepWindow=60, consecutiveSuccess=3}",
+            "enable": "true",
+            "name": "quickstart-caller",
+            "namespace": "default",
+            "ctime": "2023-12-26 16:17:54",
+            "id": "161dcae0c53f48be9832231ae3e022d4"
+        }
+    ],
+    "service": "QuickstartCallerService",
+    "namespace": "default"
+}
+```
