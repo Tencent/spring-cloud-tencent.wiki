@@ -32,7 +32,7 @@
     - [其他注册中心适配](https://github.com/Tencent/spring-cloud-tencent/wiki/其他注册中心适配)
   - [Actuator Endpoint 扩展](https://github.com/Tencent/spring-cloud-tencent/wiki/Actuator-Endpoint-%E6%89%A9%E5%B1%95)
   - [监控数据上报](https://github.com/Tencent/spring-cloud-tencent/wiki/%E7%9B%91%E6%8E%A7%E6%95%B0%E6%8D%AE%E4%B8%8A%E6%8A%A5)
-  - JavaAgent接入
+  - 支持JavaAgent
     - [概述](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%A6%82%E8%BF%B0)
     - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
     - [服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E9%99%90%E6%B5%81)
