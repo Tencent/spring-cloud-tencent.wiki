@@ -39,9 +39,9 @@ default          Active   3d2h   enabled
 ```
 apiVersion: apps/v1
 kind: Deployment
-...
+......
 spec:
-...
+......
   template:
     metadata:
       annotations:
@@ -53,5 +53,14 @@ spec:
         polarismesh.cn/javaagentFrameworkVersion: hoxton
         # 声明java-agent包的镜像版本
         polarismesh.cn/javaagentVersion: 1.6.0
-...
+......
+```
+
+修改yaml后，需要重新部署应用。重新部署后，会自动完成java-agent的注入，可以观察应用日志，如果启动的时候出现以下关键字，则证明java-agent注入成功。
+
+```
+......
+2024-02-01 21:19:16 [INFO ](PolarisAgentBootStrap) [Bootstrap] start bootStrapStarter:default
+......
+2024-02-01 21:19:16 [INFO ](PluginCreator) [BootStrap] plugin spring-cloud-hoxton-plugin has been loading
 ```
