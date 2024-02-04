@@ -15,3 +15,20 @@ Spring-Cloud-Tencent的javaagent支持针对容器部署的应用以及虚拟机
 
 ### 在命名空间开启自动注入功能
 
+找到需要注入javaagent的应用所在命名空间，通过以下命令开启自动注入：
+
+```
+kubectl label namespace <命名空间名> polaris-injection=enabled
+
+```
+
+可通过以下命令查询命名空间是否开启了自动注入：
+
+```
+kubectl get namespace -L polaris-injection
+
+输出结果：
+NAME             STATUS   AGE    POLARIS-INJECTION
+default          Active   3d2h   enabled
+```
+
