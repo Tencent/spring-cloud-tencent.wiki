@@ -34,6 +34,7 @@
   - [监控数据上报](https://github.com/Tencent/spring-cloud-tencent/wiki/%E7%9B%91%E6%8E%A7%E6%95%B0%E6%8D%AE%E4%B8%8A%E6%8A%A5)
   - 支持JavaAgent
     - [使用场景及版本要求](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%A6%82%E8%BF%B0)
+    - [注入javaagent](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-注入javaagent)
     - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
     - [服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E9%99%90%E6%B5%81)
     - [服务路由](https://github.com/Tencent/spring-cloud-tencent/wiki/SCT-Agent-%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1)
