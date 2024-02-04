@@ -64,3 +64,34 @@ spec:
 ......
 2024-02-01 21:19:16 [INFO ](PluginCreator) [BootStrap] plugin spring-cloud-hoxton-plugin has been loading
 ```
+
+## 虚拟机注入
+
+### 下载javaagent
+
+获取最新的polaris-java-agent的版本，并下载二进制zip包。[版本下载](https://github.com/polarismesh/polaris-java-agent/releases)
+
+### 修改配置文件
+
+解压下载后到的zip包，进入polaris-java-agent的目录，并修改conf/polaris-agent.conf文件，填写需要使用的插件名称（需要按照应用的spring-cloud版本进行填写）,内容示例如下：
+
+```
+plugins.enable=spring-cloud-2020-plugin
+```
+
+进入conf/plugin/spring-cloud-2020（不同插件有不同目录，需要按照上一步填写的插件来选择目录）目录中，修改application.properties文件。
+
+主要是需要填写正确的应用名与北极星服务端的地址信息。
+
+```
+# 应用名称(必填)
+spring.application.name=testSvcName
+# 配置北极星服务端地址
+spring.cloud.polaris.address=grpc\://9.134.5.52\:8091
+```
+
+### 添加应用的启动参数
+
+在应用的启动参数中，添加```-javaagent:<java-agent安装目录>/polaris-agent-core-bootstrap.jar```，然后重启应用，即可完成java-agent的注入。
+
+如果是使用IDEA，则需要在VM Option下添加-javaagent的参数。
