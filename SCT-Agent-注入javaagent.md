@@ -32,3 +32,26 @@ NAME             STATUS   AGE    POLARIS-INJECTION
 default          Active   3d2h   enabled
 ```
 
+### 往SpringCloud应用打标签指定注入javaagent
+
+找到需要注入javaagent的应用（一般是deployment或者statefulset），编辑yaml并增加以下标签：
+
+```
+apiVersion: apps/v1
+kind: Deployment
+...
+spec:
+...
+  template:
+    metadata:
+      annotations:
+        # 声明需要往这个POD中注入javaagent
+        polarismesh.cn/javaagent: "true"
+        # 声明应用的框架类型，对于SpringCloud应用则填写spring-cloud
+        polarismesh.cn/javaagentFrameworkName: spring-cloud
+        # 声明应用的框架版本，当前支持hoxton, 2021, 2020
+        polarismesh.cn/javaagentFrameworkVersion: hoxton
+        # 声明java-agent包的镜像版本
+        polarismesh.cn/javaagentVersion: 1.6.0
+...
+```
