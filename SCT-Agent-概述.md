@@ -3,7 +3,7 @@
 ```SpringCloudTecent```支持javaagent的方式进行接入。对于SpringCloud应用（原生SpringCloud应用或者其他SpringCloud扩展的应用），可以不用对应用代码及依赖进行任何变更的情况下，只需要在应用启动时，添加-javaagent的JVM参数，即可使用SpringCloudTencent的功能。
 
 
-## Spring Cloud各版本及功能在javaagent上的支持计划
+## Spring Cloud各版本及功能在javaagent上的支持情况
 
 |  功能大类       |     功能项       | Spring Cloud 2021 | Spring Cloud 2020 | Spring Cloud Hoxton |
 |    -------     |-------          |-------            |-------            |-------              |
@@ -20,5 +20,7 @@
 |  配置管理       | 配置订阅         | 支持中              | 支持中              |  支持中              |
 
 
-## JDK支持计划
+## javaagent接入方式在各版本JDK上的支持情况
+
+
 
