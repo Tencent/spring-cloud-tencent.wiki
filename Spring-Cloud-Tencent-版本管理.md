@@ -35,6 +35,45 @@ SCT 版本号由两部分组成：
 
 开发者应对照组件兼容性列表，根据自身应用的 `Spring Boot` & `Spring Framework` 版本选择兼容的 `Spring Cloud` 版本，再选择推荐的 SCT 版本。
 
+# 2023 系列
+
+## 引入版本
+如果您想使用 `Spring Cloud Tencent` 微服务开发套件，您可以直接依赖以下 bom，即在 `pom.xml` 的 <dependencyManagement> 中添加如下代码。后续使用 starter 下的依赖无需带版本号即可引入。
+
+
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.tencent.cloud</groupId>
+            <artifactId>spring-cloud-tencent-dependencies</artifactId>
+            <version>1.13.1-2023.0.0</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
+**注意：由于 `Spring Cloud 2023` 对于 `bootstrap.yml` 和 `bootstrap.properties` 的限制，不再默认引入如下依赖。如您的项目将配置存放在 `bootstrap.yml` 或 `bootstrap.properties` 内，必须引入如下依赖：**
+
+```xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-bootstrap</artifactId>
+</dependency>
+```
+
+## 版本列表
+| Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
+| --- | --- | --- | --- | --- | -- |
+| ```1.13.1-2023.0.0（推荐）``` | >=3.2.0 | 2023.0.0 | 3.2.3 | 6.1.4 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.1-2023.0.0) |
+
+## 组件兼容性
+
+- JDK 17 +
+- Spring Framework 6.1
+- Spring Boot 3.2
 
 # 2022 系列
 
@@ -77,7 +116,7 @@ SCT 版本号由两部分组成：
 
 ## 组件兼容性
 
-- JDK 17
+- JDK 17 +
 - Spring Framework 6.0
 - Spring Boot 3.0
 
