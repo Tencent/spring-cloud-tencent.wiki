@@ -76,6 +76,29 @@ spec:
 
 ![image](https://github.com/Tencent/spring-cloud-tencent/assets/45474304/5817bf53-f94a-43df-a327-e59db741ff70)
 
+### 修改 JavaAgent 的默认配置
+
+可以通过添加```polarismesh.cn/javaagentConfig```的annotation来修改JavaAgent的默认配置。下面给出一个样例：
+
+> 基于H版的SpringCloud开启优雅上下线功能：
+
+如果是通过 Deployment 进行部署，则需要在 Deployment 部署配置的 spec.template.metadata.annotations 下添加对应的annotations：
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+# 其他部署配置这里忽略
+spec:
+  template:
+    metadata:
+      annotations:
+        polarismesh.cn/javaagent: "true"
+        polarismesh.cn/javaagentVersion: "{填写 polaris-java-agent 的版本}"
+        polarismesh.cn/javaagentFrameworkName: "spring-cloud"
+        polarismesh.cn/javaagentFrameworkVersion: "hoxton"
+        polarismesh.cn/javaagentConfig: "{\"spring.cloud.polaris.lossless.enabled\": true, \"spring.cloud.polaris.lossless.healthCheckPath\": \"/health\"}"
+```
+
 ## 虚拟机注入
 
 ### 下载javaagent
