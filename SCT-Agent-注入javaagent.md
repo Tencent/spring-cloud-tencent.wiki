@@ -96,7 +96,7 @@ spec:
         polarismesh.cn/javaagentVersion: "{填写 polaris-java-agent 的版本}"
         polarismesh.cn/javaagentFrameworkName: "spring-cloud"
         polarismesh.cn/javaagentFrameworkVersion: "hoxton"
-        polarismesh.cn/javaagentConfig: "{\"spring.cloud.polaris.lossless.enabled\": true, \"spring.cloud.polaris.lossless.healthCheckPath\": \"/health\"}"
+        polarismesh.cn/javaagentConfig: "{\"spring.cloud.polaris.lossless.enabled\": \"true\", \"spring.cloud.polaris.lossless.healthCheckPath\": \"/health\"}"
 ```
 
 ## 虚拟机注入
