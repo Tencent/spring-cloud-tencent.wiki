@@ -34,6 +34,15 @@ default          Active   3d2h   enabled
 
 ### 往SpringCloud应用打标签指定注入javaagent
 
+| 注解名称                                   | 注解描述                                                       |
+|-------------------------------------------|--------------------------------------------------------------|
+| polarismesh.cn/javaagentVersion           | 需要注入的Javaagent版本号，对应是polaris-java-agent的release版本号 |
+| polarismesh.cn/javaagentFrameworkName     | 应用所使用的服务框架的名称，比如spring-cloud                       |
+| polarismesh.cn/javaagentFrameworkVersion  | 应用所使用的服务框架的版本，一般写的是大版本，比如hoxton, 2020, 2021  |
+| polarismesh.cn/javaagentConfig            | 用户自定义的Spring Cloud Tencent配置，不填写的配置则使用默认配置，格式为JSON     |
+
+注：JavaAgent自带的SpringCloudTencent默认配置可以参考这里：[javaagent-configmap.yaml](https://github.com/polarismesh/polaris-controller/blob/main/deploy/kubernetes_v1.22/kubernetes/javaagent-configmap.yaml)
+
 找到需要注入javaagent的应用（一般是deployment或者statefulset），编辑yaml并增加以下标签：
 
 ```
@@ -56,7 +65,7 @@ spec:
 ......
 ```
 
-修改yaml后，需要重新部署应用。重新部署后，会自动完成java-agent的注入，可以观察应用日志，如果启动的时候出现以下关键字，则证明java-agent注入成功。
+修改yaml后，需要重新部署应用。重新部署后，会自动完成java-agent的注入。可以进入POD中，观察应用的启动日志，如果启动的时候出现以下关键字，则证明java-agent注入成功。
 
 ```
 ......
@@ -64,6 +73,8 @@ spec:
 ......
 2024-02-01 21:19:16 [INFO ](PluginCreator) [BootStrap] plugin spring-cloud-hoxton-plugin has been loading
 ```
+
+![image](https://github.com/Tencent/spring-cloud-tencent/assets/45474304/5817bf53-f94a-43df-a327-e59db741ff70)
 
 ## 虚拟机注入
 
