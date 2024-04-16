@@ -5,7 +5,7 @@
 
 ## Spring Cloud各版本及功能在javaagent上的支持情况
 
-|  功能大类       |     功能项       | Spring Cloud 2021 | Spring Cloud 2020 | Spring Cloud Hoxton | Spring Cloud 2023 ｜
+|  功能大类       |     功能项       | Spring Cloud 2021 | Spring Cloud 2020 | Spring Cloud Hoxton | Spring Cloud 2023 
 |    -------     |-------          |-------            |-------            |-------              | -------
 | javaagent注入   | 虚拟机注入       | 支持               | 支持               |  支持               |   支持               |
 |                | 容器化注入       | 支持               | 支持               |  支持                |  支持               |
