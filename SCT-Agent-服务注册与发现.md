@@ -17,11 +17,8 @@ spring.cloud.polaris.namespace=default
 ## 示例 demo
 Spring-cloud-2023-examples
 
-Grey-release-examples
 
 [全链路灰度](https://github.com/polarismesh/polaris-java-agent/tree/main/polaris-agent-examples/spring-cloud-plugins-examples/spring-cloud-2023-examples/gray-release-examples)
-
-Quick-start-examples
 
 [服务提供者](https://github.com/polarismesh/polaris-java-agent/tree/main/polaris-agent-examples/spring-cloud-plugins-examples/spring-cloud-2023-examples/quickstart-examples/provider)
 
