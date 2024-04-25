@@ -87,7 +87,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.13.1-2022.0.4</version>
+            <version>1.13.2-2022.0.4</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -107,7 +107,7 @@ SCT 版本号由两部分组成：
 ## 版本列表
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```1.13.1-2022.0.4（推荐）``` | >=3.0.0 | 2022.0.4 | 3.1.7 | 6.0.16 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.1-2022.0.4) |
+| ```1.13.2-2022.0.4（推荐）``` | >=3.0.0 | 2022.0.4 | 3.1.7 | 6.0.16 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.2-2022.0.4) |
 | 1.12.4-2022.0.4 | >=3.0.0 | 2022.0.4 | 3.1.2 | 6.0.11 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.12.4-2022.0.4) |
 | 1.11.9-2022.0.1 | >=3.0.0 | 2022.0.1 | 3.0.4 | 6.0.7 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.11.9-2022.0.1) |
 | 1.10.3-2022.0.1 | >=3.0.0 | 2022.0.1 | 3.0.4 | 6.0.7 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.10.3-2022.0.1) |
