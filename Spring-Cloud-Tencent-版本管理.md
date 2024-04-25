@@ -133,7 +133,7 @@ SCT 版本号由两部分组成：
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.13.1-2021.0.9</version>
+            <version>1.13.2-2021.0.9</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -153,7 +153,7 @@ SCT 版本号由两部分组成：
 ## 版本列表
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```1.13.1-2021.0.9（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.31 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.1-2021.0.9) |
+| ```1.13.2-2021.0.9（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.31 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.2-2021.0.9) |
 | 1.12.4-2021.0.8 | >=2.6.1 & <3.0.0-M1 | 2021.0.8 | 2.6.15 | 5.3.29 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.12.4-2021.0.8) |
 | 1.11.9-2021.0.6 | >=2.6.1 & <3.0.0-M1 | 2021.0.6 | 2.6.14 | 5.3.25 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.11.9-2021.0.6) |
 |1.10.3-2021.0.6 | >=2.6.1 & <3.0.0-M1 | 2021.0.6 | 2.6.14 | 5.3.25 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.10.3-2021.0.6) |
