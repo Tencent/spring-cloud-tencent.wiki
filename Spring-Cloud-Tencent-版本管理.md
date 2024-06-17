@@ -40,7 +40,7 @@ SCT 版本号由两部分组成：
 ## 功能支持策略
 
 - 主干版本：`Spring Cloud Tencent`会将次新大版本（包含）及往前的2个大版本（共3个大版本）作为主干版本，所有规划的功能会在主干版本上进行支持。当前主干版本为2022系列、2021系列、2020系列。
-- CherryPick版本：`Spring Cloud Tencent`会将最新大版本（包含）及往前的4个大版本，除去主干版本外，作为CherryPick版本。社区可按照issue上的要求版本，将主干版本上支持的功能，回合到CherryPick版本中。当前CherryPick版本为2023系列、Hoxton系列。
+- CherryPick版本：`Spring Cloud Tencent`会将最新大版本（包含）及往前的4个大版本，除去主干版本外，作为CherryPick版本。CherryPick版本不作为新增功能的版本，只根据社区issue上的要求版本，将主干版本上支持的功能，回合到CherryPick版本中。当前CherryPick版本为2023系列、Hoxton系列。
 
 ## 缺陷修复策略
 
