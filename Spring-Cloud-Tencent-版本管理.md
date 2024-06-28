@@ -93,9 +93,9 @@ SCT 版本号由两部分组成：
 
 ## 组件兼容性
 
-- JDK 17 +
 - Spring Framework 6.1
 - Spring Boot 3.2
+- JDK 17-22
 
 # 2022 系列
 
@@ -138,10 +138,9 @@ SCT 版本号由两部分组成：
 
 ## 组件兼容性
 
-- JDK 17 +
 - Spring Framework 6.0
 - Spring Boot 3.0
-
+- JDK 17-21
 
 
 # 2021 系列
@@ -187,7 +186,7 @@ SCT 版本号由两部分组成：
 
 ## 组件兼容性
 - Spring Boot 2.6.x
-- JDK 8-19
+- JDK 8-21
 
 # 2020 系列
 ## 引入版本
@@ -222,7 +221,7 @@ SCT 版本号由两部分组成：
 
 ## 组件兼容性
 - Spring Boot 2.4.x, 2.5.x (Starting with 2020.0.3)
-- JDK 8-15
+- JDK 8-17
 
 # Hoxton 系列
 ## 引入版本
