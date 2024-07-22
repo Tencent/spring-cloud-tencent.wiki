@@ -38,7 +38,7 @@ default          Active   3d2h   enabled
 |-------------------------------------------|--------------------------------------------------------------|
 | polarismesh.cn/javaagentVersion           | 需要注入的Javaagent版本号，对应是polaris-java-agent的release版本号 |
 | polarismesh.cn/javaagentFrameworkName     | 应用所使用的服务框架的名称，比如spring-cloud                       |
-| polarismesh.cn/javaagentFrameworkVersion  | 应用所使用的服务框架的版本，一般写的是大版本，比如hoxton, 2020, 2021  |
+| polarismesh.cn/javaagentFrameworkVersion  | 应用所使用的服务框架的版本，一般写的是大版本，比如2022  |
 | polarismesh.cn/javaagentConfig            | 用户自定义的Spring Cloud Tencent配置，不填写的配置则使用默认配置，格式为JSON     |
 
 注：JavaAgent自带的SpringCloudTencent默认配置可以参考这里：[javaagent-configmap.yaml](https://github.com/polarismesh/polaris-controller/blob/main/deploy/kubernetes_v1.22/kubernetes/javaagent-configmap.yaml)
