@@ -59,7 +59,7 @@ spec:
         # 声明应用的框架类型，对于SpringCloud应用则填写spring-cloud
         polarismesh.cn/javaagentFrameworkName: spring-cloud
         # 声明应用的框架版本
-        polarismesh.cn/javaagentFrameworkVersion: hoxton
+        polarismesh.cn/javaagentFrameworkVersion: 2022
         # 声明java-agent包的镜像版本
         polarismesh.cn/javaagentVersion: 1.6.0
 ......
@@ -95,7 +95,7 @@ spec:
         polarismesh.cn/javaagent: "true"
         polarismesh.cn/javaagentVersion: "{填写 polaris-java-agent 的版本}"
         polarismesh.cn/javaagentFrameworkName: "spring-cloud"
-        polarismesh.cn/javaagentFrameworkVersion: "hoxton"
+        polarismesh.cn/javaagentFrameworkVersion: "2022"
         polarismesh.cn/javaagentConfig: "{\"spring.cloud.polaris.lossless.enabled\": \"true\", \"spring.cloud.polaris.lossless.healthCheckPath\": \"/health\"}"
 ```
 
@@ -110,10 +110,10 @@ spec:
 解压下载后到的zip包，进入polaris-java-agent的目录，并修改conf/polaris-agent.conf文件，填写需要使用的插件名称（需要按照应用的spring-cloud版本进行填写）,内容示例如下：
 
 ```
-plugins.enable=spring-cloud-2020-plugin
+plugins.enable=spring-cloud-2022-plugin
 ```
 
-进入conf/plugin/spring-cloud-2020（不同插件有不同目录，需要按照上一步填写的插件来选择目录）目录中，修改application.properties文件。
+进入conf/plugin/spring-cloud-2022（不同插件有不同目录，需要按照上一步填写的插件来选择目录）目录中，修改application.properties文件。
 
 主要是需要填写正确的应用名与北极星服务端的地址信息。
 
