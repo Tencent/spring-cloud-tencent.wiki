@@ -58,7 +58,7 @@ spec:
         polarismesh.cn/javaagent: "true"
         # 声明应用的框架类型，对于SpringCloud应用则填写spring-cloud
         polarismesh.cn/javaagentFrameworkName: spring-cloud
-        # 声明应用的框架版本，当前支持hoxton, 2021, 2020
+        # 声明应用的框架版本
         polarismesh.cn/javaagentFrameworkVersion: hoxton
         # 声明java-agent包的镜像版本
         polarismesh.cn/javaagentVersion: 1.6.0
