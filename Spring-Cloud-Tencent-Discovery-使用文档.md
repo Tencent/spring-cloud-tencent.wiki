@@ -241,7 +241,6 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 | spring.cloud.polaris.local-port           | 无                    | 否    | 1.11.0 | 注册的端口号，默认情况下 Spring Boot 会自动获取 IP 地址无需指定端口号，当需要自定义端口号（比如内网端口映射等情况）时才需要设置               |
 | spring.cloud.polaris.discovery.enabled          | true                       | 否    |  | 是否开启服务发现               |
 | spring.cloud.polaris.discovery.register          | true                       | 否    |  | 是否开启服务注册              |
-| spring.cloud.polaris.discovery.instance-enabled | true                       | 否    |  | 当前微服务实例是否可以被访问            |
 | spring.cloud.polaris.discovery.health-check-url | 无 | 否 | |  健康检查 url，向北极星服务端发送心跳前回调健康检查 url 判断当前服务是否健康，只有健康才会发送心跳
 | spring.cloud.polaris.discovery.token            | 无                          | 否    |  | 鉴权 Token                   |
 | spring.cloud.polaris.discovery.version          | null                       | 否     | | 微服务版本                     |
