@@ -5,6 +5,7 @@
   - [功能列表](https://github.com/Tencent/spring-cloud-tencent/wiki/功能列表)
 - 使用指南
   - [纯小白10分钟快速入门](https://github.com/Tencent/spring-cloud-tencent/wiki/%E7%BA%AF%E5%B0%8F%E7%99%BD10%E5%88%86%E9%92%9F%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
+  - [完整客户端配置](https://github.com/Tencent/spring-cloud-tencent/wiki/完整客户端配置)
   - [安装北极星服务端](https://github.com/Tencent/spring-cloud-tencent/wiki/%E5%AE%89%E8%A3%85%E5%8C%97%E6%9E%81%E6%98%9F%E6%9C%8D%E5%8A%A1%E7%AB%AF)
   - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Discovery-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
     - [负载均衡](https://github.com/Tencent/spring-cloud-tencent/wiki/负载均衡)
@@ -13,10 +14,7 @@
     - [配置中心原理](https://github.com/Tencent/spring-cloud-tencent/wiki/配置中心原理)
   - [服务限流](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Rate-Limit-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
     - [匀速排队限流](https://github.com/Tencent/spring-cloud-tencent/wiki/匀速排队限流)
-  - [服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Circuitbreaker-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
-    - [服务级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E7%BA%A7%E7%86%94%E6%96%AD)
-    - [接口级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%8E%A5%E5%8F%A3%E7%BA%A7%E7%86%94%E6%96%AD)
-    - [节点级熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/%E8%8A%82%E7%82%B9%E7%BA%A7%E7%86%94%E6%96%AD)
+  - [服务熔断](https://github.com/Tencent/spring-cloud-tencent/wiki/服务熔断)
   - [服务路由](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Router-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
     - [服务路由基础操作](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C)
     - [元数据路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E4%B9%8B%E5%85%83%E6%95%B0%E6%8D%AE%E8%B7%AF%E7%94%B1)
@@ -26,8 +24,8 @@
   - [RPC增强](https://github.com/Tencent/spring-cloud-tencent/wiki/RPC%E5%A2%9E%E5%BC%BA)
   - [元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
   - [场景化插件](https://github.com/Tencent/spring-cloud-tencent/wiki/场景化插件)
-    - [测试环境路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E8%B7%AF%E7%94%B1)
-    - [Spring Cloud Gateway 流量染色](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Gateway-%E6%B5%81%E9%87%8F%E6%9F%93%E8%89%B2)
+    <!-- - [测试环境路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E8%B7%AF%E7%94%B1) -->
+    <!-- - [Spring Cloud Gateway 流量染色](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Gateway-%E6%B5%81%E9%87%8F%E6%9F%93%E8%89%B2) -->
     - [Prometheus Push Gateway](https://github.com/Tencent/spring-cloud-tencent/wiki/Prometheus-Push-Gateway-%E6%8F%92%E4%BB%B6)
     - [其他注册中心适配](https://github.com/Tencent/spring-cloud-tencent/wiki/其他注册中心适配)
     - [无损上下线插件](https://github.com/Tencent/spring-cloud-tencent/wiki/无损上下线插件)

@@ -35,11 +35,11 @@ management:
     web:
       exposure:
         include:
-          - polaris-discovery
-          - polaris-config
-          - polaris-metadata
-          - polaris-ratelimit
-          - polaris-router
+          - polarisdiscovery
+          - polarisconfig
+          - polarismetadata
+          - polarisratelimit
+          - polarisrouter
 ```
 
 # 输出样例
@@ -48,7 +48,7 @@ management:
 
 - Request URL 样例
 
-> http://127.0.0.1:8080/actuator/polaris-discovery/{serviceId}
+> http://127.0.0.1:8080/actuator/polarisdiscovery/{serviceId}
 
 - Response body 样例
 
@@ -159,7 +159,7 @@ management:
 
 - Request URL 样例
 
-> http://127.0.0.1:8080/actuator/polaris-config
+> http://127.0.0.1:8080/actuator/polarisconfig
 
 - Response body 样例
 
@@ -249,7 +249,7 @@ management:
 
 - Request URL 样例
 
-> http://127.0.0.1:8080/actuator/polaris-metadata
+> http://127.0.0.1:8080/actuator/polarismetadata
 
 - Response body 样例
 
@@ -279,7 +279,7 @@ management:
 
 - Request URL 样例
 
-> http://127.0.0.1:8080/actuator/polaris-ratelimit
+> http://127.0.0.1:8080/actuator/polarisratelimit
 
 - Response body 样例
 
@@ -317,7 +317,7 @@ management:
 
 - Request URL 样例
 
-> http://127.0.0.1:8080/actuator/polaris-router/${被调端服务名}
+> http://127.0.0.1:8080/actuator/polarisrouter/${被调端服务名}
 
 ````json
 {
@@ -376,7 +376,7 @@ management:
 
 - Request URL 样例
 
-> http://127.0.0.1:8080/actuator/polaris-circuit-breaker/${被调端服务名}
+> http://127.0.0.1:8080/actuator/polariscircuitbreaker/${被调端服务名}
 ```json
 {
     "circuitBreakerRules": [
