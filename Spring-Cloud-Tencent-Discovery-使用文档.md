@@ -249,5 +249,6 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 |spring.cloud.polaris.discovery.service-list-refresh-interval| 60000                        | 否    |  | 服务列表刷新间隔（毫秒）            |
 |spring.cloud.polaris.discovery.heartbeat-interval| 5000                        | 否    | 1.7.0 | 心跳间隔（毫秒）        |
 |spring.cloud.polaris.logging.path|                         | 否    | 1.13.0 | 日志输出绝对路径        |
+|spring.cloud.polaris.admin.port| 28080| 否| | 进程数据获取及管理（如优雅上下线）的端口  |
 
 
