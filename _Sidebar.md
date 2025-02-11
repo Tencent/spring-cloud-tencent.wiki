@@ -46,4 +46,4 @@
 - 学习资料
   - [B站 Spring Cloud Tencent 微服务系列教程 @北冥](https://www.bilibili.com/video/BV1re4y1Z7QT?share_source=copy_web)
   - [腾讯正式开源Spring Cloud Tencent，打造一站式微服务解决方案](https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651119554&idx=2&sn=1293b3225a7f8908f8e30f85a08d9353&chksm=bdb927918aceae87706980d21874011de436522e91451e9ba00f6ea58115f7d1b27b0af0ab85&scene=27#wechat_redirect)
-  - [如何解决 Spring Cloud 下测试环境路由问题](https://mp.weixin.qq.com/s/AViqUPlTyxcb8okDiDXHrQ)
+  <!-- - [如何解决 Spring Cloud 下测试环境路由问题](https://mp.weixin.qq.com/s/AViqUPlTyxcb8okDiDXHrQ) -->
