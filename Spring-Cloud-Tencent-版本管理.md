@@ -80,6 +80,8 @@ xyz：和集成的 Spring Cloud 版本号保持一致。
 
 ## 2.X
 
+> 仅 stable version release 会列入下表。
+
 ### Spring Cloud 2022
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
