@@ -5,6 +5,7 @@
 - [版本号规则说明](#版本号规则说明)
 - [版本关系列表](#版本关系列表)
   - [2.X](#2x)
+    - [Spring Cloud 2023](#spring-cloud-2023)
     - [Spring Cloud 2022](#spring-cloud-2022)
     - [Spring Cloud 2021](#spring-cloud-2021)
     - [Spring Cloud 2020](#spring-cloud-2020)
@@ -82,10 +83,16 @@ xyz：和集成的 Spring Cloud 版本号保持一致。
 
 > 仅 stable version release 会列入下表。
 
+### Spring Cloud 2023
+| Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
+| --- | --- | --- | --- | --- | -- |
+| ```2.0.1.0-2023.0.3（推荐）``` | >=3.3.0 & <3.4.0-M1 | 2023.0.3 | 3.3.5 | 6.1.14 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2023.0.3) |
+
 ### Spring Cloud 2022
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```2.0.0.1-2022.0.5（推荐）``` | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.0.1-2022.0.5) |
+| ```2.0.1.0-2022.0.5（推荐）``` | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2022.0.5) |
+| 2.0.0.1-2022.0.5 | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.0.1-2022.0.5) |
 | 2.0.0.0-2022.0.5 | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.0.0-2022.0.5) |
 
 ### Spring Cloud 2021
