@@ -37,9 +37,9 @@ Spring Cloud Tencent 为实现了 Spring Cloud 标准微服务 SPI 的服务治�
 **版本适配规范**
 
 Spring Cloud Tecnent 每1-2年会发布一个大版本（前2位版本号），例如：2024年发布 Spring Cloud Tencent 2.0。Spring Cloud Tencent 对 Spring Cloud 开源版本的适配策略：
-默认适配发布年份前两年的 Spring Cloud 开源版本，例如：2024年发布的 Spring Cloud Tencent 2.0 默认适配 Spring Cloud 2022。
-如有必要，最早适配发布年份前五年的 Spring Cloud 开源版本，例如：2024年发布的 Spring Cloud Tencent 2.0 最早适配 Spring Cloud Hoxton。
-在每个版本EOS之前（不含EOS当年），按需适配上一年到发布年份的 Spring Cloud 开源版本。
+- 默认适配发布年份前两年的 Spring Cloud 开源版本，例如：2024年发布的 Spring Cloud Tencent 2.0 默认适配 Spring Cloud 2022。
+- 如有必要，最早适配发布年份前五年的 Spring Cloud 开源版本，例如：2024年发布的 Spring Cloud Tencent 2.0 最早适配 Spring Cloud Hoxton。
+- 在每个版本EOS之前（不含EOS当年），按需适配上一年到发布年份的 Spring Cloud 开源版本。
 
 例如2024年发布的 Spring Cloud Tencent 2.0：
 | Spring Cloud 版本 | 2024年 | 2025年 | 2026年 |2027年 |
