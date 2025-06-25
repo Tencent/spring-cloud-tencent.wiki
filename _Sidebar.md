@@ -2,6 +2,7 @@
 - 项目介绍
   - [项目概览](https://github.com/Tencent/spring-cloud-tencent/wiki/%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88)
   - [版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86)
+  - [更新日志](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97)
   - [功能列表](https://github.com/Tencent/spring-cloud-tencent/wiki/功能列表)
 - 使用指南
   - [纯小白10分钟快速入门](https://github.com/Tencent/spring-cloud-tencent/wiki/%E7%BA%AF%E5%B0%8F%E7%99%BD10%E5%88%86%E9%92%9F%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
