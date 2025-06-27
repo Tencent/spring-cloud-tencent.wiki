@@ -46,7 +46,7 @@
         <dependency>
             <groupId>com.tencent.cloud</groupId>
             <artifactId>spring-cloud-tencent-dependencies</artifactId>
-            <version>1.8.2-Hoxton.SR9</version>
+            <version>2.0.1.0-2022.0.5</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -74,18 +74,9 @@
 </dependency>
 ```
 
-如果使用 `Spring Cloud 2021` 版本，还需要添加如下依赖：
-
-```xml
-<dependency>
-    <groupId>org.springframework.cloud</groupId>
-    <artifactId>spring-cloud-starter-bootstrap</artifactId>
-</dependency>
-```
-
 ## 第三步：增加相关配置文件
 
-1. 在您的 `bootstrap.yml` 配置文件中加入以下配置内容
+1. 在您的 `application.yml` 配置文件中加入以下配置内容
 
 ```yaml
 spring:
@@ -235,7 +226,7 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 
 ## 自定义参数
 
-除了控制台页面可以调整参数以外，`Spring Cloud Tencent Discovery` 提供了很多自定义参数满足各类场景。以权重随机策略为例，您可以在项目里的 bootstrap.yml 配置文件里配置 ```spring.cloud.polaris.weight``` 既可以调整权重值（默认为 100）。
+除了控制台页面可以调整参数以外，`Spring Cloud Tencent Discovery` 提供了很多自定义参数满足各类场景。以权重随机策略为例，您可以在项目里的 application.yml 配置文件里配置 ```spring.cloud.polaris.weight``` 既可以调整权重值（默认为 100）。
 
 **完整的的配置列表如下**
 
