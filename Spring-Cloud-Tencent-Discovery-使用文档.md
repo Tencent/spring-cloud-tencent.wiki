@@ -12,6 +12,7 @@
   - [心跳上报](#心跳上报)
   - [Actuator Endpoint](#Actuator-Endpoint)
   - [服务注册信息个性化](#服务注册信息个性化1120)
+  - [主动探测](#主动探测2020)
   - [自定义参数](#自定义参数)
 
 # 模块简介
@@ -226,6 +227,12 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 
 具体开发方式为，实现 `PolarisRegistrationCustomizer` 接口。
 
+## 主动探测（2.0.2.0+）
+
+从2.0.2.0版本开始，支持服务实例节点的主动探测。支持主调服务对被调服务进行探测，并记录被调节点的健康状态。
+
+该功能满足这个场景，当被调实例到北极星服务端的网络出现故障，无法心跳上报，此时主调服务会感知被调节点健康状态变为不健康。如果开启主动探测，主调服务就可以感知被调服务是可调用的，继而正常继续调用。
+
 ## 自定义参数
 
 除了控制台页面可以调整参数以外，`Spring Cloud Tencent Discovery` 提供了很多自定义参数满足各类场景。以权重随机策略为例，您可以在项目里的 bootstrap.yml 配置文件里配置 ```spring.cloud.polaris.weight``` 既可以调整权重值（默认为 100）。
@@ -251,4 +258,5 @@ Spring Cloud Tencent 会异步定时 5s 向北极星服务端发送心跳请求�
 |spring.cloud.polaris.logging.path|                         | 否    | 1.13.0 | 日志输出绝对路径        |
 |spring.cloud.polaris.admin.port| 28080| 否| | 进程数据获取及管理（如优雅上下线）的端口  |
 |spring.cloud.polaris.discovery.all-recover-enabled| true| 否| 2.0.2.0 | 是否开启全死全活  |
+|spring.cloud.polaris.discovery.detect.when | never | 2.0.2.0 | 主动探测时机，默认为never（从不），可选never（从不），after_call（调用后开启探测）,always（一直开启主动探测） |
 
