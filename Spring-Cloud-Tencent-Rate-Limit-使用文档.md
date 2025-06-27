@@ -26,7 +26,7 @@
 # 快速入门
 
 本章节将介绍如何在 `Spring Cloud` 项目中使用 `Spring Cloud Tencent RateLimit` 的功能。
-完整的 Example 代码请参考：[quickstart-example](https://github.com/Tencent/spring-cloud-tencent/tree/2022.0/spring-cloud-tencent-examples/quickstart-example)
+完整的 Example 代码请参考：[quickstart-example](https://github.com/Tencent/spring-cloud-tencent/tree/2022/spring-cloud-tencent-examples/quickstart-example)
 
 ## 第一步：引入 Polaris 服务端
 
