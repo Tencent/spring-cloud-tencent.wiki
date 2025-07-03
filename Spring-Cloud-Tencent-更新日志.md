@@ -3,6 +3,7 @@
 - [Maven Repository 页面](#maven-repository-页面)
 - [版本关系列表](#版本关系列表)
   - [2.X](#2x)
+    - [Spring Cloud 2024](#spring-cloud-2024)
     - [Spring Cloud 2023](#spring-cloud-2023)
     - [Spring Cloud 2022](#spring-cloud-2022)
     - [Spring Cloud 2021](#spring-cloud-2021)
@@ -25,6 +26,11 @@
 ## 2.X
 
 > 仅 stable version release 会列入下表。
+
+### Spring Cloud 2024
+| Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
+| --- | --- | --- | --- | --- | -- |
+| ```2.0.2.1-2024.0.1（推荐）``` | >=3.4.0 & <3.5.0-M1 | 2024.0.1 | 3.4.6 | 6.2.7 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2024.0.1) |
 
 ### Spring Cloud 2023
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
