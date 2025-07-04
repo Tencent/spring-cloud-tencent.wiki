@@ -40,7 +40,8 @@
 ### Spring Cloud 2022
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```2.0.1.0-2022.0.5（推荐）``` | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2022.0.5) |
+| ```2.0.2.0-2022.0.5（推荐）``` | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.23 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.0-2022.0.5) |
+| 2.0.1.0-2022.0.5 | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2022.0.5) |
 | 2.0.0.1-2022.0.5 | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.0.1-2022.0.5) |
 | 2.0.0.0-2022.0.5 | >=3.0.0 & <3.2.0-M1 | 2022.0.5 | 3.1.12 | 6.0.22 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.0.0-2022.0.5) |
 
