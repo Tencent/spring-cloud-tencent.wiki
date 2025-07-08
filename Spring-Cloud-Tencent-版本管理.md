@@ -48,7 +48,7 @@ xyz：和集成的 Spring Cloud 版本号保持一致。
 
 # 版本历史
 
-2024年发布的Spring Cloud Tencent 2.0
+2024年12月，Spring Cloud Tencent 2.0 发布。
 | Spring Cloud 版本 | 2024年 | 2025年 | 2026年 |2027年（EOS） |
 | --- | --- | --- | --- | --- | 
 | Hoxton | 按需适配 | 按需适配 | 按需适配 | 按需适配 | 
