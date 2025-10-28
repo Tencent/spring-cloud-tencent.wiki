@@ -36,7 +36,8 @@
 ### Spring Cloud 2023
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```2.0.2.1-2023.0.5（推荐）``` | >=3.2.0 & <3.4.0-M1 | 2023.0.5 | 3.3.12 | 6.1.20 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2023.0.5) |
+| ```2.1.0.0-2023.0.6（推荐）``` | >=3.2.0 & <3.4.0-M1 | 2023.0.6 | 3.3.13 | 6.1.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.0-2023.0.6) |
+| 2.0.2.1-2023.0.5 | >=3.2.0 & <3.4.0-M1 | 2023.0.5 | 3.3.12 | 6.1.20 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2023.0.5) |
 | 2.0.2.0-2023.0.5 | >=3.2.0 & <3.4.0-M1 | 2023.0.5 | 3.3.12 | 6.1.20 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.0-2023.0.5) |
 | 2.0.1.0-2023.0.3 | >=3.2.0 & <3.4.0-M1 | 2023.0.3 | 3.3.5 | 6.1.14 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2023.0.3) |
 
