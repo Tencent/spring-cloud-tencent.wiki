@@ -11,6 +11,7 @@
   - [引入 `Spring Cloud Tencent Metadata Transfer` 依赖](#引入-spring-cloud-tencent-metadata-transfer-依赖
 )
 - [元数据 API](#元数据-api)
+- [跨线程标签传递](#跨线程标签传递)
 
 # 元数据管理简介
 
@@ -269,4 +270,46 @@ staticMetadataManager.getMergedStaticTransitiveMetadata();
 
 ```java
 staticMetadataManager.getMergedStaticDisposableMetadata();
+```
+
+# 跨线程标签传递
+
+## 相关工具类
+
+### 父线程标签上下文获取
+
+```java
+com.tencent.cloud.common.metadata.CrossThreadMetadataContext#CROSS_THREAD_METADATA_CONTEXT_SUPPLIER
+```
+
+### 子线程标签上下文设置
+
+```java
+com.tencent.cloud.common.metadata.CrossThreadMetadataContext#CROSS_THREAD_METADATA_CONTEXT_CONSUMER
+```
+
+## CompletableFuture
+
+### supplyAsync
+
+调用如下方法代替 `CompletableFuture.supplyAsync`
+
+`com.tencent.cloud.common.util.PolarisCompletableFutureUtils#supplyAsync`
+
+### runAsync
+
+调用如下方法代替 `CompletableFuture.runAsync`
+
+com.tencent.cloud.common.util.PolarisCompletableFutureUtils#runAsync`
+
+## TaskExecutor
+
+使用如下类包装原有的 `TaskExecutor`
+
+`com.tencent.cloud.plugin.threadlocal.TaskExecutorWrapper#TaskExecutorWrapper`
+
+如：
+
+```java
+new TaskExecutorWrapper<>(new ThreadPoolTaskExecutor(), CROSS_THREAD_METADATA_CONTEXT_SUPPLIER, CROSS_THREAD_METADATA_CONTEXT_CONSUMER);
 ```
