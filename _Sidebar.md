@@ -24,6 +24,7 @@
   - [服务契约](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%9C%8D%E5%8A%A1%E5%A5%91%E7%BA%A6)
   - [RPC增强](https://github.com/Tencent/spring-cloud-tencent/wiki/RPC%E5%A2%9E%E5%BC%BA)
   - [元数据传递](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Metadata-Transfer-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+    - [跨线程标签传递](https://github.com/Tencent/spring-cloud-tencent/wiki/%E8%B7%A8%E7%BA%BF%E7%A8%8B%E6%A0%87%E7%AD%BE%E4%BC%A0%E9%80%92)
   - [场景化插件](https://github.com/Tencent/spring-cloud-tencent/wiki/场景化插件)
     <!-- - [测试环境路由](https://github.com/Tencent/spring-cloud-tencent/wiki/%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E8%B7%AF%E7%94%B1) -->
     <!-- - [Spring Cloud Gateway 流量染色](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Gateway-%E6%B5%81%E9%87%8F%E6%9F%93%E8%89%B2) -->
