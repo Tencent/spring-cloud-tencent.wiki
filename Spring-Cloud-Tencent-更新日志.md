@@ -8,14 +8,14 @@
     - [Spring Cloud 2023](#spring-cloud-2023)
     - [Spring Cloud 2022](#spring-cloud-2022)
     - [Spring Cloud 2020](#spring-cloud-2020)
-    - [Spring Cloud Hoxton](#spring-cloud-hoxton-eos)
-  - [1.X](#1x)
-    - [Spring Cloud 2023](#spring-cloud-2023-1-eos)
-    - [Spring Cloud 2022](#spring-cloud-2022-1-eos)
-    - [Spring Cloud 2021](#spring-cloud-2021-1-eos)
-    - [Spring Cloud 2020](#spring-cloud-2020-1-eos)
-    - [Spring Cloud Hoxton](#spring-cloud-hoxton-1-eos)
-    - [Spring Cloud Greenwich](#spring-cloud-greenwich-eos)
+    - [Spring Cloud Hoxton (EOS)](#spring-cloud-hoxton-eos)
+  - [1.X (EOS)](#1x-eos)
+    - [Spring Cloud 2023 (EOS)](#spring-cloud-2023-eos)
+    - [Spring Cloud 2022 (EOS)](#spring-cloud-2022-eos)
+    - [Spring Cloud 2021 (EOS)](#spring-cloud-2021-eos)
+    - [Spring Cloud 2020 (EOS)](#spring-cloud-2020-eos)
+    - [Spring Cloud Hoxton (EOS)](#spring-cloud-hoxton-1-eos)
+    - [Spring Cloud Greenwich (EOS)](#spring-cloud-greenwich-eos)
 
 # Maven Repository 页面
 
