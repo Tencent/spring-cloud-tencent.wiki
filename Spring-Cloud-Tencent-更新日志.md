@@ -25,8 +25,8 @@
 
 ## 2.X
 
-> 仅 stable version release 会列入下表。
-> 2.1 版本开始，优先维护 2024 分支和 2021 分支。
+- 仅 stable version release 会列入下表。
+- 2.1 版本开始，优先维护 2024 分支和 2021 分支。
 
 ### Spring Cloud 2024
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
