@@ -8,13 +8,13 @@
     - [Spring Cloud 2023](#spring-cloud-2023)
     - [Spring Cloud 2022](#spring-cloud-2022)
     - [Spring Cloud 2020](#spring-cloud-2020)
-    - [Spring Cloud Hoxton](#spring-cloud-hoxton)
+    - [Spring Cloud Hoxton](#spring-cloud-hoxton-eos)
   - [1.X](#1x)
-    - [Spring Cloud 2023](#spring-cloud-2023-1)
-    - [Spring Cloud 2022](#spring-cloud-2022-1)
-    - [Spring Cloud 2021](#spring-cloud-2021-1)
-    - [Spring Cloud 2020](#spring-cloud-2020-1)
-    - [Spring Cloud Hoxton](#spring-cloud-hoxton-1)
+    - [Spring Cloud 2023](#spring-cloud-2023-1-eos)
+    - [Spring Cloud 2022](#spring-cloud-2022-1-eos)
+    - [Spring Cloud 2021](#spring-cloud-2021-1-eos)
+    - [Spring Cloud 2020](#spring-cloud-2020-1-eos)
+    - [Spring Cloud Hoxton](#spring-cloud-hoxton-1-eos)
     - [Spring Cloud Greenwich](#spring-cloud-greenwich-eos)
 
 # Maven Repository 页面
@@ -66,7 +66,7 @@
 | --- | --- | --- | --- | --- |--- |
 | 2.0.0.0-2020.0.6 | >=2.4.0.M1 & <2.6.0-M1 | 2020.0.6  | 2.4.13 | 5.3.25 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.0.0-2020.0.6) |
 
-### Spring Cloud Hoxton
+### Spring Cloud Hoxton (EOS)
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |--- |
 | 2.0.2.1-Hoxton.SR12 | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.25.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-Hoxton.SR12) |
@@ -77,12 +77,12 @@
 
 ## 1.X
 
-### Spring Cloud 2023
+### Spring Cloud 2023 (EOS)
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
 | 1.13.2-2023.0.0 | >=3.2.0 & <3.4.0-M1 | 2023.0.0 | 3.2.3 | 6.1.4 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.2-2023.0.0) |
 
-### Spring Cloud 2022
+### Spring Cloud 2022 (EOS)
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
 | 1.13.2-2022.0.4 | >=3.0.0 & <3.2.0-M1 | 2022.0.4 | 3.1.7 | 6.0.16 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.2-2022.0.4) |
@@ -92,7 +92,7 @@
 | 1.9.0-2022.0.1 | >=3.0.0 & <3.2.0-M1 | 2022.0.1 | 3.0.2 | 6.0.4 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.9.0-2022.0.1) |
 | 1.8.5-2022.0.1 | >=3.0.0 & <3.2.0-M1 | 2022.0.1 | 3.0.2 | 6.0.4 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.8.5-2022.0.1) |
 
-### Spring Cloud 2021
+### Spring Cloud 2021 (EOS)
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
 | 1.13.2-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.31 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.2-2021.0.9) |
@@ -105,7 +105,7 @@
 | 1.6.0-2021.0.3 | >=2.6.1 & <3.0.0-M1 |  2021.0.3 | 2.6.9 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-2021.0.3) |
 | 1.5.3-2021.0.2 | >=2.6.1 & <3.0.0-M1 |  2021.0.2 | 2.6.7 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-2021.0.2) |
 
-### Spring Cloud 2020
+### Spring Cloud 2020 (EOS)
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |--- |
 | 1.13.2-2020.0.6 | >=2.4.0.M1 & <2.6.0-M1 | 2020.0.6  | 2.4.13 | 5.3.25 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.2-2020.0.6) |
@@ -118,7 +118,7 @@
 | 1.6.0-2020.0.5 | >=2.4.0.M1 & <2.6.0-M1 |  2020.0.5  | 2.4.13 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-2020.0.5) |
 | 1.5.3-2020.0.5 | >=2.4.0.M1 & <2.6.0-M1 | 2020.0.5  | 2.4.13 | 5.3.21 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-2020.0.5) |
 
-### Spring Cloud Hoxton
+### Spring Cloud Hoxton (EOS)
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |--- |
 | 1.13.4-Hoxton.SR12 | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.25.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.13.4-Hoxton.SR12) |
@@ -130,7 +130,7 @@
 | 1.6.0-Hoxton.SR12 | >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR12  | 2.3.12.RELEASE | 5.2.22.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.6.0-Hoxton.SR12) |
 | 1.5.3-Hoxton.SR9| >=2.2.0.RELEASE & <2.4.0.M1 |  Hoxton.SR9  | 2.3.2.RELEASE | 5.2.15.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.3-Hoxton.SR9) |
 
-### Spring Cloud Greenwich （EOS）
+### Spring Cloud Greenwich (EOS)
 | Spring Cloud Tencent 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- |
 | 1.5.4-Greenwich.SR6 |  Greenwich.SR6  | 2.1.13.RELEASE | 5.1.14.RELEASE | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/1.5.4-Greenwich.SR6) |
