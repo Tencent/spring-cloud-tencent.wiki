@@ -4,9 +4,9 @@
 - [版本关系列表](#版本关系列表)
   - [2.X](#2x)
     - [Spring Cloud 2024](#spring-cloud-2024)
+    - [Spring Cloud 2021](#spring-cloud-2021)
     - [Spring Cloud 2023](#spring-cloud-2023)
     - [Spring Cloud 2022](#spring-cloud-2022)
-    - [Spring Cloud 2021](#spring-cloud-2021)
     - [Spring Cloud 2020](#spring-cloud-2020)
     - [Spring Cloud Hoxton](#spring-cloud-hoxton)
   - [1.X](#1x)
@@ -26,6 +26,7 @@
 ## 2.X
 
 > 仅 stable version release 会列入下表。
+> 2.1 版本开始，优先维护 2024 分支和 2021 分支。
 
 ### Spring Cloud 2024
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
@@ -33,6 +34,15 @@
 | ```2.1.0.1-2024.0.2（推荐）``` | >=3.4.0 & <3.5.0-M1 | 2024.0.2 | 3.4.8 | 6.2.9 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.1-2024.0.2) |
 | 2.0.2.2-2024.0.1 | >=3.4.0 & <3.5.0-M1 | 2024.0.1 | 3.4.6 | 6.2.7 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.2-2024.0.1) |
 | 2.0.2.1-2024.0.1 | >=3.4.0 & <3.5.0-M1 | 2024.0.1 | 3.4.6 | 6.2.7 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2024.0.1) |
+
+### Spring Cloud 2021
+| Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
+| --- | --- | --- | --- | --- | -- |
+| ```2.1.0.1-2021.0.9（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.1-2021.0.9) |
+| 2.0.2.1-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2021.0.9) |
+| 2.0.2.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.0-2021.0.9) |
+| 2.0.1.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2021.0.9) |
+| 2.0.0.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.31 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.0.0-2021.0.9) |
 
 ### Spring Cloud 2023
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
@@ -54,7 +64,7 @@
 ### Spring Cloud 2021
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```2.1.0.0-2021.0.9（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.0-2021.0.9) |
+| ```2.1.0.1-2021.0.9（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.1-2021.0.9) |
 | 2.0.2.1-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2021.0.9) |
 | 2.0.2.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.0-2021.0.9) |
 | 2.0.1.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2021.0.9) |
