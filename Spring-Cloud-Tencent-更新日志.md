@@ -31,14 +31,18 @@
 ### Spring Cloud 2024
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```2.1.0.2-2024.0.2（推荐）``` | >=3.4.0 & <3.5.0-M1 | 2024.0.2 | 3.4.8 | 6.2.9 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.2-2024.0.2)<br>[Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.1-2024.0.2)<br>[Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.0-2024.0.2) |
+| ```2.1.0.2-2024.0.2（推荐）``` | >=3.4.0 & <3.5.0-M1 | 2024.0.2 | 3.4.8 | 6.2.9 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.2-2024.0.2) |
+| 2.1.0.1-2024.0.2 | >=3.4.0 & <3.5.0-M1 | 2024.0.2 | 3.4.8 | 6.2.9 |[Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.1-2024.0.2) |
+| 2.1.0.0-2024.0.2 | >=3.4.0 & <3.5.0-M1 | 2024.0.2 | 3.4.8 | 6.2.9 |[Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.0-2024.0.2) |
 | 2.0.2.2-2024.0.1 | >=3.4.0 & <3.5.0-M1 | 2024.0.1 | 3.4.6 | 6.2.7 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.2-2024.0.1) |
 | 2.0.2.1-2024.0.1 | >=3.4.0 & <3.5.0-M1 | 2024.0.1 | 3.4.6 | 6.2.7 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2024.0.1) |
 
 ### Spring Cloud 2021
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
-| ```2.1.0.2-2021.0.9（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.2-2021.0.9)<br>[Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.1-2021.0.9)<br>[Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.0-2021.0.9) |
+| ```2.1.0.2-2021.0.9（推荐）``` | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.2-2021.0.9) |
+| 2.1.0.1-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.1-2021.0.9) |
+| 2.1.0.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.0.0-2021.0.9) |
 | 2.0.2.1-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.1-2021.0.9) |
 | 2.0.2.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.2.0-2021.0.9) |
 | 2.0.1.0-2021.0.9 | >=2.6.1 & <3.0.0-M1 | 2021.0.9 | 2.7.18 | 5.3.39 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.0.1.0-2021.0.9) |
