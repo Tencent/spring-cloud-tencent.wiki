@@ -5,7 +5,7 @@
   - [更新日志](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97)
   - [功能列表](https://github.com/Tencent/spring-cloud-tencent/wiki/功能列表)
 - 使用指南
-  - [快速入门](https://github.com/Tencent/spring-cloud-tencent/wiki/%E7%BA%AF%E5%B0%8F%E7%99%BD10%E5%88%86%E9%92%9F%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
+  - [快速入门](https://github.com/Tencent/spring-cloud-tencent/wiki/%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
   - [完整客户端配置](https://github.com/Tencent/spring-cloud-tencent/wiki/完整客户端配置)
   - [安装北极星服务端](https://github.com/Tencent/spring-cloud-tencent/wiki/%E5%AE%89%E8%A3%85%E5%8C%97%E6%9E%81%E6%98%9F%E6%9C%8D%E5%8A%A1%E7%AB%AF)
   - [服务注册与发现](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-Discovery-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
