@@ -3,6 +3,7 @@
 - [Maven Repository 页面](#maven-repository-页面)
 - [版本关系列表](#版本关系列表)
   - [2.X](#2x)
+    - [Spring Cloud 2025.1](#spring-cloud-20251)
     - [Spring Cloud 2025.0](#spring-cloud-20250)
     - [Spring Cloud 2024](#spring-cloud-2024)
     - [Spring Cloud 2021](#spring-cloud-2021)
