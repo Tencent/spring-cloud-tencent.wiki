@@ -29,6 +29,11 @@
 - 仅 stable version release 会列入下表。
 - 2.1 版本优先维护 2024 分支和 2021 分支，对应 JDK 17 和 JDK 8。
 
+### Spring Cloud 2025.1
+| Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
+| --- | --- | --- | --- | --- | -- |
+| ```2.1.2.0-2025.1.1（推荐）``` | >=4.0.0 & <4.2.0-M1 | 2025.1.1 | 4.0.2 | 7.0.3 | [Release Note](https://github.com/Tencent/spring-cloud-tencent/releases/tag/2.1.2.0-2025.1.1) |
+
 ### Spring Cloud 2025.0
 | Spring Cloud Tencent 版本 | 支持 Spring Boot 版本 | Spring Cloud 版本 | Spring Boot 版本 | Spring Framework 版本 | 版本发布说明 |
 | --- | --- | --- | --- | --- | -- |
